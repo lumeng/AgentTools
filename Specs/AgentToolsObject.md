@@ -63,6 +63,7 @@ Skills go to each client's **native** skills directory. The shared `~/.agents/sk
 | ClaudeCode | `~/.claude/skills` | `.claude/skills` | Does not read `.agents/skills`. |
 | ClaudeDesktop | — | — | Chat/Cowork use skills uploaded to the claude.ai account; only the Code tab reads `~/.claude/skills` (covered by ClaudeCode). |
 | Cursor | `~/.cursor/skills` | `.cursor/skills` | Also reads `.agents`, `.claude`, `.codex` skills. |
+| DeepSeekHarness | — | — | This client entry installs MCP servers only; no agent-skills deployment is configured. |
 | GeminiCLI | `~/.gemini/skills` | `.gemini/skills` | `.agents/skills` (v0.28+) wins within a tier. |
 | Antigravity | `antigravitySkillsLocation[]` | `.agents/skills` | `~/.gemini/config/skills` when `~/.gemini/config/.migrated` exists, else legacy `~/.gemini/antigravity/skills` (creating `~/.gemini/config/skills` before migration would strand legacy skills). |
 | Goose | `~/.agents/skills` | `.agents/skills` | Canonical location. |

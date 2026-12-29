@@ -603,6 +603,7 @@ The table lists the **skills root** for each client: the directory that contains
 | Continue | `~/.continue/skills` | `.continue/skills` | |
 | Copilot CLI | `~/.copilot/skills` | `.github/skills` | Shared with Visual Studio Code. |
 | Cursor | `~/.cursor/skills` | `.cursor/skills` | Also reads the `.agents`, `.claude`, and `.codex` skills directories. |
+| DeepSeek Harness | — | — | This client entry installs MCP servers only; no agent-skills deployment is configured. |
 | Gemini CLI | `~/.gemini/skills` | `.gemini/skills` | `.agents/skills` (v0.28+) takes precedence within the same scope. |
 | Goose | `~/.agents/skills` | `.agents/skills` | The canonical location. |
 | Junie | `~/.junie/skills` | `.junie/skills` | |
