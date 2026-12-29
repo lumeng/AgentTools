@@ -15,6 +15,7 @@ $enableLLMKit         = Automatic;
 $installToolOptions   = <| |>;
 $installMCPServerName = Automatic;
 $submitUsageData      = Automatic;
+$cloudConnectPrompted = False; (* Whether the LLMKit check has already prompted to connect to the cloud *)
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)
@@ -310,7 +311,7 @@ installMCPServer[ target_, obj_, Automatic|Inherited, verifyLLMKit_, devMode_ ] 
     installMCPServer[ target, obj, defaultEnvironment[ ], verifyLLMKit, devMode ];
 
 installMCPServer[ target0_File, obj_MCPServerObject, env_Association, verifyLLMKit_, devMode_ ] /; $installClientName === "Codex" := Enclose[
-    Module[ { target, name, configName, json, data, server, existing, updated },
+    Module[ { target, name, configName, json, data, server, existing },
 
         If[ verifyLLMKit, ConfirmMatch[ checkLLMKitRequirements @ obj, _String|None, "LLMKitCheck" ] ];
         initializeTools @ obj;
@@ -329,14 +330,10 @@ installMCPServer[ target0_File, obj_MCPServerObject, env_Association, verifyLLMK
         (* Convert to Codex format *)
         server = ConfirmBy[ convertToCodexFormat @ server, AssociationQ, "CodexServer" ];
 
-        (* Read existing TOML config *)
-        existing = ConfirmBy[ readTOMLFile @ target, AssociationQ, "ExistingTOML" ];
-
         (* Add/update the server *)
-        updated = ConfirmBy[ setMCPServer[ existing, configName, server ], AssociationQ, "UpdatedTOML" ];
-
-        (* Write back *)
-        ConfirmBy[ writeTOMLFile[ target, updated[ "Data" ], updated ], fileQ, "Export" ];
+        existing = ConfirmBy[ readExistingCodexConfig @ target, AssociationQ, "Existing" ];
+        existing[ "mcp_servers" ] = <| Lookup[ existing, "mcp_servers", <| |> ], configName -> server |>;
+        ConfirmBy[ exportCodexConfig[ target, existing ], StringQ, "Export" ];
         clearStaleBuiltInRecords[ target, configName, obj ];
         ConfirmBy[ recordMCPInstallation[ target, obj ], FileExistsQ, "Record" ];
 
@@ -638,9 +635,6 @@ checkLLMKitRequirements // beginDefinition;
 checkLLMKitRequirements[ obj_MCPServerObject ] /; $enableLLMKit === False :=
     None;
 
-checkLLMKitRequirements[ obj_MCPServerObject ] /; llmKitSubscribedQ[ ] :=
-    None;
-
 checkLLMKitRequirements[ obj_MCPServerObject ] :=
     checkLLMKitRequirements[ obj[ "Name" ], obj[ "Tools" ] ];
 
@@ -659,7 +653,15 @@ checkLLMKitRequirements[ name_String, tools: { ___LLMTool } ] := Enclose[
             True, None
         ];
 
-        issueLLMKitMessage[ name, result ]
+        (* LLMKit subscriptions belong to Wolfram Cloud accounts, so ask for a cloud connection first *)
+        If[ result === "Required", promptCloudConnect[ ] ];
+
+        Which[
+            result === None, None,
+            ! TrueQ @ $CloudConnected, issueCloudAccountMessage[ name, result ],
+            llmKitSubscribedQ[ ], None,
+            True, issueLLMKitMessage[ name, result ]
+        ]
     ],
     throwInternalFailure
 ];
@@ -680,8 +682,6 @@ checkLLMKitRequirements // endDefinition;
 (* ::Subsubsection::Closed:: *)
 (*issueLLMKitMessage*)
 issueLLMKitMessage // beginDefinition;
-
-issueLLMKitMessage[ name_String, None ] := None;
 
 issueLLMKitMessage[ name_String, "Required" ] := Enclose[
     throwFailure[
@@ -709,6 +709,52 @@ issueLLMKitMessage // endDefinition;
 
 $llmKitSubscribeURL  := getLLMKitInfo[ ][ "buyNowUrl" ];
 $llmKitSubscribeLink := Hyperlink[ "here", $llmKitSubscribeURL ];
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsubsection::Closed:: *)
+(*issueCloudAccountMessage*)
+issueCloudAccountMessage // beginDefinition;
+
+issueCloudAccountMessage[ name_String, "Required" ] :=
+    throwFailure[ "CloudAccountRequired", name ];
+
+issueCloudAccountMessage[ name_String, "Suggested" ] := (
+    messagePrint[ "CloudAccountSuggested", name ];
+    "Suggested"
+);
+
+issueCloudAccountMessage // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsubsection::Closed:: *)
+(*promptCloudConnect*)
+(* If the kernel isn't connected to the Wolfram Cloud, shows CloudConnect[]'s login dialog. The LLMKit check calls this
+   only for servers that require LLMKit, since installing them fails without a connection. The prompt is shown at most
+   once per session, since DeployAgentTools[All] runs the check for each client, and only in a notebook front end
+   session: without a front end, CloudConnect[] reads a verification code from stdin, where no one may be there to
+   answer (e.g. in a kernel started by an agent, or in the stdio MCP server, whose stdin is the MCP transport), and a
+   script can use a front end (UsingFrontEnd) with no one there to sign in. It is also not shown:
+   - while an MCP server evaluates a request ($mcpEvaluation), e.g. a socket server in a front end kernel: the dialog
+     would hold up the agent's request until the user answers it;
+   - in a preemptive evaluation ($SynchronousEvaluation), such as a Dynamic's setter or a Button with the default
+     Method: the login dialog refuses to open there, so trying would only use up the prompt.
+   CloudConnect[]'s own messages are silenced, since the caller issues a message about the cloud account instead. *)
+promptCloudConnect // beginDefinition;
+
+promptCloudConnect[ ] :=
+    If[ And[
+            ! TrueQ @ $CloudConnected,
+            TrueQ @ $Notebooks,
+            $EvaluationEnvironment === "Session",
+            ! TrueQ @ $mcpEvaluation,
+            ! TrueQ @ $SynchronousEvaluation,
+            ! TrueQ @ $cloudConnectPrompted
+        ],
+        $cloudConnectPrompted = True;
+        Quiet @ CloudConnect[ ];
+    ];
+
+promptCloudConnect // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsubsection::Closed:: *)
@@ -1625,21 +1671,37 @@ writeDSHPatchLines // endDefinition;
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*readExistingCodexConfig*)
-(* TOML counterpart to readExistingMCPConfig for removing entries. The TOML reader is lenient, so the only failure is a
-   file that can't be read as text (e.g. a directory or a file without read permission), which surfaces as
-   InvalidMCPConfiguration instead of an internal failure. *)
+(* TOML counterpart to readExistingMCPConfig. Returns an empty table when the target file is missing (an empty file
+   imports as one), otherwise the parsed Association. If the file can't be parsed (or read) it issues
+   InvalidMCPConfiguration, so the caller never rewrites a file the user has been editing by hand. *)
 readExistingCodexConfig // beginDefinition;
 
-readExistingCodexConfig[ file_ ] := Enclose[
-    Module[ { content },
-        content = Quiet @ ReadString @ ExpandFileName @ file;
-        If[ ! MatchQ[ content, _String | EndOfFile ], throwFailure[ "InvalidMCPConfiguration", file ] ];
-        ConfirmBy[ readTOMLFile @ file, AssociationQ, "TOML" ]
-    ],
-    throwInternalFailure
+readExistingCodexConfig[ file_ ] := Catch @ Module[ { data },
+    If[ ! FileExistsQ @ file, Throw @ <| |> ];
+
+    (* Quiet any parsing errors, because we'll be issuing our own `InvalidMCPConfiguration` message if it fails *)
+    data = Quiet @ Import[ file, "TOML" ];
+    If[ ! AssociationQ @ data, throwFailure[ "InvalidMCPConfiguration", file ] ];
+    data
 ];
 
 readExistingCodexConfig // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*exportCodexConfig*)
+(* Writes a whole Codex config.toml. The built-in TOML export doesn't keep comments or the original key order. Its
+   defaults also write invalid TOML that Codex can't read, so two of them are turned off:
+   - "AllowUnicodeStrings": keys like "d\[EAcute]veloppement" are written bare, but TOML only allows ASCII letters,
+     digits, "_" and "-" there. Escaping all non-ASCII characters makes it quote such keys.
+   - "AllowMultiLineStrings": a value containing a newline is written as '''...''' even if it also contains ''', and
+     a leading newline is lost. Values are written as single-line strings with "\n" escapes instead. *)
+exportCodexConfig // beginDefinition;
+
+exportCodexConfig[ file_, data_Association ] :=
+    Export[ file, data, "TOML", "AllowUnicodeStrings" -> False, "AllowMultiLineStrings" -> False ];
+
+exportCodexConfig // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)
@@ -1778,16 +1840,16 @@ removeMCPConfigEntry0 // beginDefinition;
 
 (* Codex: TOML file with servers under [mcp_servers.<name>] *)
 removeMCPConfigEntry0[ "Codex", target_File, configKey_String ] := Enclose[
-    Catch @ Module[ { existing, servers, updated },
+    Catch @ Module[ { existing, servers },
         existing = ConfirmBy[ readExistingCodexConfig @ target, AssociationQ, "Existing" ];
-        servers  = getMCPServers @ existing;
+        servers  = Lookup[ existing, "mcp_servers", <| |> ];
 
         If[ ! AssociationQ @ servers || ! KeyExistsQ[ servers, configKey ],
             Throw @ Missing[ "NotInstalled", target ]
         ];
 
-        updated = ConfirmBy[ removeMCPServer[ existing, configKey ], AssociationQ, "UpdatedTOML" ];
-        ConfirmBy[ writeTOMLFile[ target, updated[ "Data" ], updated ], fileQ, "Export" ];
+        existing[ "mcp_servers" ] = KeyDrop[ servers, configKey ];
+        ConfirmBy[ exportCodexConfig[ target, existing ], StringQ, "Export" ];
         True
     ],
     throwInternalFailure

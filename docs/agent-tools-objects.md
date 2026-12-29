@@ -26,17 +26,17 @@ An **`AgentToolsObject`** is a named bundle of MCP servers and agent skills. `De
 
 | Bundle | MCP server | Agent skills |
 |--------|------------|--------------|
-| `"Wolfram"` | `Wolfram` | wolfram-language, wolfram-alpha, wolfram-debugging |
+| `"Wolfram"` | `Wolfram` | wolfram-language, wolfram-alpha, wolfram-debugging, wolfram-agent-tools |
 | `"WolframAlpha"` | `WolframAlpha` | wolfram-alpha |
-| `"WolframLanguage"` | `WolframLanguage` | wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging |
-| `"WolframPacletDevelopment"` | `WolframPacletDevelopment` | wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging |
+| `"WolframLanguage"` | `WolframLanguage` | wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging, wolfram-agent-tools |
+| `"WolframPacletDevelopment"` | `WolframPacletDevelopment` | wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging, wolfram-agent-tools |
 
 ```wl
 AgentToolsObject["WolframLanguage"]["MCPServerNames"]
 (* {"WolframLanguage"} *)
 
 AgentToolsObject["WolframLanguage"]["AgentSkillNames"]
-(* {"wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging"} *)
+(* {"wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging", "wolfram-agent-tools"} *)
 ```
 
 The skills of a built-in bundle complement its MCP server, so `DeployAgentTools` treats them differently from the skills of other bundles:
@@ -75,12 +75,24 @@ Ad hoc names may not contain `/` or equal a built-in bundle name.
 
 | Form | Meaning |
 |------|---------|
-| `LLMSkill[...]` | If its `"Location"` is a skill directory, that directory is copied (including bundled files); otherwise a `SKILL.md` is generated from its fields |
+| `LLMSkill[...]` | If its `"Location"` is a skill directory, that directory is copied (including bundled files); otherwise a `SKILL.md` is generated from its fields (with LLMFunctions 2.4 and later, an `LLMSkill[File[dir]]` does not store its body, so it is invalid once `dir` is gone) |
 | `File[dir]` | A skill directory |
 | `"Publisher/Paclet/skill-name"` | A paclet-defined skill |
-| `"skill-name"` | A built-in skill (`"wolfram-alpha"`, `"wolfram-debugging"`, `"wolfram-language"`, `"wolfram-notebooks"`, `"wolfram-paclets"`); other names fail with `AgentSkillNotFound` |
+| `"skill-name"` | A built-in skill (`"wolfram-agent-tools"`, `"wolfram-alpha"`, `"wolfram-debugging"`, `"wolfram-language"`, `"wolfram-notebooks"`, `"wolfram-paclets"`); other names fail with `AgentSkillNotFound` |
 
 Skill names must be 1–64 lowercase letters, digits, and hyphens (no leading, trailing, or consecutive hyphens), and skills need a description of 1–1024 characters that are not all whitespace.
+
+`ResolveLLMSkill[name]` gives the `LLMSkill` that a skill name (built-in or paclet-qualified) resolves to, the same as the `"AgentSkills"` property below:
+
+```wl
+ResolveLLMSkill[ "wolfram-language" ]
+(* LLMSkill[<|"Name" -> "wolfram-language", ...|>] *)
+
+ResolveLLMSkill[ "PublisherID/MyPaclet/using-my-paclet" ]
+(* LLMSkill[<|"Name" -> "using-my-paclet", ...|>] *)
+```
+
+By default, a skill of a paclet that is not installed gives a `PacletNotInstalled` failure. With `"AllowPacletInstall" -> True`, the paclet is installed first, as `DeployAgentTools` does. `ResolveLLMTool` (see [tools.md](tools.md)) has the same option.
 
 ### Properties
 
@@ -170,10 +182,10 @@ Deployment records (schema version 2) store everything needed to remove a deploy
 
 ## Related Files
 
-- `Kernel/AgentToolsObject.wl` — `AgentToolsObject`, `AgentToolsObjects`, `$DefaultAgentTools`
+- `Kernel/AgentToolsObject.wl` — `AgentToolsObject`, `AgentToolsObjects`, `$DefaultAgentTools`, `ResolveLLMSkill`
 - `Kernel/AgentSkills.wl` — skill sources, the built-in skills (`$defaultAgentSkills`), `InstallAgentSkills`, `UninstallAgentSkills`, the skill registry
 - `Assets/AgentSkills/` — the built-in skills (built by `Scripts/BuildAgentSkills.wls`; see [agent-skills.md](agent-skills.md))
 - `Kernel/DeployAgentTools.wl` — deployments
 - `Kernel/SupportedClients.wl` — client skill locations
 - `Kernel/PacletExtension.wl` — paclet bundles and skills
-- `Tests/AgentToolsObject.wlt`, `Tests/AgentSkills.wlt`, `Tests/DeployAgentToolsSkills.wlt`, `Tests/AgentSkillsBuild.wlt`
+- `Tests/AgentToolsObject.wlt`, `Tests/ResolveLLM.wlt`, `Tests/AgentSkills.wlt`, `Tests/DeployAgentToolsSkills.wlt`, `Tests/AgentSkillsBuild.wlt`

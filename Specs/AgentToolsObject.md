@@ -103,9 +103,9 @@ Wherever a skill is accepted (`InstallAgentSkills`, an `AgentToolsObject`'s `"Ag
 | `LLMSkill[...]` | An `LLMSkill` object. If its `"Location"` is an existing directory containing `SKILL.md`, that directory is the source (all bundled files are copied). Otherwise a `SKILL.md` is generated from its fields. |
 | `File[dir]` | A skill directory in Agent Skills format (contains `SKILL.md`). Parsed with `LLMSkill[File[dir]]` for its name and description. |
 | `"Publisher/Paclet/skill-name"`, `"Paclet/skill-name"` | A paclet-defined skill (see [Paclet Extension](#paclet-extension)). |
-| `"skill-name"` | A built-in skill (internal registry `$defaultAgentSkills`: `wolfram-alpha`, `wolfram-debugging`, `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`; see [Built-in skills](#built-in-skills)). Other names → `AgentSkillNotFound`. |
+| `"skill-name"` | A built-in skill (internal registry `$defaultAgentSkills`: `wolfram-agent-tools`, `wolfram-alpha`, `wolfram-debugging`, `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`; see [Built-in skills](#built-in-skills)). Other names → `AgentSkillNotFound`. |
 
-AgentTools never calls ``LLMSkillQ`` or other LLMFunctions internals; it reads an `LLMSkill`'s data association directly (`HoldPattern[LLMSkill][as_Association]`), which also works for deserialized skills. To *create* `LLMSkill`s it uses only the public constructors `LLMSkill[File[dir]]` and `LLMSkill[{name, description}, body]` (the association constructor requires LLMFunctions internals).
+AgentTools never calls ``LLMSkillQ`` or other LLMFunctions internals; it reads an `LLMSkill`'s data association directly (`HoldPattern[LLMSkill][as_Association]`), which also works for deserialized skills. The exception is the body: in LLMFunctions 2.4 and later (Wolfram 16.0), `LLMSkill[File[dir]]` stores a `"File"` key instead of `"Body"`, so a missing `"Body"` is taken from the public `"Body"` property, which reads `SKILL.md` (`skillDefinitionData`; such a skill is invalid once that file is gone). To *create* `LLMSkill`s it uses only the public constructors `LLMSkill[File[dir]]` and `LLMSkill[{name, description}, body]` (the association constructor requires LLMFunctions internals).
 
 ### Normalized skill source (internal)
 
@@ -154,7 +154,7 @@ metadata:                       (only if present; values converted to strings)
 <Body>
 ```
 
-The frontmatter is produced with `exportYAMLString`; line endings are `\n`; the file ends with exactly one newline; content is written as UTF-8 bytes. Frontmatter (including `allowed-tools`) is passed through as given: installing a paclet is already the trust boundary (its MCP server code runs with the user's privileges).
+The frontmatter is produced with `frontmatterYAMLString` (AgentTools' own YAML writer, not the built-in YAML exporter, which quotes every key and string); line endings are `\n`; the file ends with exactly one newline; content is written as UTF-8 bytes. Frontmatter (including `allowed-tools`) is passed through as given: installing a paclet is already the trust boundary (its MCP server code runs with the user's privileges).
 
 ### Hashing
 
@@ -375,10 +375,11 @@ $defaultAgentTools[ "Wolfram" ] = <|
     "Name"        -> "Wolfram",
     "Location"    -> "BuiltIn",
     "MCPServers"  -> { "Wolfram" },
-    "AgentSkills" -> { "wolfram-language", "wolfram-alpha", "wolfram-debugging" }
+    "AgentSkills" -> { "wolfram-language", "wolfram-alpha", "wolfram-debugging", "wolfram-agent-tools" }
 |>;
 (* likewise "WolframAlpha" -> { "wolfram-alpha" },
-   "WolframLanguage" and "WolframPacletDevelopment" -> { "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging" } *)
+   "WolframLanguage" and "WolframPacletDevelopment" ->
+       { "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging", "wolfram-agent-tools" } *)
 ```
 
 `$DefaultAgentTools := AgentToolsObject /@ KeySort @ $defaultAgentTools` (self-caching and protected, like `$DefaultMCPServers`; skill specs are names only, resolved lazily when they are used, so nothing machine-specific is baked into the MX).

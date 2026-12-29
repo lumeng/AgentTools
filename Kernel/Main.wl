@@ -41,8 +41,12 @@ System`DeployAgentTools;
 `MCPServerObject;
 `MCPServerObjectQ;
 `MCPServerObjects;
+`MCPSocketServerObject;
+`ResolveLLMSkill;
+`ResolveLLMTool;
 `RunCloudMCPServer;
 `StartMCPServer;
+`StartMCPSocketServer;
 `TestReportToolFunction;
 `UninstallAgentSkills;
 `UninstallMCPServer;
@@ -93,7 +97,6 @@ $AgentToolsContexts = {
     "Wolfram`AgentTools`Prompts`",
     "Wolfram`AgentTools`Server`",
     "Wolfram`AgentTools`SupportedClients`",
-    "Wolfram`AgentTools`TOML`",
     "Wolfram`AgentTools`Tools`",
     "Wolfram`AgentTools`UIResources`",
     "Wolfram`AgentTools`Utilities`",
@@ -144,8 +147,12 @@ $AgentToolsProtectedNames = "Wolfram`AgentTools`" <> # & /@ {
     "MCPServerObject",
     "MCPServerObjectQ",
     "MCPServerObjects",
+    "MCPSocketServerObject",
+    "ResolveLLMSkill",
+    "ResolveLLMTool",
     "RunCloudMCPServer",
     "StartMCPServer",
+    "StartMCPSocketServer",
     "TestReportToolFunction",
     "UninstallAgentSkills",
     "UninstallMCPServer",

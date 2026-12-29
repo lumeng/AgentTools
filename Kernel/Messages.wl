@@ -1,6 +1,8 @@
 BeginPackage[ "Wolfram`AgentTools`" ];
 
 AgentTools::usage                         = "AgentTools is a symbol for miscellaneous messages.";
+AgentTools::CloudAccountRequired          = "The MCP server \"`1`\" requires a Wolfram Cloud account with an LLMKit subscription to function. Sign in to your account in a Wolfram notebook, then try again.";
+AgentTools::CloudAccountSuggested         = "Warning: The MCP server \"`1`\" requires a Wolfram Cloud account with an LLMKit subscription for full functionality. Sign in to your account in a Wolfram notebook.";
 AgentTools::DeleteBuiltInMCPServer        = "The MCP server named \"`1`\" is built-in and cannot be deleted.";
 AgentTools::DeletedMCPServerObject        = "The MCP server \"`1`\" no longer exists.";
 AgentTools::DevelopmentModeUnavailable    = "Development mode is not available from `1`. This option requires an unbuilt paclet with a Scripts directory.";
@@ -37,8 +39,7 @@ AgentTools::InvalidProjectDirectory       = "Invalid project directory specifica
 AgentTools::UnsupportedOperatingSystem    = "Unsupported operating system: `1`.";
 AgentTools::MCPTimeout                    = "MCP request `1` timed out after `2` seconds.";
 AgentTools::UnknownTool                   = "Unknown tool: `1`.";
-AgentTools::InvalidTOMLFormat             = "Invalid TOML format in file `1` at line `2`: `3`.";
-AgentTools::InvalidYAMLFormat             = "Invalid YAML format in file `1` at line `2`: `3`.";
+AgentTools::InvalidYAMLFormat             = "Invalid YAML format in `1`.";
 
 (* PacletDocumentation messages *)
 AgentTools::NotebookFileExists            = "Notebook already exists: `1`.";
@@ -162,5 +163,13 @@ AgentTools::InvalidCommandLineArguments    = "Invalid value for CommandLineArgum
 AgentTools::CloudDeployFailed              = "Failed to deploy MCP server to the cloud: `1`.";
 AgentTools::NotCloudConnected              = "A cloud connection is required to deploy an MCP server. Use CloudConnect to sign in.";
 AgentTools::InvalidCloudTarget             = "Invalid cloud deployment target: `1`.";
+
+(* Socket server messages *)
+AgentTools::InvalidSocketServerPort           = "Invalid value for the \"Port\" option: `1`. Expected Automatic or an integer from 1 to 65535.";
+AgentTools::InvalidSocketServerPath           = "Invalid value for the \"Path\" option: `1`. Expected a string that starts with \"/\" and contains no whitespace, \"?\" or \"#\".";
+AgentTools::InvalidSocketServerAuthentication = "Invalid value for the \"Authentication\" option. Expected Automatic, None, a token (a nonempty string of visible ASCII characters without spaces) or a function.";
+AgentTools::InvalidSocketServerEvaluationFunction = "Invalid value for the \"EvaluationFunction\" option: `1`. Expected Automatic or a function.";
+AgentTools::InvalidKeepAliveInterval          = "Invalid value for the \"KeepAliveInterval\" option: `1`. Expected None or a positive number of seconds.";
+AgentTools::SocketServerListenFailed          = "Unable to listen for MCP connections on 127.0.0.1 (port `1`): `2`";
 
 EndPackage[ ];

@@ -30,7 +30,7 @@ A Wolfram Language toolkit for integrating with AI agents and LLMs — providing
 - **MCP prompts** for enhanced context and workflows
 - **MCP Apps** for interactive UI resources in supported clients (e.g., embedded notebook viewers, Wolfram\|Alpha result displays)
 - **MCP Roots** support so the server, evaluator, and external tools (`TestReport` and similar) resolve relative paths against the client's project directory
-- **Agent Skills** for distributing Wolfram tools as portable skills to AI coding agents (Claude Code, Cursor, Gemini CLI, VS Code, and [more](https://agentskills.io/)); the built-in skills (wolfram-language, wolfram-alpha, wolfram-notebooks, wolfram-paclets, wolfram-debugging) ship with the paclet, and `DeployAgentTools` installs them together with the matching MCP server
+- **Agent Skills** for distributing Wolfram tools as portable skills to AI coding agents (Claude Code, Cursor, Gemini CLI, VS Code, and [more](https://agentskills.io/)); the built-in skills (wolfram-language, wolfram-alpha, wolfram-notebooks, wolfram-paclets, wolfram-debugging, wolfram-agent-tools) ship with the paclet, and `DeployAgentTools` installs them together with the matching MCP server
 - **Paclet extensions** allowing third-party paclets to contribute MCP tools, prompts, and servers via the `"AgentTools"` extension
 - **Docker image** for running the MCP server in a container without a local Wolfram Engine installation
 
@@ -287,6 +287,8 @@ CreateMCPServer["My MCP Server", <|
 | `DeployAgentTools[target, tools]` | Deploy a bundle of MCP servers and agent skills (an `AgentToolsObject` or its name) to a client (see [docs/agent-tools-objects.md](docs/agent-tools-objects.md)) |
 | `InstallAgentSkills[client, skills]` | Copy agent skills into a client's skills directory (untracked) |
 | `UninstallAgentSkills[client, names]` | Remove agent skills from a client's skills directory (untracked) |
+| `ResolveLLMTool[name]` | The `LLMTool` that a tool name resolves to in an MCP server (built-in, paclet-qualified, Chatbook, or Wolfram LLM Tool Repository); `"AllowPacletInstall" -> True` installs a missing paclet |
+| `ResolveLLMSkill[name]` | The `LLMSkill` that a skill name resolves to in a bundle (built-in or paclet-qualified); `"AllowPacletInstall" -> True` installs a missing paclet |
 | `DeployAgentTools[All]` | Deploy tools to every client in `$SupportedClients` (see [docs/deploy-agent-tools.md](docs/deploy-agent-tools.md#deploying-to-all-clients)) |
 | `ValidateAgentToolsPacletExtension[paclet]` | Validate an `"AgentTools"` paclet extension |
 | `DeployedAgentTools[]` | List all tracked deployments |

@@ -62,7 +62,7 @@ $defaultAgentTools[ "Wolfram" ] = <|
     "Description" -> "Tools for general computation and knowledge",
     "Location"    -> "BuiltIn",
     "MCPServers"  -> { "Wolfram" },
-    "AgentSkills" -> { "wolfram-language", "wolfram-alpha", "wolfram-debugging" }
+    "AgentSkills" -> { "wolfram-language", "wolfram-alpha", "wolfram-debugging", "wolfram-agent-tools" }
 |>;
 
 (* ::**************************************************************************************************************:: *)
@@ -84,7 +84,9 @@ $defaultAgentTools[ "WolframLanguage" ] = <|
     "Description" -> "Tools for Wolfram Language development",
     "Location"    -> "BuiltIn",
     "MCPServers"  -> { "WolframLanguage" },
-    "AgentSkills" -> { "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging" }
+    "AgentSkills" -> {
+        "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging", "wolfram-agent-tools"
+    }
 |>;
 
 (* ::**************************************************************************************************************:: *)
@@ -95,7 +97,9 @@ $defaultAgentTools[ "WolframPacletDevelopment" ] = <|
     "Description" -> "Tools for Wolfram Paclet development",
     "Location"    -> "BuiltIn",
     "MCPServers"  -> { "WolframPacletDevelopment" },
-    "AgentSkills" -> { "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging" }
+    "AgentSkills" -> {
+        "wolfram-language", "wolfram-notebooks", "wolfram-paclets", "wolfram-debugging", "wolfram-agent-tools"
+    }
 |>;
 
 (* ::**************************************************************************************************************:: *)
@@ -560,6 +564,32 @@ agentToolsObjects[ pattern_, includeBuiltIn_, includeRemote_, updateSites_ ] := 
 ];
 
 agentToolsObjects // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*ResolveLLMSkill*)
+ResolveLLMSkill // beginDefinition;
+ResolveLLMSkill // Options = { "AllowPacletInstall" -> False };
+
+ResolveLLMSkill[ name_String? StringQ, opts: OptionsPattern[ ] ] :=
+    catchMine @ resolveLLMSkill[ name, TrueQ @ OptionValue[ "AllowPacletInstall" ] ];
+
+ResolveLLMSkill // endExportedDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*resolveLLMSkill*)
+(* Resolves a skill name as the agent skills of an AgentToolsObject are resolved (see toLLMSkill): a built-in skill or a
+   paclet-qualified skill. With allowInstall, the paclet of a paclet-qualified name is installed first if it is not
+   installed (as DeployAgentTools does). *)
+resolveLLMSkill // beginDefinition;
+
+resolveLLMSkill[ name_String, allowInstall_ ] := (
+    If[ allowInstall && pacletQualifiedNameQ @ name, ensurePacletForInstall @ name ];
+    toLLMSkill @ name
+);
+
+resolveLLMSkill // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)

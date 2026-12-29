@@ -36,22 +36,22 @@ wolframscript -code 'PacletInstall["Wolfram/AgentTools", UpdatePacletSites -> Tr
 wolframscript -code 'Wolfram`AgentTools`AgentToolsObject["WolframLanguage"]["AgentSkillNames"]'
 ```
 
-Wolfram 15 includes an older built-in copy of AgentTools. The first command installs the latest version, and Wolfram uses that version from then on. The second command should print `{wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging}`. If it prints `{}`, or the expression comes back unevaluated, the installed AgentTools cannot install agent skills. In that case use `InstallMCPServer` ([Step 5](#step-5-install-the-server)).
+Wolfram 15 includes an older built-in copy of AgentTools. The first command installs the latest version, and Wolfram uses that version from then on. The second command should print `{wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging, wolfram-agent-tools}`. If it prints `{}`, or the expression comes back unevaluated, the installed AgentTools cannot install agent skills. In that case use `InstallMCPServer` ([Step 5](#step-5-install-the-server)).
 
 ### Step 3: Choose a toolset
 
 | Toolset | MCP tools | Agent skills installed by `DeployAgentTools` |
 | --- | --- | --- |
-| `Wolfram` | `WolframContext`, `WolframLanguageEvaluator`, `WolframAlpha` | `wolfram-language`, `wolfram-alpha`, `wolfram-debugging` |
+| `Wolfram` | `WolframContext`, `WolframLanguageEvaluator`, `WolframAlpha` | `wolfram-language`, `wolfram-alpha`, `wolfram-debugging`, `wolfram-agent-tools` |
 | `WolframAlpha` | `WolframAlphaContext`, `WolframAlpha` | `wolfram-alpha` |
-| `WolframLanguage` | `WolframLanguageContext`, `WolframLanguageEvaluator`, `ReadNotebook`, `WriteNotebook`, `SymbolDefinition`, `CodeInspector`, `TestReport` | `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`, `wolfram-debugging` |
-| `WolframPacletDevelopment` | The `WolframLanguage` tools plus `CreateSymbolDoc`, `EditSymbolDoc`, `EditSymbolDocExamples`, `CheckPaclet`, `BuildPaclet`, `SubmitPaclet` | `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`, `wolfram-debugging` |
+| `WolframLanguage` | `WolframLanguageContext`, `WolframLanguageEvaluator`, `ReadNotebook`, `WriteNotebook`, `SymbolDefinition`, `CodeInspector`, `TestReport` | `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`, `wolfram-debugging`, `wolfram-agent-tools` |
+| `WolframPacletDevelopment` | The `WolframLanguage` tools plus `CreateSymbolDoc`, `EditSymbolDoc`, `EditSymbolDocExamples`, `CheckPaclet`, `BuildPaclet`, `SubmitPaclet` | `wolfram-language`, `wolfram-notebooks`, `wolfram-paclets`, `wolfram-debugging`, `wolfram-agent-tools` |
 
 - **Use cases:** `Wolfram` is for general computation and knowledge, `WolframAlpha` for Wolfram|Alpha queries only, and `WolframLanguage` for Wolfram Language development. `WolframPacletDevelopment` adds tools for writing documentation pages and for checking, building, and submitting paclets.
 - **Tools:** the `*Context` tools are semantic search (`WolframAlphaContext` over Wolfram|Alpha, `WolframLanguageContext` over Wolfram Language documentation and resources, `WolframContext` over both). `ReadNotebook`/`WriteNotebook` convert notebooks (`.nb`) to and from markdown, `SymbolDefinition` retrieves symbol definitions, `CodeInspector` reports code issues, and `TestReport` runs `.wlt` test files.
 - **Default toolset:** without a toolset argument, the client's default is used: `Wolfram` for Claude Desktop, Goose, and LM Studio, and `WolframLanguage` for every other client.
 - **One toolset per client:** all four toolsets use the MCP configuration key `Wolfram`, so a client (at a given user or project level) has only one of them. Switch with `OverwriteTarget -> True`, or use `"MCPServerName"` (Step 5) to install two side by side.
-- **LLMKit:** the context tools work best with an [LLMKit](https://www.wolfram.com/notebook-assistant-llm-kit) subscription. `WolframAlphaContext` requires one, so installing the `WolframAlpha` toolset fails with `LLMKitRequired` unless the kernel is connected to the Wolfram Cloud with an account that has LLMKit (use `Wolfram` instead). For the other toolsets, an `LLMKitSuggested` warning is informational only.
+- **LLMKit:** the context tools work best with an [LLMKit](https://www.wolfram.com/notebook-assistant-llm-kit) subscription. `WolframAlphaContext` requires one, so installing the `WolframAlpha` toolset fails unless the kernel is connected to the Wolfram Cloud with an account that has LLMKit (use `Wolfram` instead): with `CloudAccountRequired` if the kernel is not connected, otherwise with `LLMKitRequired`. For the other toolsets, a `CloudAccountSuggested` or `LLMKitSuggested` warning is informational only.
 
 ### Step 4: Choose `DeployAgentTools` or `InstallMCPServer`
 
@@ -283,7 +283,7 @@ The local `Wolfram` toolset already provides all three of these tools, so don't 
 
 ## Troubleshooting
 
-- **`LLMKitRequired`:** the local `WolframAlpha` toolset needs LLMKit. Use the `Wolfram` toolset or Wolfram Cloud MCP instead.
+- **`LLMKitRequired` or `CloudAccountRequired`:** the local `WolframAlpha` toolset needs LLMKit (`CloudAccountRequired`: the kernel is not even connected to the Wolfram Cloud). Use the `Wolfram` toolset or Wolfram Cloud MCP instead. For `CloudAccountRequired` or `CloudAccountSuggested`, a user who has LLMKit can sign in to their Wolfram Cloud account in a Wolfram notebook and run the installation again. Don't evaluate `CloudConnect[]` yourself: it waits for the user to sign in interactively.
 - **`DeploymentExists`:** a Wolfram toolset is already deployed for that client and location. Use `OverwriteTarget -> True` to replace it.
 - **`AgentSkillNotInstalled` (warning):** a different skill with the same name already exists. Everything else was installed. Keep the existing skill, or ask the user before using `OverwriteTarget -> All`.
 - **`UnknownInstallLocation`:** the client has no known configuration file on this operating system (for example, Claude Desktop on Linux). Use a `File[...]` target.

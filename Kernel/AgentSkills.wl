@@ -14,11 +14,12 @@ Needs[ "Wolfram`AgentTools`Common`" ];
    (Assets/AgentSkills, built by Scripts/BuildAgentSkills.wls). The values are delayed so that each directory is resolved
    in the paclet that is actually loaded, and nothing machine-specific is stored in the MX file. *)
 $defaultAgentSkills = <|
-    "wolfram-alpha"     :> builtInSkillDirectory[ "wolfram-alpha"     ],
-    "wolfram-debugging" :> builtInSkillDirectory[ "wolfram-debugging" ],
-    "wolfram-language"  :> builtInSkillDirectory[ "wolfram-language"  ],
-    "wolfram-notebooks" :> builtInSkillDirectory[ "wolfram-notebooks" ],
-    "wolfram-paclets"   :> builtInSkillDirectory[ "wolfram-paclets"   ]
+    "wolfram-agent-tools" :> builtInSkillDirectory[ "wolfram-agent-tools" ],
+    "wolfram-alpha"       :> builtInSkillDirectory[ "wolfram-alpha"       ],
+    "wolfram-debugging"   :> builtInSkillDirectory[ "wolfram-debugging"   ],
+    "wolfram-language"    :> builtInSkillDirectory[ "wolfram-language"    ],
+    "wolfram-notebooks"   :> builtInSkillDirectory[ "wolfram-notebooks"   ],
+    "wolfram-paclets"     :> builtInSkillDirectory[ "wolfram-paclets"     ]
 |>;
 
 (* Entries that are never copied, hashed, or counted as modifications (compared case-insensitively): *)
@@ -154,12 +155,13 @@ toAgentSkillSource // beginDefinition;
 toAgentSkillSource[ spec_ ] :=
     toAgentSkillSource[ spec, None ];
 
-(* LLMSkill objects (read as raw data, so this also works for deserialized skills) *)
-toAgentSkillSource[ HoldPattern[ LLMSkill ][ as_Association ], default: _String | None ] :=
+(* LLMSkill objects (read as raw data, so this also works for deserialized skills; a generated SKILL.md gets the body
+   from skillDefinitionData) *)
+toAgentSkillSource[ skill: HoldPattern[ LLMSkill ][ as_Association ], default: _String | None ] :=
     With[ { dir = usableSkillLocation @ Lookup[ as, "Location", None ] },
         If[ StringQ @ dir,
             directorySkillSource[ dir, Lookup[ as, "Name" ], Lookup[ as, "Description" ] ],
-            generatedSkillSource[ as, default ]
+            generatedSkillSource[ skillDefinitionData @ skill, default ]
         ]
     ];
 
@@ -305,7 +307,9 @@ pacletSkillSource // endDefinition;
 (* ::Subsubsection::Closed:: *)
 (*definitionSkillSource*)
 definitionSkillSource // beginDefinition;
-definitionSkillSource[ HoldPattern[ LLMSkill ][ as_Association ], id_String ] := generatedSkillSource[ as, id ];
+definitionSkillSource[ skill: HoldPattern[ LLMSkill ][ _Association ], id_String ] :=
+    generatedSkillSource[ skillDefinitionData @ skill, id ];
+
 definitionSkillSource[ as_Association, id_String ] := generatedSkillSource[ as, id ];
 definitionSkillSource[ _, id_String ] := throwFailure[ "InvalidPacletSkillDefinition", id ];
 definitionSkillSource // endDefinition;
@@ -395,9 +399,10 @@ readSkillDirectory // endDefinition;
 (* ::**************************************************************************************************************:: *)
 (* ::Subsubsection::Closed:: *)
 (*parseSkillMarkdown*)
-(* Reads the name, description, and body of a skill directory's SKILL.md with AgentTools' own YAML parser. This is the
-   fallback for LLMSkill[File[dir]], which fails for frontmatter containing characters in U+0080-U+00FF (e.g. an accented letter),
-   because it parses the decoded text with ImportString[..., "YAML"]. Returns the skill data or $Failed. *)
+(* Reads the name, description, and body of a skill directory's SKILL.md with importYAMLString, which imports the
+   frontmatter as UTF-8 bytes. This is the fallback for LLMSkill[File[dir]], which fails for frontmatter containing
+   characters in U+0080-U+00FF (e.g. an accented letter), because it parses the decoded text with
+   ImportString[..., "YAML"], which reads its string argument as UTF-8 bytes. Returns the skill data or $Failed. *)
 parseSkillMarkdown // beginDefinition;
 
 parseSkillMarkdown[ dir_String ] :=
@@ -495,7 +500,7 @@ generateSkillMarkdown[ as_Association ] := Enclose[
         |>;
 
         frontmatter = Join[ frontmatter, KeyDrop[ additional, $reservedFrontmatterKeys ] ];
-        yaml = ConfirmBy[ exportYAMLString @ frontmatter, StringQ, "YAML" ];
+        yaml = ConfirmBy[ frontmatterYAMLString @ frontmatter, StringQ, "YAML" ];
         body = normalizeSkillBody @ Lookup[ as, "Body", "" ];
 
         StringJoin[ "---\n", yaml, "\n---\n", If[ body === "", "", { "\n", body, "\n" } ] ]

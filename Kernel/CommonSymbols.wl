@@ -29,6 +29,7 @@ BeginPackage[ "Wolfram`AgentTools`Common`" ];
 `catchMine;
 `catchTop;
 `catchTopAs;
+`catchTopIsolated;
 `chatbookVersionCheck;
 `cloudDeployDirectory;
 `defaultEnvironment;
@@ -55,6 +56,7 @@ BeginPackage[ "Wolfram`AgentTools`Common`" ];
 `llmKitUsageLimitMessage;
 `makeDeploymentBoxes;
 `makeMCPServerObjectBoxes;
+`makeMCPSocketServerObjectBoxes;
 `mcpServerDirectory;
 `mcpServerFile;
 `mcpServerInstallations;
@@ -65,6 +67,7 @@ BeginPackage[ "Wolfram`AgentTools`Common`" ];
 `readCloudWXF;
 `readRawJSONFile;
 `readWXFFile;
+`redactSecrets;
 `relatedDocumentation;
 `relatedWolframAlphaResults;
 `relatedWolframContext;
@@ -73,21 +76,16 @@ BeginPackage[ "Wolfram`AgentTools`Common`" ];
 `throwTop;
 `toJSRegex;
 `validateMCPServerObjectData;
+`withFailureSecrets;
 `writeCloudWXF;
 `writeRawJSONFile;
 `writeRawJSONString;
 `writeWXFFile;
 
-(* TOML support for Codex: *)
-`getMCPServers;
-`readTOMLFile;
-`removeMCPServer;
-`setMCPServer;
-`writeTOMLFile;
-
-(* YAML support for Goose: *)
+(* YAML support for Goose, Continue, and SKILL.md frontmatter: *)
 `exportYAML;
 `exportYAMLString;
+`frontmatterYAMLString;
 `importYAML;
 `importYAMLString;
 
@@ -217,6 +215,7 @@ BeginPackage[ "Wolfram`AgentTools`Common`" ];
 `getAgentToolsItemDeclaration;
 `resolvePacletBundle;
 `resolvePacletSkill;
+`skillDefinitionData;
 
 (* Agent skills (AgentSkills.wl): *)
 `$defaultAgentSkills;

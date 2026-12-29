@@ -439,6 +439,127 @@ VerificationTest[
     SameTest -> SameQ,
     TestID   -> "CheckLLMKitRequirements-DisabledSkipsCheck"
 ]
+
+(* Without a cloud connection, the LLMKit check asks for a cloud account instead of an LLMKit subscription. For a server
+   that requires LLMKit, it first prompts to connect: at most once per session, and only in a notebook front end
+   session, outside of an MCP server and of preemptive evaluations. llmKitCloudCheck runs the check n times for a new
+   server with the given default tool, in a kernel that has never prompted. The keys of state mock the cloud state:
+   "Connected" (initially), "Connects" (whether CloudConnect connects), "Subscribed" (LLMKit), and the kernel:
+   "Notebooks" (a front end), "MCPEvaluation" (running in an MCP server), and "Synchronous" (a preemptive evaluation).
+   They are all False by default, except "Notebooks". Returns the check results and the number of prompts. *)
+llmKitCloudCheck[ tool_String, env_String, n_Integer, state_Association ] := Module[ { server, prompts = 0, results },
+    server = CreateMCPServer[
+        StringJoin[ "TestServer_LLMKitCloud_", CreateUUID[ ] ],
+        LLMConfiguration @ <| "Tools" -> { $DefaultMCPTools[ tool ] } |>
+    ];
+    results = Block[
+        {
+            $CloudConnected        = Lookup[ state, "Connected", False ],
+            $EvaluationEnvironment = env,
+            CloudConnect           = Function[ prompts++; If[ Lookup[ state, "Connects", False ], $CloudConnected = True ]; $Failed ],
+            Wolfram`AgentTools`Common`llmKitSubscribedQ = ( Lookup[ state, "Subscribed", False ] & ),
+            Wolfram`AgentTools`Common`getLLMKitInfo     = ( <| "buyNowUrl" -> "https://www.wolfram.com" |> & ),
+            Wolfram`AgentTools`Common`$mcpEvaluation    = Lookup[ state, "MCPEvaluation", False ],
+            $Notebooks             = Lookup[ state, "Notebooks", True ],
+            $SynchronousEvaluation = Lookup[ state, "Synchronous", False ],
+            Wolfram`AgentTools`InstallMCPServer`Private`$cloudConnectPrompted = False
+        },
+        Table[ Wolfram`AgentTools`InstallMCPServer`Private`checkLLMKitRequirements @ server, n ]
+    ];
+    DeleteObject @ server;
+    { results, prompts }
+];
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 2, <| |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ], Failure[ "AgentTools::CloudAccountRequired", _ ] }, 1 },
+    { AgentTools::CloudAccountRequired, AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoCloudPromptsOnce"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connects" -> True, "Subscribed" -> True |> ],
+    { { None }, 1 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-PromptConnects"
+]
+
+(* Installing a server that only suggests LLMKit succeeds anyway, so it doesn't prompt *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageContext", "Session", 1, <| |> ],
+    { { "Suggested" }, 0 },
+    { AgentTools::CloudAccountSuggested },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptSuggested"
+]
+
+(* Without a front end, CloudConnect[] reads a verification code from stdin, where no one may be there to answer *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Notebooks" -> False |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptWithoutFrontEnd"
+]
+
+(* A script can use a front end (UsingFrontEnd), but no one is there to sign in *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Script", 1, <| |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptInScript"
+]
+
+(* The dialog would hold up the agent's request, e.g. in a socket server running in a front end kernel *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "MCPEvaluation" -> True |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptInMCPServer"
+]
+
+(* The login dialog refuses to open in a preemptive evaluation, such as a Dynamic's setter *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Synchronous" -> True |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptPreemptive"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageEvaluator", "Session", 1, <| |> ],
+    { { None }, 0 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-NoLLMKitToolsNoPrompt"
+]
+
+(* With a cloud connection, the check asks for an LLMKit subscription *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connected" -> True |> ],
+    { { Failure[ "AgentTools::LLMKitRequired", _ ] }, 0 },
+    { AgentTools::LLMKitRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedNotSubscribedRequired"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageContext", "Session", 1, <| "Connected" -> True |> ],
+    { { "Suggested" }, 0 },
+    { AgentTools::LLMKitSuggested },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedNotSubscribedSuggested"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connected" -> True, "Subscribed" -> True |> ],
+    { { None }, 0 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedSubscribed"
+]
 (* :!CodeAnalysis::EndBlock:: *)
 
 (* ::**************************************************************************************************************:: *)
@@ -1010,52 +1131,6 @@ VerificationTest[
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
-(*TOML Parsing and Writing*)
-VerificationTest[
-    toml = Wolfram`AgentTools`Common`readTOMLFile @ FileNameJoin @ { $TemporaryDirectory, "nonexistent.toml" };
-    toml[ "Data" ],
-    <| |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-NonExistent"
-]
-
-VerificationTest[
-    Module[ { tempFile, content },
-        tempFile = First @ testTOMLFile[];
-        content = "[section]\nkey = \"value\"\nnumber = 42\nenabled = true\n";
-        WriteString[ tempFile, content ];
-        Close @ tempFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ tempFile;
-        DeleteFile @ tempFile;
-        toml[ "Data", "section" ]
-    ],
-    <| "key" -> "value", "number" -> 42, "enabled" -> True |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-BasicParsing"
-]
-
-VerificationTest[
-    Module[ { tempFile, content },
-        tempFile = First @ testTOMLFile[];
-        content = "[mcp_servers.TestServer]\ncommand = \"wolfram\"\nargs = [\"-run\", \"test\"]\nenv = { KEY = \"value\" }\nenabled = true\n";
-        WriteString[ tempFile, content ];
-        Close @ tempFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ tempFile;
-        DeleteFile @ tempFile;
-        toml[ "Data", "mcp_servers", "TestServer" ]
-    ],
-    <|
-        "command" -> "wolfram",
-        "args" -> { "-run", "test" },
-        "env" -> <| "KEY" -> "value" |>,
-        "enabled" -> True
-    |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-MCPServerSection"
-]
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
 (*Basic Codex Install/Uninstall*)
 VerificationTest[
     codexConfigFile = testTOMLFile[];
@@ -1074,13 +1149,9 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { content, toml },
-        content = ReadString @ codexConfigFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        KeyExistsQ[ toml[ "Data", "mcp_servers" ], "Wolfram" ]
-    ],
-    True,
-    SameTest -> Equal,
+    Import[ codexConfigFile, "TOML" ][ "mcp_servers", "Wolfram" ],
+    KeyValuePattern @ { "command" -> _String, "args" -> { __String }, "env" -> _? AssociationQ, "enabled" -> True },
+    SameTest -> MatchQ,
     TestID   -> "InstallMCPServer-Codex-VerifyContent"
 ]
 
@@ -1103,10 +1174,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        ! KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    ! KeyExistsQ[ Lookup[ Import[ codexConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
     TestID   -> "UninstallMCPServer-Codex-VerifyRemoval"
@@ -1133,9 +1201,8 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { toml, mcpServers },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        mcpServers = Lookup[ toml[ "Data" ], "mcp_servers", <| |> ];
+    Module[ { mcpServers },
+        mcpServers = Lookup[ Import[ codexConfigFile, "TOML" ], "mcp_servers", <| |> ];
         KeyExistsQ[ mcpServers, "Wolfram" ] && Length[ Keys @ mcpServers ] === 1
     ],
     True,
@@ -1168,13 +1235,10 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { content },
-        content = ReadString @ codexConfigFile;
-        StringContainsQ[ content, "model = \"gpt-4\"" ] &&
-        StringContainsQ[ content, "history_size = 100" ] &&
-        StringContainsQ[ content, "[mcp_servers.Wolfram]" ]
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        { data[ "model" ], data[ "history_size" ], KeyExistsQ[ data[ "mcp_servers" ], "Wolfram" ] }
     ],
-    True,
+    { "gpt-4", 100, True },
     SameTest -> Equal,
     TestID   -> "InstallMCPServer-Codex-VerifyPreserved"
 ]
@@ -1184,6 +1248,176 @@ VerificationTest[
     { Null },
     SameTest -> MatchQ,
     TestID   -> "InstallMCPServer-Codex-PreserveExisting-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Preserve Other Servers (Codex)*)
+(* Installing must keep every key of the other servers, not just command/args/env/enabled *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[
+            stream,
+            StringJoin[
+                "[mcp_servers.github]\n",
+                "url = \"https://api.githubcopilot.com/mcp/\"\n",
+                "bearer_token_env_var = \"GITHUB_TOKEN\"\n",
+                "startup_timeout_sec = 20\n",
+                "\n",
+                "[mcp_servers.docs]\n",
+                "command = \"npx\"\n",
+                "cwd = \"/tmp\"\n",
+                "\n",
+                "[mcp_servers.docs.tools.search]\n",
+                "approval_mode = \"approve\"\n"
+            ]
+        ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-PreserveOtherServers"
+]
+
+VerificationTest[
+    With[ { servers = Import[ codexConfigFile, "TOML" ][ "mcp_servers" ] },
+        {
+            Sort @ Keys @ servers,
+            servers[ "github", "url" ],
+            servers[ "github", "bearer_token_env_var" ],
+            servers[ "github", "startup_timeout_sec" ],
+            servers[ "docs", "cwd" ],
+            servers[ "docs", "tools", "search", "approval_mode" ]
+        }
+    ],
+    { { "docs", "github", "Wolfram" }, "https://api.githubcopilot.com/mcp/", "GITHUB_TOKEN", 20, "/tmp", "approve" },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyOtherServers"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-PreserveOtherServers-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Non-ASCII Keys (Codex)*)
+(* TOML only allows ASCII bare keys, so a key such as "d\[EAcute]veloppement" must stay quoted when the file is rewritten *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite[ First @ codexConfigFile, CharacterEncoding -> "UTF-8" ];
+        WriteString[ stream, "profile = \"d\[EAcute]veloppement\"\n\n[profiles.\"d\[EAcute]veloppement\"]\nmodel = \"o3\"\n" ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-NonASCIIKeys"
+]
+
+VerificationTest[
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        {
+            data[ "profile" ],
+            data[ "profiles", "d\[EAcute]veloppement", "model" ],
+            (* Non-ASCII characters are escaped, so no bare key can contain one *)
+            Max @ Normal @ ReadByteArray @ First @ codexConfigFile < 128
+        }
+    ],
+    { "d\[EAcute]veloppement", "o3", True },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyNonASCIIKeys"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-NonASCIIKeys-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Multi-Line Strings (Codex)*)
+(* By default the built-in export writes a value with a newline as '''...''' even when it contains ''', which is
+   invalid TOML, and drops a leading newline *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[
+            stream,
+            StringJoin[
+                "developer_instructions = \"\"\"\n",
+                "Use docstrings like:\n",
+                "'''\n",
+                "Summary line.\n",
+                "'''\n",
+                "\"\"\"\n",
+                "leading = \"\\nindented\"\n"
+            ]
+        ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-MultiLineStrings"
+]
+
+VerificationTest[
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        { data[ "developer_instructions" ], data[ "leading" ], KeyExistsQ[ data[ "mcp_servers" ], "Wolfram" ] }
+    ],
+    { "Use docstrings like:\n'''\nSummary line.\n'''\n", "\nindented", True },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyMultiLineStrings"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-MultiLineStrings-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Refuse to Overwrite Unparseable TOML (Codex)*)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[ stream, "model = \"gpt-5\"\n[mcp_servers.Other\ncommand = \"other\"\n" ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Failure,
+    { InstallMCPServer::InvalidMCPConfiguration },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-RefusesUnparseableTOML"
+]
+
+VerificationTest[
+    (* The file must NOT have been overwritten *)
+    ReadString @ First @ codexConfigFile,
+    "model = \"gpt-5\"\n[mcp_servers.Other\ncommand = \"other\"\n",
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-PreservesUnparseableTOML"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-RefusesUnparseableTOML-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1238,10 +1472,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexProjectConfigFile;
-        KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    KeyExistsQ[ Lookup[ Import[ codexProjectConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
     TestID   -> "InstallMCPServer-Codex-ProjectVerifyContent"
@@ -1255,10 +1486,7 @@ VerificationTest[
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexProjectConfigFile;
-        ! KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    ! KeyExistsQ[ Lookup[ Import[ codexProjectConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
     TestID   -> "UninstallMCPServer-Codex-ProjectVerifyRemoval"
@@ -1417,9 +1645,9 @@ VerificationTest[
 VerificationTest[
     Module[ { content },
         content = ReadString @ gooseConfigFile;
-        StringContainsQ[ content, "extensions:" ] &&
-            StringContainsQ[ content, "cmd:" ] &&
-            StringContainsQ[ content, "type: stdio" ]
+        StringContainsQ[ content, "\"extensions\":" ] &&
+            StringContainsQ[ content, "\"cmd\":" ] &&
+            StringContainsQ[ content, "\"type\": \"stdio\"" ]
     ],
     True,
     SameTest -> Equal,

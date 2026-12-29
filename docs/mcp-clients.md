@@ -503,6 +503,8 @@ KEY = "value"
 
 Note: Project-level Codex configuration is stored in `.codex/config.toml`. This lets `InstallMCPServer[{"Codex", "/path/to/project"}]` install a server for just that project.
 
+Note: `InstallMCPServer` and `UninstallMCPServer` (and `DeployAgentTools`, which uses the same code) read and write `config.toml` with the built-in `Import`/`Export` (`"TOML"` format), so they rewrite the whole file: values in other tables are kept, but comments are removed, keys are re-sorted, multi-line strings are written as single-line strings with `\n` escapes, and non-ASCII characters are written as `\u` escapes (so that non-ASCII keys stay quoted, as TOML requires). A file that can't be parsed is never rewritten (`InvalidMCPConfiguration`).
+
 ### OpenCode
 
 | Scope | Config Location |
@@ -622,7 +624,7 @@ Several clients share a skills directory (Codex, Goose, and Zed; Copilot CLI and
 `DeployAgentTools` deploys the MCP servers and agent skills of an `AgentToolsObject` together as one tracked unit that `DeleteObject` removes again; it uses the user skills directory for a `"ClientName"` target and the project skills directory for a `{"ClientName", dir}` target. `InstallAgentSkills` and `UninstallAgentSkills` are the low-level functions that copy skills into (or remove them from) a skills directory without any tracking:
 
 ```wl
-(* Deploy a built-in toolset: the WolframLanguage MCP server plus the wolfram-language, wolfram-notebooks, wolfram-paclets, and wolfram-debugging skills *)
+(* Deploy a built-in toolset: the WolframLanguage MCP server plus the wolfram-language, wolfram-notebooks, wolfram-paclets, wolfram-debugging, and wolfram-agent-tools skills *)
 DeployAgentTools["ClaudeCode", "WolframLanguage"]
 
 (* Deploy a bundle of MCP servers and agent skills *)
@@ -844,6 +846,8 @@ Controls whether to check LLMKit subscription requirements:
 |-------|----------|
 | `True` (default) | Warns or errors if tools require LLMKit subscription |
 | `False` | Skips the LLMKit check |
+
+LLMKit subscriptions belong to Wolfram Cloud accounts, so if the kernel isn't connected to the Wolfram Cloud, the check issues `CloudAccountRequired` or `CloudAccountSuggested` instead of `LLMKitRequired` or `LLMKitSuggested`. For a server that requires LLMKit (whose installation fails without it), the check first evaluates `CloudConnect[]` to show the login dialog. It does this at most once per kernel session, and only in a notebook front end session (`$Notebooks`, with `$EvaluationEnvironment` `"Session"`), outside of an MCP server and of preemptive evaluations (`$SynchronousEvaluation`). Without a front end, `CloudConnect[]` reads a verification code from stdin, where no one may be there to answer.
 
 ### ApplicationName
 
