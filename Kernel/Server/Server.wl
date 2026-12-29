@@ -31,6 +31,13 @@ BeginPackage[ "Wolfram`AgentTools`Server`" ];
    transport (Cloud.wl) to describe a server for the /api/info landing-page endpoint. *)
 `serverToolListData;
 
+(* Modern (2026-07-28 and later) request handling: defined in Shared.wl and also used by the cloud transport (Cloud.wl)
+   to validate a request and choose the HTTP status before dispatching it. *)
+`modernRequestError;
+`modernRequestQ;
+`requestMetaValue;
+`unsupportedProtocolVersionError;
+
 Begin[ "`Private`" ];
 
 Needs[ "Wolfram`AgentTools`"        ];
@@ -54,6 +61,11 @@ Needs[ "Wolfram`AgentTools`Common`" ];
    WriteNotebook swaps in a cloud-object writer when $MCPEvaluationEnvironment === "Cloud". *)
 $MCPEvaluationEnvironment = None;
 $MCPTransport             = None;
+
+(* Exported descriptor of the current client, for custom tools that adapt their results to it: True while handling a
+   request from a client that supports MCP Apps (when MCP Apps are enabled on the server), and False otherwise. It
+   reads $clientSupportsUI, which each transport sets per session (local) or request (cloud). *)
+$MCPClientSupportsUI := TrueQ @ $clientSupportsUI;
 
 (* Exported descriptors of the standalone MCP server product: a kernel that only runs the MCP server, without a full
    Mathematica installation and under its own licensing. Nothing in this paclet sets them; the standalone application

@@ -5,21 +5,21 @@ VerificationTest[
     Needs[ "Wolfram`AgentToolsTests`", FileNameJoin @ { DirectoryName @ $TestFileName, "Common.wl" } ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "GetDefinitions@@Tests/PacletExtension.wlt:4,1-9,2"
+    TestID   -> "GetDefinitions"
 ]
 
 VerificationTest[
     Needs[ "Wolfram`AgentTools`" ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "LoadContext@@Tests/PacletExtension.wlt:11,1-16,2"
+    TestID   -> "LoadContext"
 ]
 
 VerificationTest[
     $testResourceDirectory = FileNameJoin @ { DirectoryName[ $TestFileName, 2 ], "TestResources" },
     _? DirectoryQ,
     SameTest -> MatchQ,
-    TestID   -> "TestResourcesDirectory@@Tests/PacletExtension.wlt:18,1-23,2"
+    TestID   -> "TestResourcesDirectory"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -32,7 +32,7 @@ VerificationTest[
     $mockPacletTest[ "Name" ],
     "MockMCPPacletTest",
     SameTest -> MatchQ,
-    TestID   -> "MockPacletSetup-PerItem@@Tests/PacletExtension.wlt:29,1-36,2"
+    TestID   -> "MockPacletSetup-PerItem"
 ]
 
 (* Load mock paclet with combined definition files *)
@@ -42,7 +42,7 @@ VerificationTest[
     $mockPacletCombined[ "Name" ],
     "MockMCPPacletCombined",
     SameTest -> MatchQ,
-    TestID   -> "MockPacletSetup-Combined@@Tests/PacletExtension.wlt:39,1-46,2"
+    TestID   -> "MockPacletSetup-Combined"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -52,21 +52,21 @@ VerificationTest[
     obj = MCPServerObject[ "MockMCPPacletTest/TestServer" ],
     _MCPServerObject? MCPServerObjectQ,
     SameTest -> MatchQ,
-    TestID   -> "ResolveMCPServerObject-Valid@@Tests/PacletExtension.wlt:51,1-56,2"
+    TestID   -> "ResolveMCPServerObject-Valid"
 ]
 
 VerificationTest[
     tools = obj[ "Tools" ],
     { __LLMTool },
     SameTest -> MatchQ,
-    TestID   -> "ResolveMCPServerObject-Tools@@Tests/PacletExtension.wlt:58,1-63,2"
+    TestID   -> "ResolveMCPServerObject-Tools"
 ]
 
 VerificationTest[
     #[ "Name" ] & /@ tools,
     { "TestTool", "DescribedTool", "LLMToolTest" },
     SameTest -> MatchQ,
-    TestID   -> "ResolveMCPServerObject-Tools-Names@@Tests/PacletExtension.wlt:65,1-70,2"
+    TestID   -> "ResolveMCPServerObject-Tools-Names"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -82,37 +82,37 @@ VerificationTest[
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ "Wolfram/JIRALink/GetIssue" ],
     True,
-    TestID -> "pacletQualifiedNameQ-ThreeSegment@@Tests/PacletExtension.wlt:82,1-86,2"
+    TestID -> "pacletQualifiedNameQ-ThreeSegment"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ "JIRALink/GetIssue" ],
     True,
-    TestID -> "pacletQualifiedNameQ-TwoSegment@@Tests/PacletExtension.wlt:88,1-92,2"
+    TestID -> "pacletQualifiedNameQ-TwoSegment"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ "WolframAlpha" ],
     False,
-    TestID -> "pacletQualifiedNameQ-NoSlash@@Tests/PacletExtension.wlt:94,1-98,2"
+    TestID -> "pacletQualifiedNameQ-NoSlash"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ "" ],
     False,
-    TestID -> "pacletQualifiedNameQ-EmptyString@@Tests/PacletExtension.wlt:100,1-104,2"
+    TestID -> "pacletQualifiedNameQ-EmptyString"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ 123 ],
     False,
-    TestID -> "pacletQualifiedNameQ-NonString@@Tests/PacletExtension.wlt:106,1-110,2"
+    TestID -> "pacletQualifiedNameQ-NonString"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`pacletQualifiedNameQ[ ],
     False,
-    TestID -> "pacletQualifiedNameQ-NoArgs@@Tests/PacletExtension.wlt:112,1-116,2"
+    TestID -> "pacletQualifiedNameQ-NoArgs"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -122,28 +122,28 @@ VerificationTest[
     Wolfram`AgentTools`Common`parsePacletQualifiedName[ "JIRALink/GetIssue" ],
     <| "PacletName" -> "JIRALink", "ItemName" -> "GetIssue" |>,
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-TwoSegment@@Tests/PacletExtension.wlt:121,1-126,2"
+    TestID   -> "parsePacletQualifiedName-TwoSegment"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`parsePacletQualifiedName[ "Wolfram/JIRALink/GetIssue" ],
     <| "PacletName" -> "Wolfram/JIRALink", "ItemName" -> "GetIssue" |>,
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-ThreeSegment@@Tests/PacletExtension.wlt:128,1-133,2"
+    TestID   -> "parsePacletQualifiedName-ThreeSegment"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`parsePacletQualifiedName[ "Wolfram/JIRALink/ProjectManagement" ],
     <| "PacletName" -> "Wolfram/JIRALink", "ItemName" -> "ProjectManagement" |>,
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-ThreeSegmentServer@@Tests/PacletExtension.wlt:135,1-140,2"
+    TestID   -> "parsePacletQualifiedName-ThreeSegmentServer"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`parsePacletQualifiedName[ "MyPaclet/MyTool" ],
     <| "PacletName" -> "MyPaclet", "ItemName" -> "MyTool" |>,
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-SimpleTwoSegment@@Tests/PacletExtension.wlt:142,1-147,2"
+    TestID   -> "parsePacletQualifiedName-SimpleTwoSegment"
 ]
 
 (* Invalid inputs should produce failures *)
@@ -152,7 +152,7 @@ VerificationTest[
     _Failure,
     { General::AgentToolsInternal },
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-NoSlash@@Tests/PacletExtension.wlt:150,1-156,2"
+    TestID   -> "parsePacletQualifiedName-NoSlash"
 ]
 
 VerificationTest[
@@ -160,7 +160,7 @@ VerificationTest[
     _Failure,
     { General::AgentToolsInternal },
     SameTest -> MatchQ,
-    TestID   -> "parsePacletQualifiedName-TooManySegments@@Tests/PacletExtension.wlt:158,1-164,2"
+    TestID   -> "parsePacletQualifiedName-TooManySegments"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -170,7 +170,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`findAgentToolsPaclets[ ],
     { ___PacletObject },
     SameTest -> MatchQ,
-    TestID   -> "findAgentToolsPaclets-ReturnsList@@Tests/PacletExtension.wlt:169,1-174,2"
+    TestID   -> "findAgentToolsPaclets-ReturnsList"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -180,7 +180,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsExtension[ $mockPacletTest ],
     { "AgentTools", _Association },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsExtension-Valid@@Tests/PacletExtension.wlt:179,1-184,2"
+    TestID   -> "getAgentToolsExtension-Valid"
 ]
 
 VerificationTest[
@@ -191,7 +191,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletExtensionNotFound },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsExtension-NoExtension@@Tests/PacletExtension.wlt:186,1-195,2"
+    TestID   -> "getAgentToolsExtension-NoExtension"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -201,7 +201,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsExtensionData[ $mockPacletTest ],
     _Association? (KeyExistsQ[ #, "Tools" ] &),
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsExtensionData-Valid@@Tests/PacletExtension.wlt:200,1-205,2"
+    TestID   -> "getAgentToolsExtensionData-Valid"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -211,7 +211,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsExtensionDirectory[ $mockPacletTest ],
     _String? DirectoryQ,
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsExtensionDirectory-Valid@@Tests/PacletExtension.wlt:210,1-215,2"
+    TestID   -> "getAgentToolsExtensionDirectory-Valid"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -221,28 +221,28 @@ VerificationTest[
     Wolfram`AgentTools`PacletExtension`Private`extractItemName[ "MyTool" ],
     "MyTool",
     SameTest -> MatchQ,
-    TestID   -> "extractItemName-StringForm@@Tests/PacletExtension.wlt:220,1-225,2"
+    TestID   -> "extractItemName-StringForm"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`PacletExtension`Private`extractItemName[ { "MyTool", "A description" } ],
     "MyTool",
     SameTest -> MatchQ,
-    TestID   -> "extractItemName-ListForm@@Tests/PacletExtension.wlt:227,1-232,2"
+    TestID   -> "extractItemName-ListForm"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`PacletExtension`Private`extractItemName[ <| "Name" -> "MyTool", "Description" -> "test" |> ],
     "MyTool",
     SameTest -> MatchQ,
-    TestID   -> "extractItemName-AssociationForm@@Tests/PacletExtension.wlt:234,1-239,2"
+    TestID   -> "extractItemName-AssociationForm"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`PacletExtension`Private`extractItemName[ 123 ],
     $Failed,
     SameTest -> MatchQ,
-    TestID   -> "extractItemName-Invalid@@Tests/PacletExtension.wlt:241,1-246,2"
+    TestID   -> "extractItemName-Invalid"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -252,28 +252,28 @@ VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletTest, "Tools" ],
     { "TestTool", "DescribedTool", "AssocTool", "LLMToolTest" },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsDeclaredItems-Tools@@Tests/PacletExtension.wlt:251,1-256,2"
+    TestID   -> "getAgentToolsDeclaredItems-Tools"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletTest, "MCPServers" ],
     { "TestServer" },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsDeclaredItems-MCPServers@@Tests/PacletExtension.wlt:258,1-263,2"
+    TestID   -> "getAgentToolsDeclaredItems-MCPServers"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletTest, "MCPPrompts" ],
     { "TestPrompt" },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsDeclaredItems-MCPPrompts@@Tests/PacletExtension.wlt:265,1-270,2"
+    TestID   -> "getAgentToolsDeclaredItems-MCPPrompts"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletTest, "NonExistentType" ],
     { },
     SameTest -> MatchQ,
-    TestID   -> "getAgentToolsDeclaredItems-EmptyType@@Tests/PacletExtension.wlt:272,1-277,2"
+    TestID   -> "getAgentToolsDeclaredItems-EmptyType"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -283,14 +283,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`findInstalledPaclet[ "MockMCPPacletTest" ],
     _PacletObject,
     SameTest -> MatchQ,
-    TestID   -> "findInstalledPaclet-Found@@Tests/PacletExtension.wlt:282,1-287,2"
+    TestID   -> "findInstalledPaclet-Found"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`findInstalledPaclet[ "CompletelyNonExistentPaclet12345" ],
     _Failure,
     SameTest -> MatchQ,
-    TestID   -> "findInstalledPaclet-NotFound@@Tests/PacletExtension.wlt:289,1-294,2"
+    TestID   -> "findInstalledPaclet-NotFound"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -303,7 +303,7 @@ VerificationTest[
     Wolfram`AgentTools`PacletExtension`Private`$pacletDefinitionCache,
     <| |>,
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-ClearCache@@Tests/PacletExtension.wlt:301,1-307,2"
+    TestID   -> "loadPacletDefinitionFile-ClearCache"
 ]
 
 (* Per-item tool file *)
@@ -311,7 +311,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletTest, "Tools", "TestTool" ],
     KeyValuePattern[ { "Name" -> "TestTool", "Description" -> "A test tool" } ],
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-PerItemTool@@Tests/PacletExtension.wlt:310,1-315,2"
+    TestID   -> "loadPacletDefinitionFile-PerItemTool"
 ]
 
 (* Per-item server file *)
@@ -319,7 +319,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletTest, "MCPServers", "TestServer" ],
     _Association? (KeyExistsQ[ #, "LLMEvaluator" ] &),
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-PerItemServer@@Tests/PacletExtension.wlt:318,1-323,2"
+    TestID   -> "loadPacletDefinitionFile-PerItemServer"
 ]
 
 (* Per-item prompt file *)
@@ -327,7 +327,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletTest, "MCPPrompts", "TestPrompt" ],
     KeyValuePattern[ { "Name" -> "TestPrompt" } ],
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-PerItemPrompt@@Tests/PacletExtension.wlt:326,1-331,2"
+    TestID   -> "loadPacletDefinitionFile-PerItemPrompt"
 ]
 
 (* Combined file *)
@@ -335,14 +335,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletCombined, "Tools", "CombTool1" ],
     KeyValuePattern[ { "Name" -> "CombTool1", "Description" -> "Combined tool 1" } ],
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-CombinedFile@@Tests/PacletExtension.wlt:334,1-339,2"
+    TestID   -> "loadPacletDefinitionFile-CombinedFile"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletCombined, "Tools", "CombTool2" ],
     KeyValuePattern[ { "Name" -> "CombTool2" } ],
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-CombinedFile2@@Tests/PacletExtension.wlt:341,1-346,2"
+    TestID   -> "loadPacletDefinitionFile-CombinedFile2"
 ]
 
 (* Non-existent item returns $Failed *)
@@ -350,7 +350,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletTest, "Tools", "NonExistent" ],
     $Failed,
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-NotFound@@Tests/PacletExtension.wlt:349,1-354,2"
+    TestID   -> "loadPacletDefinitionFile-NotFound"
 ]
 
 (* Caching: verify cache is populated after load *)
@@ -360,7 +360,7 @@ VerificationTest[
     Length @ Wolfram`AgentTools`PacletExtension`Private`$pacletDefinitionCache > 0,
     True,
     SameTest -> MatchQ,
-    TestID   -> "loadPacletDefinitionFile-CachePopulated@@Tests/PacletExtension.wlt:357,1-364,2"
+    TestID   -> "loadPacletDefinitionFile-CachePopulated"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -370,14 +370,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`resolvePacletTool[ "MockMCPPacletTest/TestTool" ],
     KeyValuePattern[ { "Name" -> "TestTool", "Description" -> "A test tool" } ],
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletTool-Valid@@Tests/PacletExtension.wlt:369,1-374,2"
+    TestID   -> "resolvePacletTool-Valid"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`resolvePacletTool[ "MockMCPPacletTest/DescribedTool" ],
     KeyValuePattern[ { "Name" -> "DescribedTool" } ],
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletTool-DescribedTool@@Tests/PacletExtension.wlt:376,1-381,2"
+    TestID   -> "resolvePacletTool-DescribedTool"
 ]
 
 VerificationTest[
@@ -385,7 +385,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletTool-PacletNotInstalled@@Tests/PacletExtension.wlt:383,1-389,2"
+    TestID   -> "resolvePacletTool-PacletNotInstalled"
 ]
 
 VerificationTest[
@@ -393,7 +393,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletToolNotFound },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletTool-ToolNotFound@@Tests/PacletExtension.wlt:391,1-397,2"
+    TestID   -> "resolvePacletTool-ToolNotFound"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -403,7 +403,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`resolvePacletServer[ "MockMCPPacletTest/TestServer" ],
     _Association? (KeyExistsQ[ #, "LLMEvaluator" ] &),
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletServer-Valid@@Tests/PacletExtension.wlt:402,1-407,2"
+    TestID   -> "resolvePacletServer-Valid"
 ]
 
 (* Verify name pre-qualification: short names become fully qualified *)
@@ -414,7 +414,7 @@ VerificationTest[
     ],
     { "MockMCPPacletTest/TestTool", "MockMCPPacletTest/DescribedTool", "MockMCPPacletTest/LLMToolTest" },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletServer-QualifiedToolNames@@Tests/PacletExtension.wlt:410,1-418,2"
+    TestID   -> "resolvePacletServer-QualifiedToolNames"
 ]
 
 VerificationTest[
@@ -424,7 +424,7 @@ VerificationTest[
     ],
     { "MockMCPPacletTest/TestPrompt" },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletServer-QualifiedPromptNames@@Tests/PacletExtension.wlt:420,1-428,2"
+    TestID   -> "resolvePacletServer-QualifiedPromptNames"
 ]
 
 VerificationTest[
@@ -432,7 +432,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletServer-PacletNotInstalled@@Tests/PacletExtension.wlt:430,1-436,2"
+    TestID   -> "resolvePacletServer-PacletNotInstalled"
 ]
 
 VerificationTest[
@@ -440,7 +440,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletServerNotFound },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletServer-ServerNotFound@@Tests/PacletExtension.wlt:438,1-444,2"
+    TestID   -> "resolvePacletServer-ServerNotFound"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -450,7 +450,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`resolvePacletPrompt[ "MockMCPPacletTest/TestPrompt" ],
     KeyValuePattern[ { "Name" -> "TestPrompt", "Description" -> "A test prompt" } ],
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletPrompt-Valid@@Tests/PacletExtension.wlt:449,1-454,2"
+    TestID   -> "resolvePacletPrompt-Valid"
 ]
 
 VerificationTest[
@@ -458,7 +458,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletPrompt-PacletNotInstalled@@Tests/PacletExtension.wlt:456,1-462,2"
+    TestID   -> "resolvePacletPrompt-PacletNotInstalled"
 ]
 
 VerificationTest[
@@ -466,7 +466,729 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletPromptNotFound },
     SameTest -> MatchQ,
-    TestID   -> "resolvePacletPrompt-PromptNotFound@@Tests/PacletExtension.wlt:464,1-470,2"
+    TestID   -> "resolvePacletPrompt-PromptNotFound"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Multiple Extension Entries*)
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Setup*)
+
+(* Two applicable entries (default root "AgentTools" and root "DevTools"), plus two entries for other systems *)
+VerificationTest[
+    PacletDirectoryLoad @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletSkills" };
+    $mockPacletSkills = PacletObject[ "MockMCPPacletSkills" ];
+    $mockPacletSkills[ "Name" ],
+    "MockMCPPacletSkills",
+    SameTest -> MatchQ,
+    TestID   -> "MockPacletSetup-Skills"
+]
+
+VerificationTest[
+    PacletDirectoryLoad @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletBadSkills" };
+    $mockPacletBadSkills = PacletObject[ "MockMCPPacletBadSkills" ];
+    $mockPacletBadSkills[ "Name" ],
+    "MockMCPPacletBadSkills",
+    SameTest -> MatchQ,
+    TestID   -> "MockPacletSetup-BadSkills"
+]
+
+VerificationTest[
+    PacletDirectoryLoad @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletBadBundles" };
+    $mockPacletBadBundles = PacletObject[ "MockMCPPacletBadBundles" ];
+    $mockPacletBadBundles[ "Name" ],
+    "MockMCPPacletBadBundles",
+    SameTest -> MatchQ,
+    TestID   -> "MockPacletSetup-BadBundles"
+]
+
+(* A paclet whose location is a URL, like the remote paclets returned by PacletFindRemote *)
+VerificationTest[
+    $fakeRemotePaclet = PacletObject @ <|
+        "Name"       -> "FakeRemoteAgentToolsPaclet",
+        "Version"    -> "1.0.0",
+        "Location"   -> "https://example.com/pacletsite",
+        "Extensions" -> {
+            { "AgentTools", "Name" -> "Everywhere", "MCPServers" -> { "ServerA" }, "Tools" -> { "ToolA" } },
+            { "AgentTools", "Name" -> "OtherSystem", "SystemID" -> "MockSystem-A", "MCPServers" -> { "ServerB" } },
+            { "AgentTools",
+                "Name"       -> "ThisSystem",
+                "SystemID"   -> { "MockSystem-B", $SystemID },
+                "MCPServers" -> { <| "Name" -> "ServerC", "MCPServerName" -> "CustomKey", "Tools" -> { "ToolC" } |> }
+            }
+        }
+    |>,
+    _PacletObject,
+    SameTest -> MatchQ,
+    TestID   -> "MockPacletSetup-FakeRemote"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*getAgentToolsExtensions*)
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`getAgentToolsExtensions @ $mockPacletSkills, "Name" ],
+    { "SkillsBundle", "DevBundle" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-MultipleEntries"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensions @ $mockPacletTest,
+    { KeyValuePattern[ "MCPServers" -> { "TestServer" } ] },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-SingleEntry"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensions @ First @ PacletFind[ "PacletTools" ],
+    { },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-NoExtension"
+]
+
+(* PacletExtensions fails for paclets without a local directory, so the raw entries are used instead *)
+VerificationTest[
+    Needs[ "PacletTools`" -> None ];
+    Quiet @ PacletTools`PacletExtensions[ $fakeRemotePaclet, "AgentTools" ],
+    _Failure,
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-PacletExtensionsFailsForRemote"
+]
+
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`getAgentToolsExtensions @ $fakeRemotePaclet, "Name" ],
+    { "Everywhere", "ThisSystem" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-RemoteSystemIDFilter"
+]
+
+(* The fallback applies "SystemID" like PacletTools`PacletExtensions, where "All" is an ordinary system ID *)
+VerificationTest[
+    Wolfram`AgentTools`PacletExtension`Private`systemIDApplicableQ /@ {
+        <| |>,
+        <| "SystemID" -> All |>,
+        <| "SystemID" -> $SystemID |>,
+        <| "SystemID" -> { "MockSystem-A", $SystemID } |>,
+        <| "SystemID" -> "All" |>,
+        <| "SystemID" -> "MockSystem-A" |>,
+        <| "SystemID" -> { } |>,
+        <| "SystemID" -> Automatic |>
+    },
+    { True, True, True, True, False, False, False, False },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensions-FallbackSystemIDSemantics"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtension @ $mockPacletSkills,
+    { "AgentTools", KeyValuePattern[ "Name" -> "SkillsBundle" ] },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtension-FirstEntry"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*getAgentToolsExtensionDirectories*)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $mockPacletSkills,
+    { _String? DirectoryQ, _String? DirectoryQ },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensionDirectories-MultipleRoots"
+]
+
+VerificationTest[
+    FileNameTake /@ Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $mockPacletSkills,
+    { "AgentTools", "DevTools" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensionDirectories-EntryOrder"
+]
+
+(* Six entries use the default root, one names a root that doesn't exist *)
+VerificationTest[
+    FileNameTake /@ Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $mockPacletBadBundles,
+    { "AgentTools" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensionDirectories-NoDuplicatesNoMissing"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $fakeRemotePaclet,
+    { },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensionDirectories-Remote"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $mockPacletTest,
+    { _String? DirectoryQ },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsExtensionDirectories-SingleEntry"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*getAgentToolsDeclaredItems*)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletSkills, "MCPServers" ],
+    { "SkillsServer", "DevServer" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-Union-MCPServers"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletSkills, "Tools" ],
+    { "SkillsTool", "DevTool" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-Union-Tools"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletSkills, "AgentSkills" ],
+    {
+        "directory-skill",
+        "assoc-skill",
+        "llmskill-skill",
+        "combined-skill",
+        "located-skill",
+        "foreign-skill",
+        "dev-skill"
+    },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-AgentSkills"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletTest, "AgentSkills" ],
+    { },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-NoAgentSkills"
+]
+
+(* Names that contain "/" are skipped *)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $mockPacletBadBundles, "Tools" ],
+    { "GoodTool" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-InvalidNamesSkipped"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $fakeRemotePaclet, "MCPServers" ],
+    { "ServerA", "ServerC" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsDeclaredItems-Remote"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*getAgentToolsItemDeclaration*)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsItemDeclaration[ $mockPacletSkills, "AgentSkills", "assoc-skill" ],
+    { "assoc-skill", "A skill defined by an association" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsItemDeclaration-ListForm"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsItemDeclaration[ $fakeRemotePaclet, "MCPServers", "ServerC" ],
+    KeyValuePattern[ { "Name" -> "ServerC", "MCPServerName" -> "CustomKey" } ],
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsItemDeclaration-LaterEntry"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsItemDeclaration[ $mockPacletSkills, "MCPServers", "NonExistentServer" ],
+    Missing[ "NotFound" ],
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsItemDeclaration-NotFound"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*buildRemotePacletServerMetadata*)
+
+(* The declaration of a remote server is found in any entry *)
+VerificationTest[
+    Wolfram`AgentTools`MCPServerObject`Private`buildRemotePacletServerMetadata[
+        "FakeRemoteAgentToolsPaclet/ServerC",
+        $fakeRemotePaclet,
+        "ServerC"
+    ],
+    KeyValuePattern @ {
+        "MCPServerName" -> "CustomKey",
+        "LLMEvaluator"  -> KeyValuePattern[ "Tools" -> { "FakeRemoteAgentToolsPaclet/ToolC" } ]
+    },
+    SameTest -> MatchQ,
+    TestID   -> "buildRemotePacletServerMetadata-LaterEntry"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`MCPServerObject`Private`buildRemotePacletServerMetadata[
+        "FakeRemoteAgentToolsPaclet/ServerA",
+        $fakeRemotePaclet,
+        "ServerA"
+    ],
+    KeyValuePattern @ {
+        "MCPServerName" -> "ServerA",
+        "LLMEvaluator"  -> KeyValuePattern[ "Tools" -> { "FakeRemoteAgentToolsPaclet/ToolA" } ]
+    },
+    SameTest -> MatchQ,
+    TestID   -> "buildRemotePacletServerMetadata-NameOnly"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*findInstalledPaclet*)
+VerificationTest[
+    Wolfram`AgentTools`Common`findInstalledPaclet[ "MockMCPPacletSkills" ],
+    _PacletObject? (#[ "Name" ] === "MockMCPPacletSkills" &),
+    SameTest -> MatchQ,
+    TestID   -> "findInstalledPaclet-ExactName"
+]
+
+(* PacletFind treats "*" as a wildcard, but paclet names must match exactly *)
+VerificationTest[
+    Wolfram`AgentTools`Common`findInstalledPaclet[ "MockMCPPacletSkill*" ],
+    _Failure,
+    SameTest -> MatchQ,
+    TestID   -> "findInstalledPaclet-NoWildcards"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Multi-Root Definition Lookup*)
+VerificationTest[
+    Wolfram`AgentTools`Common`clearPacletDefinitionCache[ ],
+    <| |>,
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-ClearCache"
+]
+
+(* Defined in the second root *)
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "MCPServers", "DevServer" ],
+    KeyValuePattern[ { "Name" -> "DevServer", "MCPServerName" -> "MockSkillsDev" } ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-SecondRootServer"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "Tools", "DevTool" ],
+    KeyValuePattern[ { "Name" -> "DevTool", "Description" -> "A tool in the second root" } ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-SecondRootTool"
+]
+
+(* Defined in the first root *)
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "Tools", "SkillsTool" ],
+    KeyValuePattern[ { "Name" -> "SkillsTool", "Description" -> "A tool in the first root" } ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-FirstRootTool"
+]
+
+(* Defined in both roots: the first root wins *)
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletBadSkills, "AgentSkills", "two-roots-skill" ],
+    KeyValuePattern[ "Body" -> "# First Root" ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-FirstRootWins"
+]
+
+(* Skill directories load as the LLMSkill parsed from SKILL.md *)
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "AgentSkills", "directory-skill" ],
+    HoldPattern[ LLMSkill ][ KeyValuePattern[ "Name" -> "directory-skill" ] ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-SkillDirectory"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "AgentSkills", "combined-skill" ],
+    KeyValuePattern[ "Name" -> "combined-skill" ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-CombinedSkill"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "AgentSkills", "llmskill-skill" ];
+    Wolfram`AgentTools`PacletExtension`Private`$pacletDefinitionCache[
+        { "MockMCPPacletSkills", "1.0.0", "AgentSkills", "llmskill-skill" }
+    ],
+    HoldPattern[ LLMSkill ][ KeyValuePattern[ "Name" -> "llmskill-skill" ] ],
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-LLMSkillCached"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`PacletExtension`Private`cacheableResultQ @ LLMSkill[ { "some-skill", "A skill" }, "Body" ],
+    True,
+    SameTest -> MatchQ,
+    TestID   -> "cacheableResultQ-LLMSkill"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`loadPacletDefinitionFile[ $mockPacletSkills, "AgentSkills", "no-such-skill" ],
+    $Failed,
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-NotFound"
+]
+
+(* Servers combine tools from both roots *)
+VerificationTest[
+    withTemporaryRoot @ MCPServerObject[ "MockMCPPacletSkills/DevServer" ],
+    _MCPServerObject? MCPServerObjectQ,
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-MCPServerObject"
+]
+
+VerificationTest[
+    withTemporaryRoot @ With[ { obj = MCPServerObject[ "MockMCPPacletSkills/DevServer" ] },
+        { obj[ "MCPServerName" ], #[ "Name" ] & /@ obj[ "Tools" ] }
+    ],
+    { "MockSkillsDev", { "SkillsTool", "DevTool" } },
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-MCPServerObject-Tools"
+]
+
+VerificationTest[
+    withTemporaryRoot[ #[ "Name" ] & /@ MCPServerObjects[ "MockMCPPacletSkills/*" ] ],
+    { "MockMCPPacletSkills/SkillsServer", "MockMCPPacletSkills/DevServer" },
+    SameTest -> MatchQ,
+    TestID   -> "MultiRoot-MCPServerObjects"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Bundles*)
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*getAgentToolsBundles*)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsBundles @ $mockPacletSkills,
+    {
+        KeyValuePattern @ {
+            "Name"        -> "MockMCPPacletSkills/SkillsBundle",
+            "Location"    -> _PacletObject,
+            "MCPServers"  -> { "MockMCPPacletSkills/SkillsServer" },
+            "AgentSkills" -> {
+                "MockMCPPacletSkills/directory-skill",
+                "MockMCPPacletSkills/assoc-skill",
+                "MockMCPPacletSkills/llmskill-skill",
+                "MockMCPPacletSkills/combined-skill",
+                "MockMCPPacletSkills/located-skill",
+                "MockMCPPacletSkills/foreign-skill"
+            },
+            "Description" -> "Servers and skills for testing"
+        },
+        KeyValuePattern @ {
+            "Name"        -> "MockMCPPacletSkills/DevBundle",
+            "Location"    -> _PacletObject,
+            "MCPServers"  -> { "MockMCPPacletSkills/SkillsServer", "MockMCPPacletSkills/DevServer" },
+            "AgentSkills" -> { "MockMCPPacletSkills/directory-skill", "MockMCPPacletSkills/dev-skill" }
+        }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-MultipleEntries"
+]
+
+VerificationTest[
+    KeyExistsQ[ Last @ Wolfram`AgentTools`Common`getAgentToolsBundles @ $mockPacletSkills, "Description" ],
+    False,
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-NoDescription"
+]
+
+(* An entry without "Name" defines the bundle "AgentTools" *)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsBundles @ $mockPacletTest,
+    {
+        KeyValuePattern @ {
+            "Name"        -> "MockMCPPacletTest/AgentTools",
+            "MCPServers"  -> { "MockMCPPacletTest/TestServer" },
+            "AgentSkills" -> { }
+        }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-DefaultName"
+]
+
+(* Entries that only declare tools and prompts define no bundle *)
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsBundles @ $mockPacletCombined,
+    { },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-ToolsOnly"
+]
+
+(* Invalid names are skipped and the first of several entries with the same name wins *)
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`getAgentToolsBundles @ $mockPacletBadBundles, { "Name", "MCPServers" } ],
+    {
+        { "MockMCPPacletBadBundles/Main", { "MockMCPPacletBadBundles/ServerA", "MockMCPPacletBadBundles/ServerB" } },
+        { "MockMCPPacletBadBundles/ServerA", { "MockMCPPacletBadBundles/ServerB" } },
+        { "MockMCPPacletBadBundles/AgentTools", { "MockMCPPacletBadBundles/ServerA" } }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-InvalidAndDuplicateNames"
+]
+
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`getAgentToolsBundles @ $fakeRemotePaclet, "Name" ],
+    { "FakeRemoteAgentToolsPaclet/Everywhere", "FakeRemoteAgentToolsPaclet/ThisSystem" },
+    SameTest -> MatchQ,
+    TestID   -> "getAgentToolsBundles-Remote"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*resolvePacletBundle*)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "MockMCPPacletSkills/DevBundle" ],
+    KeyValuePattern @ {
+        "Name"       -> "MockMCPPacletSkills/DevBundle",
+        "Location"   -> _PacletObject? (#[ "Name" ] === "MockMCPPacletSkills" &),
+        "MCPServers" -> { "MockMCPPacletSkills/SkillsServer", "MockMCPPacletSkills/DevServer" }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletBundle-Installed"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "MockMCPPacletSkills/NoSuchBundle" ],
+    Missing[ "NotFound" ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletBundle-MissingBundle"
+]
+
+(* A server name is not a bundle name *)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "MockMCPPacletSkills/DevServer" ],
+    Missing[ "NotFound" ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletBundle-ServerName"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "NotAQualifiedName" ],
+    Missing[ "NotFound" ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletBundle-NotQualified"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "NonExistentPaclet12345/SomeBundle" ],
+    Missing[ "NotFound" ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletBundle-UnknownPaclet"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Skills*)
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*resolvePacletSkill*)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/directory-skill" ],
+    KeyValuePattern @ {
+        "Type"          -> "PacletSkill",
+        "Name"          -> "directory-skill",
+        "QualifiedName" -> "MockMCPPacletSkills/directory-skill",
+        "PacletName"    -> "MockMCPPacletSkills",
+        "PacletVersion" -> "1.0.0",
+        "Directory"     -> File[ _String? (FileExistsQ @ FileNameJoin @ { #, "scripts", "run.wls" } &) ]
+    },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-Directory"
+]
+
+VerificationTest[
+    Keys @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/directory-skill" ],
+    { "Type", "Name", "QualifiedName", "PacletName", "PacletVersion", "Directory" },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-Directory-Keys"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/assoc-skill" ],
+    KeyValuePattern @ {
+        "Type"       -> "PacletSkill",
+        "Name"       -> "assoc-skill",
+        "Definition" -> KeyValuePattern @ {
+            "Name"        -> "assoc-skill",
+            "Description" -> "A skill defined by an association.",
+            "License"     -> "MIT"
+        }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-Association"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/llmskill-skill" ],
+    KeyValuePattern[ "Definition" -> HoldPattern[ LLMSkill ][ KeyValuePattern[ "Name" -> "llmskill-skill" ] ] ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-LLMSkill"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/combined-skill" ],
+    KeyValuePattern[ "Definition" -> KeyValuePattern[ "Name" -> "combined-skill" ] ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-CombinedFile"
+]
+
+(* An LLMSkill whose relative "Location" is a skill directory inside an extension root uses that directory *)
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/located-skill" ], "Directory" ],
+    File[ _String? (Take[ FileNameSplit @ #, -2 ] === { "SkillSources", "located-skill" } &) ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-HonoredLocation"
+]
+
+(* A "Location" outside of the extension roots is ignored, even if it names an existing skill directory *)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/foreign-skill" ],
+    KeyValuePattern[ "Definition" -> _Association? (! KeyExistsQ[ #, "Location" ] && #[ "Name" ] === "foreign-skill" &) ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-IgnoredLocation"
+]
+
+VerificationTest[
+    KeyExistsQ[ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/foreign-skill" ], "Directory" ],
+    False,
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-IgnoredLocation-NoDirectory"
+]
+
+(* A skill directory in the second root *)
+VerificationTest[
+    Lookup[ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/dev-skill" ], "Directory" ],
+    File[ _String? (Take[ FileNameSplit @ #, -3 ] === { "DevTools", "AgentSkills", "dev-skill" } &) ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-SecondRoot"
+]
+
+(* The skill directory is checked before definition files *)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/dup-skill" ],
+    KeyValuePattern[ "Directory" -> File[ _String ] ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-DirectoryFirst"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/two-roots-skill" ],
+    KeyValuePattern[ "Definition" -> KeyValuePattern[ "Body" -> "# First Root" ] ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-FirstRootWins"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletSkill[ $mockPacletSkills, "dev-skill" ],
+    KeyValuePattern[ { "QualifiedName" -> "MockMCPPacletSkills/dev-skill", "Directory" -> File[ _String ] } ],
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-PacletForm"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*resolvePacletSkill Failures*)
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/no-such-skill" ],
+    _Failure,
+    { AgentTools::PacletSkillNotFound },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-NotDeclared"
+]
+
+(* Declared skills of other types are not skills *)
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletSkills/SkillsServer" ],
+    _Failure,
+    { AgentTools::PacletSkillNotFound },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-ServerName"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/missing-skill" ],
+    _Failure,
+    { AgentTools::PacletSkillNotFound },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-NoDefinition"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "NonExistentPaclet12345/some-skill" ],
+    _Failure,
+    { AgentTools::PacletNotInstalled },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-PacletNotInstalled"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "not-qualified" ],
+    _Failure,
+    { AgentTools::AgentSkillNotFound },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-NotQualified"
+]
+
+(* SKILL.md declares a different name *)
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/mismatch-skill" ],
+    _Failure,
+    { AgentTools::InvalidPacletSkillDefinition },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-NameMismatch"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/not-a-skill" ],
+    _Failure,
+    { AgentTools::InvalidPacletSkillDefinition },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-InvalidContents"
+]
+
+(* The honored "Location" names a skill directory with a different name *)
+VerificationTest[
+    Wolfram`AgentTools`Common`catchTop @ Wolfram`AgentTools`Common`resolvePacletSkill[ "MockMCPPacletBadSkills/bad-location-skill" ],
+    _Failure,
+    { AgentTools::InvalidPacletSkillDefinition },
+    SameTest -> MatchQ,
+    TestID   -> "resolvePacletSkill-LocationNameMismatch"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Location Helpers*)
+VerificationTest[
+    Wolfram`AgentTools`PacletExtension`Private`pathInsideDirectoryQ @@@ {
+        { "/a/b/c", "/a/b" },
+        { "/a/b/c/d", "/a/b" },
+        { "/a/b", "/a/b" },
+        { "/a/bc", "/a/b" },
+        { "/a", "/a/b" }
+    },
+    { True, True, False, False, False },
+    SameTest -> MatchQ,
+    TestID   -> "pathInsideDirectoryQ"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`PacletExtension`Private`absolutePathQ /@ { "/a/b", "C:\\a", "~/a", "a/b", "../a" },
+    { True, True, True, False, False },
+    SameTest -> MatchQ,
+    TestID   -> "absolutePathQ"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -486,28 +1208,61 @@ VerificationTest[
     PacletObjectQ @ $remotePaclet,
     True,
     SameTest -> MatchQ,
-    TestID -> "RemotePacletFallback-Setup@@Tests/PacletExtension.wlt:477,1-490,2"
+    TestID -> "RemotePacletFallback-Setup"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $remotePaclet, "MCPServers" ],
     { "SampleServer" },
     SameTest -> MatchQ,
-    TestID -> "RemotePacletFallback-MCPServers@@Tests/PacletExtension.wlt:492,1-497,2"
+    TestID -> "RemotePacletFallback-MCPServers"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $remotePaclet, "Tools" ],
     { "Identity", "PrimeFinder" },
     SameTest -> MatchQ,
-    TestID -> "RemotePacletFallback-Tools@@Tests/PacletExtension.wlt:499,1-504,2"
+    TestID -> "RemotePacletFallback-Tools"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`getAgentToolsDeclaredItems[ $remotePaclet, "MCPPrompts" ],
     { },
     SameTest -> MatchQ,
-    TestID -> "RemotePacletFallback-EmptyPrompts@@Tests/PacletExtension.wlt:506,1-511,2"
+    TestID -> "RemotePacletFallback-EmptyPrompts"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsExtensionDirectories @ $remotePaclet,
+    { },
+    SameTest -> MatchQ,
+    TestID   -> "RemotePacletFallback-NoDirectories"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`getAgentToolsBundles @ $remotePaclet,
+    {
+        KeyValuePattern @ {
+            "Name"        -> "SamplePublisher/SamplePaclet/AgentTools",
+            "Location"    -> _PacletObject,
+            "MCPServers"  -> { "SamplePublisher/SamplePaclet/SampleServer" },
+            "AgentSkills" -> { }
+        }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "RemotePacletFallback-Bundles"
+]
+
+(* Installed if available, otherwise remote metadata (never installs) *)
+VerificationTest[
+    Wolfram`AgentTools`Common`resolvePacletBundle[ "SamplePublisher/SamplePaclet/AgentTools" ],
+    KeyValuePattern @ {
+        "Name"       -> "SamplePublisher/SamplePaclet/AgentTools",
+        "Location"   -> _PacletObject,
+        "MCPServers" -> { "SamplePublisher/SamplePaclet/SampleServer" }
+    },
+    SameTest -> MatchQ,
+    TestID   -> "RemotePacletFallback-resolvePacletBundle"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -519,14 +1274,14 @@ VerificationTest[
     Head @ $remoteServer,
     MCPServerObject,
     SameTest -> MatchQ,
-    TestID -> "RemoteServerResolution-NoFailure@@Tests/PacletExtension.wlt:517,1-523,2"
+    TestID -> "RemoteServerResolution-NoFailure"
 ]
 
 VerificationTest[
     $remoteServer[ "ToolNames" ],
     { "SamplePublisher/SamplePaclet/Identity", "SamplePublisher/SamplePaclet/PrimeFinder" },
     SameTest -> MatchQ,
-    TestID -> "RemoteServerResolution-ToolNames@@Tests/PacletExtension.wlt:525,1-530,2"
+    TestID -> "RemoteServerResolution-ToolNames"
 ]
 
 (* If paclet is installed, we get a list of LLMTools, otherwise we should get a Failure *)
@@ -537,7 +1292,7 @@ VerificationTest[
         Failure[ "MCPServerObject::PacletNotInstalled", _ ]
     ],
     SameTest -> MatchQ,
-    TestID -> "RemoteServerResolution-Tools@@Tests/PacletExtension.wlt:533,1-541,2"
+    TestID -> "RemoteServerResolution-Tools"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -546,10 +1301,13 @@ VerificationTest[
 VerificationTest[
     PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletTest" };
     PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletCombined" };
+    PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletSkills" };
+    PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletBadSkills" };
+    PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletBadBundles" };
     Wolfram`AgentTools`Common`clearPacletDefinitionCache[ ],
     <| |>,
     SameTest -> MatchQ,
-    TestID   -> "MockPacletCleanup@@Tests/PacletExtension.wlt:546,1-553,2"
+    TestID   -> "MockPacletCleanup"
 ]
 
 (* :!CodeAnalysis::EndBlock:: *)
