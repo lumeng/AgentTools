@@ -135,6 +135,7 @@ Ask the user to restart or reload the client. The tools then appear under the se
 | Continue | `"Continue"` | yes | `~/.continue/skills` | `.continue/skills` |
 | Copilot CLI | `"CopilotCLI"` | no | `~/.copilot/skills` | `.github/skills` |
 | Cursor | `"Cursor"` | no | `~/.cursor/skills` | `.cursor/skills` |
+| DeepSeek Harness | `"DeepSeekHarness"` | no | — | — |
 | Gemini CLI | `"GeminiCLI"` | no | `~/.gemini/skills` | `.gemini/skills` |
 | Goose | `"Goose"` | no | `~/.agents/skills` | `.agents/skills` |
 | Junie | `"Junie"` | yes | `~/.junie/skills` | `.junie/skills` |

@@ -114,7 +114,7 @@ VerificationTest[
     Keys @ $SupportedClients,
     {
         "AmazonQ", "Antigravity", "AugmentCode", "AugmentCodeIDE", "ClaudeCode", "ClaudeDesktop", "Cline", "Codex",
-        "Continue", "CopilotCLI", "Cursor", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio",
+        "Continue", "CopilotCLI", "Cursor", "DeepSeekHarness", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio",
         "MiMoCode", "OpenCode", "QwenCode", "VisualStudioCode", "Windsurf", "Zed"
     },
     SameTest -> Equal,
@@ -177,14 +177,14 @@ VerificationTest[
 (*Skills support flags*)
 VerificationTest[
     Keys @ Select[ $SupportedClients, ! #[ "SkillsSupport" ] & ],
-    { "AmazonQ", "ClaudeDesktop", "LMStudio", "MiMoCode" },
+    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio", "MiMoCode" },
     SameTest -> Equal,
     TestID   -> "SupportedClients-SkillsSupport-Unsupported"
 ]
 
 VerificationTest[
     Keys @ Select[ $SupportedClients, ! #[ "SkillsProjectSupport" ] & ],
-    { "AmazonQ", "ClaudeDesktop", "LMStudio", "MiMoCode" },
+    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio", "MiMoCode" },
     SameTest -> Equal,
     TestID   -> "SupportedClients-SkillsProjectSupport-Unsupported"
 ]
@@ -230,6 +230,7 @@ VerificationTest[
         "Continue"         -> { ".continue", "skills" },
         "CopilotCLI"       -> { ".github", "skills" },
         "Cursor"           -> { ".cursor", "skills" },
+        "DeepSeekHarness"  -> None,
         "GeminiCLI"        -> { ".gemini", "skills" },
         "Goose"            -> { ".agents", "skills" },
         "Junie"            -> { ".junie", "skills" },
