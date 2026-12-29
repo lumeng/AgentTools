@@ -274,6 +274,19 @@ $supportedClients = <|
         "URL"               -> "https://lmstudio.ai",
         "InstallLocation"   :> { $HomeDirectory, ".lmstudio", "mcp.json" }
     |>,
+    (* MiMo Code uses OpenCode's MCP configuration shape. This entry installs MCP
+       servers only; no agent-skills deployment is configured. *)
+    "MiMoCode" -> <|
+        "DisplayName"       -> "MiMo Code",
+        "DefaultToolset"    -> "WolframLanguage",
+        "Aliases"           -> { "Mimo", "MiMo", "MimoCode" },
+        "ConfigFormat"      -> "JSON",
+        "ConfigKey"         -> { "mcp" },
+        "ServerConverter"   -> convertToOpenCodeFormat,
+        "URL"               -> "https://github.com/XiaomiMiMo/MiMo-Code",
+        "ProjectPath"       -> { ".mimocode", "mimocode.json" },
+        "InstallLocation"   :> { $HomeDirectory, ".config", "mimocode", "mimocode.json" }
+    |>,
     (* OpenCode uses ~/.config/opencode/skills on every OS (including Windows). *)
     "OpenCode" -> <|
         "DisplayName"       -> "OpenCode",

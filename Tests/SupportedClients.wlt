@@ -114,8 +114,8 @@ VerificationTest[
     Keys @ $SupportedClients,
     {
         "AmazonQ", "Antigravity", "AugmentCode", "AugmentCodeIDE", "ClaudeCode", "ClaudeDesktop", "Cline", "Codex",
-        "Continue", "CopilotCLI", "Cursor", "DeepSeekHarness", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio", "OpenCode",
-        "QwenCode", "VisualStudioCode", "Windsurf", "Zed"
+        "Continue", "CopilotCLI", "Cursor", "DeepSeekHarness", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio",
+        "MiMoCode", "OpenCode", "QwenCode", "VisualStudioCode", "Windsurf", "Zed"
     },
     SameTest -> Equal,
     TestID   -> "SupportedClients-KeysSorted"
@@ -177,14 +177,14 @@ VerificationTest[
 (*Skills support flags*)
 VerificationTest[
     Keys @ Select[ $SupportedClients, ! #[ "SkillsSupport" ] & ],
-    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio" },
+    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio", "MiMoCode" },
     SameTest -> Equal,
     TestID   -> "SupportedClients-SkillsSupport-Unsupported"
 ]
 
 VerificationTest[
     Keys @ Select[ $SupportedClients, ! #[ "SkillsProjectSupport" ] & ],
-    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio" },
+    { "AmazonQ", "ClaudeDesktop", "DeepSeekHarness", "LMStudio", "MiMoCode" },
     SameTest -> Equal,
     TestID   -> "SupportedClients-SkillsProjectSupport-Unsupported"
 ]
@@ -237,6 +237,7 @@ VerificationTest[
         "KimiCode"         -> { ".kimi", "skills" },
         "Kiro"             -> { ".kiro", "skills" },
         "LMStudio"         -> None,
+        "MiMoCode"         -> None,
         "OpenCode"         -> { ".opencode", "skills" },
         "QwenCode"         -> { ".qwen", "skills" },
         "VisualStudioCode" -> { ".github", "skills" },

@@ -4580,14 +4580,14 @@ VerificationTest[
 
 VerificationTest[
     Length @ $SupportedMCPClients,
-    23,
+    24,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-Has23Clients"
+    TestID   -> "SupportedMCPClients-Has24Clients"
 ]
 
 VerificationTest[
     Keys @ $SupportedMCPClients,
-    { "AmazonQ", "Antigravity", "AugmentCode", "AugmentCodeIDE", "ClaudeCode", "ClaudeDesktop", "Cline", "Codex", "Continue", "CopilotCLI", "Cursor", "DeepSeekHarness", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio", "OpenCode", "QwenCode", "VisualStudioCode", "Windsurf", "Zed" },
+    { "AmazonQ", "Antigravity", "AugmentCode", "AugmentCodeIDE", "ClaudeCode", "ClaudeDesktop", "Cline", "Codex", "Continue", "CopilotCLI", "Cursor", "DeepSeekHarness", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio", "MiMoCode", "OpenCode", "QwenCode", "VisualStudioCode", "Windsurf", "Zed" },
     SameTest -> Equal,
     TestID   -> "SupportedMCPClients-KeysSorted"
 ]

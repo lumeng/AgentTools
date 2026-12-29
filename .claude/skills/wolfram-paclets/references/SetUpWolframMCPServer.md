@@ -142,6 +142,7 @@ Ask the user to restart or reload the client. The tools then appear under the se
 | Kimi Code | `"KimiCode"` | no | `~/.kimi/skills` | `.kimi/skills` |
 | Kiro | `"Kiro"` | yes | `~/.kiro/skills` | `.kiro/skills` |
 | LM Studio | `"LMStudio"` | no | — | — |
+| MiMo Code | `"MiMoCode"` | yes | — | — |
 | OpenCode | `"OpenCode"` | yes | `~/.config/opencode/skills` | `.opencode/skills` |
 | Qwen Code | `"QwenCode"` | yes | `~/.qwen/skills` | `.qwen/skills` |
 | Visual Studio Code | `"VisualStudioCode"` | yes | `~/.copilot/skills` | `.github/skills` |

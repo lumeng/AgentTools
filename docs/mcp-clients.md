@@ -33,6 +33,7 @@ The following clients have built-in support for automatic configuration via `Ins
 | Kimi Code | `"KimiCode"` | `"Kimi"`, `"KimiCLI"` | JSON | No | `"WolframLanguage"` |
 | Kiro | `"Kiro"` | — | JSON | Yes | `"WolframLanguage"` |
 | LM Studio | `"LMStudio"` | — | JSON | No | `"Wolfram"` |
+| MiMo Code | `"MiMoCode"` | `"Mimo"`, `"MiMo"`, `"MimoCode"` | JSON | Yes | `"WolframLanguage"` |
 | Codex CLI | `"Codex"` | `"OpenAICodex"` | TOML | Yes | `"WolframLanguage"` |
 | OpenCode | `"OpenCode"` | — | JSON | Yes | `"WolframLanguage"` |
 | Qwen Code | `"QwenCode"` | `"Qwen"` | JSON | Yes | `"WolframLanguage"` |
@@ -506,6 +507,29 @@ Note: Project-level Codex configuration is stored in `.codex/config.toml`. This 
 
 Note: `InstallMCPServer` and `UninstallMCPServer` (and `DeployAgentTools`, which uses the same code) read and write `config.toml` with the built-in `Import`/`Export` (`"TOML"` format), so they rewrite the whole file: values in other tables are kept, but comments are removed, keys are re-sorted, multi-line strings are written as single-line strings with `\n` escapes, and non-ASCII characters are written as `\u` escapes (so that non-ASCII keys stay quoted, as TOML requires). A file that can't be parsed is never rewritten (`InvalidMCPConfiguration`).
 
+### MiMo Code
+
+| Scope | Config Location |
+|-------|----------------|
+| Global | `~/.config/mimocode/mimocode.json` |
+| Project | `.mimocode/mimocode.json` (in project root) |
+
+**Format:**
+```json
+{
+    "mcp": {
+        "ServerName": {
+            "type": "local",
+            "command": ["...", "arg1", "arg2"],
+            "enabled": true,
+            "environment": { ... }
+        }
+    }
+}
+```
+
+Note: MiMo Code (Xiaomi) is built on OpenCode and uses the same MCP configuration format — a top-level `mcp` key with the command and args combined into a single `command` array. MiMo Code also reads a `.jsonc` variant (`mimocode.jsonc`); `InstallMCPServer` writes the `.json` file. This client entry installs MCP servers only; no agent-skills deployment is configured.
+
 ### OpenCode
 
 | Scope | Config Location |
@@ -611,6 +635,7 @@ The table lists the **skills root** for each client: the directory that contains
 | Kimi Code | `~/.kimi/skills` | `.kimi/skills` | |
 | Kiro | `~/.kiro/skills` | `.kiro/skills` | |
 | LM Studio | — | — | No skills support. |
+| MiMo Code | — | — | This client entry installs MCP servers only; no agent-skills deployment is configured. |
 | OpenCode | `~/.config/opencode/skills` | `.opencode/skills` | The same path on Windows (`%USERPROFILE%\.config\opencode\skills`). |
 | Qwen Code | `~/.qwen/skills` | `.qwen/skills` | |
 | Visual Studio Code | `~/.copilot/skills` | `.github/skills` | Shared with Copilot CLI. |
@@ -643,7 +668,7 @@ InstallAgentSkills[File["path/to/skills"], File["path/to/my-skill"]]
 UninstallAgentSkills["Cursor", "my-skill"]
 ```
 
-Clients without skills support (Amazon Q Developer, Claude Desktop, and LM Studio) fail with `UnsupportedSkillsClient` (or `UnsupportedSkillsClientProject` for a project target). `DeployAgentTools` installs only the MCP server of a built-in toolset on these clients, without a warning. See [agent-tools-objects.md](agent-tools-objects.md) for skill specifications, bundles, and how deployments track and remove skills.
+Clients without skills support (Amazon Q Developer, Claude Desktop, DeepSeek Harness, LM Studio, and MiMo Code) fail with `UnsupportedSkillsClient` (or `UnsupportedSkillsClientProject` for a project target). `DeployAgentTools` installs only the MCP server of a built-in toolset on these clients, without a warning. See [agent-tools-objects.md](agent-tools-objects.md) for skill specifications, bundles, and how deployments track and remove skills.
 
 ## Using Other MCP Clients
 

@@ -78,6 +78,7 @@ Skills go to each client's **native** skills directory. The shared `~/.agents/sk
 | KimiCode | `~/.kimi/skills` | `.kimi/skills` | |
 | Kiro | `~/.kiro/skills` | `.kiro/skills` | |
 | LMStudio | — | — | No skills support. |
+| MiMoCode | — | — | This client entry installs MCP servers only; no agent-skills deployment is configured. |
 | OpenCode | `~/.config/opencode/skills` | `.opencode/skills` | Same path on Windows (`%USERPROFILE%\.config\opencode\skills`). |
 | QwenCode | `~/.qwen/skills` | `.qwen/skills` | |
 | Windsurf | `~/.codeium/windsurf/skills` | `.windsurf/skills` | |
