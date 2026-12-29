@@ -1,4 +1,11 @@
 <|
+    "wolfram-agent-tools" -> <|
+        "References" -> {
+            "GetWolframEngine",
+            "SetUpWolframMCPServer"
+        },
+        "Scripts" -> { }
+    |>,
     "wolfram-alpha" -> <|
         "References" -> {
             "GetWolframEngine",
@@ -8,6 +15,13 @@
             "WolframAlphaContext",
             "WolframAlpha"
         }
+    |>,
+    "wolfram-debugging" -> <|
+        "References" -> {
+            "GetWolframEngine",
+            "SetUpWolframMCPServer"
+        },
+        "Scripts" -> { }
     |>,
     "wolfram-language" -> <|
         "References" -> {

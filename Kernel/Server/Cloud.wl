@@ -148,20 +148,21 @@ runCloudMCPServer // endDefinition;
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*runCloudMCPServer0*)
-(* Transport-level validation followed by JSON-RPC dispatch, implementing the stateless subset of the
-   MCP Streamable HTTP transport (2025-11-25). Each transport check either passes or Throws its
-   HTTPResponse to $cloudResponseTag. On success the dispatch Block's value (an HTTPResponse) is
-   returned normally. *)
+(* Transport-level validation followed by JSON-RPC dispatch, implementing the MCP Streamable HTTP transport of the
+   modern protocol (2026-07-28), which is stateless, and the stateless subset of the legacy one (2025-11-25 and
+   earlier). Each transport check either passes or Throws its HTTPResponse to $cloudResponseTag. On success the
+   dispatch Block's value (an HTTPResponse) is returned normally. *)
 runCloudMCPServer0 // beginDefinition;
 
 runCloudMCPServer0[ obj_MCPServerObject, request_ ] :=
-    Module[ { headers, contentType, message, method, id, uiEnabled, req },
+    Module[ { httpMethod, headers, contentType, message, method, id, modern, error, uiEnabled, req },
 
         (* 1. Method: only POST is dispatched. GET (the optional server->client SSE stream) and DELETE
               (session teardown) -- and anything else -- return 405: there is no server-side session to
               stream from or tear down in the stateless transport. *)
-        If[ ToUpperCase @ requestMethod @ request =!= "POST",
-            Throw[ emptyResponse[ 405 ], $cloudResponseTag ]
+        httpMethod = ToUpperCase @ requestMethod @ request;
+        If[ httpMethod =!= "POST",
+            Throw[ methodNotAllowedResponse @ httpMethod, $cloudResponseTag ]
         ];
 
         headers = requestHeaders @ request;
@@ -187,13 +188,31 @@ runCloudMCPServer0[ obj_MCPServerObject, request_ ] :=
         method = Lookup[ message, "method", None ];
         id     = Lookup[ message, "id", Null ];
 
-        (* 5. Protocol-version header on non-initialize requests: present but unsupported -> 400. An
-              absent header is allowed (the spec says assume 2025-03-26, which is supported). *)
-        If[ method =!= "initialize" && ! supportedProtocolHeaderQ @ headers,
-            Throw[ emptyResponse[ 400 ], $cloudResponseTag ]
+        (* 5. Protocol version. A modern request must carry the required _meta fields with a supported version, and
+              the standard headers that mirror the body (MCP-Protocol-Version, Mcp-Method, Mcp-Name) -> otherwise 400
+              with the JSON-RPC error. For a legacy request, a present MCP-Protocol-Version header must name a
+              supported version -> otherwise 400 with UnsupportedProtocolVersionError; an absent header is allowed
+              (the spec says assume 2025-03-26, which is supported), and initialize is exempt (its version is
+              negotiated in the body). *)
+        modern = modernHTTPRequestQ[ headers, message ];
+        error  = Which[
+            modern,
+                modernHTTPRequestError[ headers, method, message ],
+            method =!= "initialize" && ! supportedProtocolHeaderQ @ headers,
+                unsupportedProtocolVersionError @ protocolVersionHeader @ headers,
+            True,
+                None
+        ];
+        If[ AssociationQ @ error,
+            Throw[
+                jsonResponse[ <| "jsonrpc" -> "2.0", "id" -> id, "error" -> error |>, contentType, { }, 400 ],
+                $cloudResponseTag
+            ]
         ];
 
-        (* 6. Re-establish the client's UI capability from the self-describing session ID. *)
+        (* 6. Re-establish the client's UI capability of a legacy request from the self-describing session ID. A
+              modern request declares its capabilities in _meta instead (see withModernClient in Shared.wl), and any
+              session ID it sends is ignored. *)
         uiEnabled = MemberQ[ getFeaturesFromSessionID @ sessionIDHeader @ headers, "MCPApps" ];
 
         req = <| "jsonrpc" -> "2.0", "id" -> id |>;
@@ -201,11 +220,14 @@ runCloudMCPServer0[ obj_MCPServerObject, request_ ] :=
         (* 7. Dispatch inside the capability + per-request server-state Block, mirroring the local read
               loop (startMCPServer). initializeServerState rebuilds the tool/prompt tables from obj alone,
               so the handler never assumes a prior initialize ran; $clientSupportsUI comes from the
-              session ID (or, for initialize itself, is reset by handleMethod from the client message). *)
+              session ID (or, for initialize itself, is reset by handleMethod from the client message).
+              $clientName is Blocked too, so the name an initialize request sets does not outlive the request
+              in a kernel that handles several of them. *)
         Block[
             {
                 $currentMCPServer    = obj,
                 $mcpEvaluation       = True,
+                $clientName          = None,
                 $clientSupportsUI    = uiEnabled,
                 $clientSupportsRoots = False
             },
@@ -219,13 +241,34 @@ runCloudMCPServer0[ obj_MCPServerObject, request_ ] :=
                         $promptLookup = state[ "PromptLookup" ],
                         $toolOptions  = state[ "ToolOptions" ]
                     },
-                    dispatchCloudMethod[ method, id, message, req, contentType ]
+                    dispatchCloudMethod[ method, message, req, contentType, modern ]
                 ]
             ]
         ]
     ];
 
 runCloudMCPServer0 // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsubsection::Closed:: *)
+(*methodNotAllowedResponse*)
+(* The 405 for a non-POST request. It never changes, so for GET and DELETE (the methods legacy MCP clients send) it
+   asks Wolfram Cloud to cache it for a week: later requests with the same method are then answered without
+   starting a kernel. The cache entry only matches requests with that method, so a POST is never answered from
+   it. The cloud still checks permissions before using the cache, and redeploying the endpoint clears it. *)
+methodNotAllowedResponse // beginDefinition;
+
+methodNotAllowedResponse[ method: "GET"|"DELETE" ] :=
+    HTTPResponse[
+        "",
+        <| "StatusCode" -> 405, "Headers" -> { "Allow" -> "POST" } |>,
+        CachePersistence -> { 604800, <| Method -> method |> }
+    ];
+
+methodNotAllowedResponse[ _String ] :=
+    HTTPResponse[ "", <| "StatusCode" -> 405, "Headers" -> { "Allow" -> "POST" } |> ];
+
+methodNotAllowedResponse // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsubsection::Closed:: *)
@@ -246,37 +289,37 @@ ensureHTTPResponse // endDefinition;
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*dispatchCloudMethod*)
-(* Route the single JSON-RPC message. A request (a method plus a non-null id, not a notification)
-   returns its result in a 200; a notification / response / id->Null returns 202 with an empty body. A
+(* Route the single JSON-RPC message (see jsonRPCMessageType in HTTP.wl). A request (a method plus a
+   string or number id, not a notification) returns its result in a 200; a notification / response /
+   id->Null returns 202 with an empty body; anything else is not a JSON-RPC message and gets a 400. A
    dispatch or tool failure is reported in-band as JSON-RPC -32603 within a 200, mirroring the local
-   processRequest. initialize responses additionally carry a fresh self-describing Mcp-Session-Id. *)
+   processRequest. A modern request for a method the server does not implement gets its -32601 error with a 404
+   (see responseStatus). Legacy initialize responses additionally carry a fresh self-describing Mcp-Session-Id. *)
 dispatchCloudMethod // beginDefinition;
 
-dispatchCloudMethod[ method_, id_, message_, req_, contentType_ ] :=
+dispatchCloudMethod[ method_, message_, req_, contentType_, modern_ ] :=
     Module[ { response, respHeaders },
-        If[ replyOwedQ[ method, id ],
-            response    = catchAlways @ handleMethod[ method, message, req ];
-            respHeaders = sessionIDResponseHeaders @ method;
-            If[ FailureQ @ response,
-                jsonResponse[ <| req, "error" -> <| "code" -> -32603, "message" -> "Internal error" |> |>, contentType, respHeaders ],
-                jsonResponse[ response, contentType, respHeaders ]
-            ],
-            (* No reply owed: still dispatch notifications for their side effects, then 202 empty. *)
-            If[ StringQ @ method, catchAlways @ handleMethod[ method, message, req ] ];
-            emptyResponse[ 202 ]
+        Switch[ jsonRPCMessageType @ message,
+            "Request",
+                response    = catchAlways @ handleRequest[ method, message, req ];
+                respHeaders = sessionIDResponseHeaders @ method;
+                If[ FailureQ @ response,
+                    jsonResponse[ internalErrorResponse @ req, contentType, respHeaders ],
+                    jsonResponse[ response, contentType, respHeaders, responseStatus[ modern, response ] ]
+                ],
+            "Notification" | "Response",
+                (* No reply owed: still dispatch notifications for their side effects, then 202 empty. A request
+                   that came without an id (e.g. a tools/call) is accepted but not evaluated. *)
+                If[ StringQ @ method && StringStartsQ[ method, "notifications/" ],
+                    catchAlways @ handleRequest[ method, message, req ]
+                ];
+                emptyResponse[ 202 ],
+            _,
+                emptyResponse[ 400 ]
         ]
     ];
 
 dispatchCloudMethod // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsubsection::Closed:: *)
-(*replyOwedQ*)
-(* A JSON-RPC reply is owed only for requests: a method plus a non-null id, excluding notifications. *)
-replyOwedQ // beginDefinition;
-replyOwedQ[ method_String, id_ ] := id =!= Null && ! StringStartsQ[ method, "notifications/" ];
-replyOwedQ[ _, _ ] := False;
-replyOwedQ // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsubsection::Closed:: *)
@@ -300,61 +343,11 @@ currentTrackedFeatures // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)
-(*HTTP Request Accessors*)
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
-(*requestMethod*)
-requestMethod // beginDefinition;
-requestMethod[ request_Association ] := Replace[ Lookup[ request, "Method", "POST" ], Except[ _String ] -> "POST" ];
-requestMethod[ _ ] := "POST";
-requestMethod // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
-(*requestHeaders*)
-(* HTTPRequestData returns headers as a list of rules with lowercased names; normalize to a lowercased
-   association so header lookups are case-insensitive regardless of the transport's representation. *)
-requestHeaders // beginDefinition;
-requestHeaders[ request_Association ] := toHeaderAssociation @ Lookup[ request, "Headers", { } ];
-requestHeaders[ _ ] := <| |>;
-requestHeaders // endDefinition;
-
-toHeaderAssociation // beginDefinition;
-toHeaderAssociation[ headers: { ___Rule } ] := KeyMap[ ToLowerCase, Association @ headers ];
-toHeaderAssociation[ headers_Association ] := KeyMap[ ToLowerCase, headers ];
-toHeaderAssociation[ _ ] := <| |>;
-toHeaderAssociation // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
-(*parseRequestBody*)
-(* Decode the request body to a JSON value; return the association for a JSON object, else $Failed
-   (which the caller maps to a 400). *)
-parseRequestBody // beginDefinition;
-parseRequestBody[ request_Association ] := parseRequestBodyString @ requestBodyString @ request;
-parseRequestBody[ _ ] := $Failed;
-parseRequestBody // endDefinition;
-
-requestBodyString // beginDefinition;
-requestBodyString[ request_Association ] :=
-    requestBodyString[ Lookup[ request, "BodyByteArray", Missing[ ] ], Lookup[ request, "Body", Missing[ ] ] ];
-requestBodyString[ bytes_ByteArray, _ ] := Quiet @ ByteArrayToString @ bytes;
-requestBodyString[ _, body_String ] := body;
-requestBodyString[ _, _ ] := Missing[ "NotAvailable" ];
-requestBodyString // endDefinition;
-
-parseRequestBodyString // beginDefinition;
-parseRequestBodyString[ str_String ] :=
-    With[ { parsed = Quiet @ Developer`ReadRawJSONString @ str },
-        If[ AssociationQ @ parsed, parsed, $Failed ]
-    ];
-parseRequestBodyString[ _ ] := $Failed;
-parseRequestBodyString // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Section::Closed:: *)
 (*Transport Validation*)
+(* The transport-agnostic request accessors and checks (requestMethod, requestHeaders, parseRequestBody,
+   responseContentType, supportedProtocolHeaderQ, jsonRPCMessageType, the modern request checks modernHTTPRequestQ and
+   modernHTTPRequestError, and responseStatus) and makeResponseString are shared with the socket transport and live in
+   HTTP.wl; the checks below are specific to the cloud. *)
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
@@ -385,43 +378,6 @@ allowedOriginHostQ // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
-(*responseContentType*)
-(* Choose the response media type from the Accept header, preferring application/json and falling back
-   to text/event-stream. An absent Accept (client accepts anything) defaults to application/json; a
-   present Accept listing neither yields None, which the caller maps to a 406. *)
-responseContentType // beginDefinition;
-responseContentType[ headers_Association ] := responseContentType @ Lookup[ headers, "accept", Missing[ "Absent" ] ];
-responseContentType[ _Missing ] := "application/json";
-responseContentType[ accept_String ] := parseAcceptHeader @ accept;
-responseContentType[ _ ] := None;
-responseContentType // endDefinition;
-
-parseAcceptHeader // beginDefinition;
-parseAcceptHeader[ accept_String ] :=
-    Module[ { types },
-        types = ToLowerCase @ StringTrim @ First @ StringSplit[ #, ";" ] & /@ StringSplit[ accept, "," ];
-        Which[
-            ContainsAny[ types, { "application/json", "*/*", "application/*" } ], "application/json",
-            MemberQ[ types, "text/event-stream" ],                                 "text/event-stream",
-            True,                                                                  None
-        ]
-    ];
-parseAcceptHeader // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
-(*supportedProtocolHeaderQ*)
-(* The MCP-Protocol-Version request header must name a supported revision on non-initialize requests.
-   An absent header is allowed (the spec says assume 2025-03-26, which is supported). *)
-supportedProtocolHeaderQ // beginDefinition;
-supportedProtocolHeaderQ[ headers_Association ] := supportedProtocolHeaderQ @ Lookup[ headers, "mcp-protocol-version", Missing[ "Absent" ] ];
-supportedProtocolHeaderQ[ _Missing ] := True;
-supportedProtocolHeaderQ[ version_String ] := MemberQ[ $supportedProtocolVersions, version ];
-supportedProtocolHeaderQ[ _ ] := False;
-supportedProtocolHeaderQ // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
 (*sessionIDHeader*)
 sessionIDHeader // beginDefinition;
 sessionIDHeader[ headers_Association ] := Replace[ Lookup[ headers, "mcp-session-id", "" ], Except[ _String ] -> "" ];
@@ -434,31 +390,19 @@ sessionIDHeader // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
-(*makeResponseString*)
-(* Serialize a JSON-RPC result for the negotiated media type: compact JSON, or a single Server-Sent
-   Events data frame for text/event-stream. Sanitizes PUA characters before encoding, matching the
-   stdio transport's write path (see sanitizeResponse in Shared.wl). *)
-makeResponseString // beginDefinition;
-makeResponseString[ "application/json", result_ ] :=
-    Developer`WriteRawJSONString[ sanitizeResponse @ result, "Compact" -> True ];
-makeResponseString[ "text/event-stream", result_ ] :=
-    "data: " <> Developer`WriteRawJSONString[ sanitizeResponse @ result, "Compact" -> True ] <> "\n\n";
-makeResponseString // endDefinition;
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
 (*jsonResponse*)
-(* A 200 response carrying the serialized JSON-RPC result. ContentType reflects the negotiated media
-   type (not always application/json -- a bug in the prototype). The body is UTF-8, and CharacterEncoding
+(* A response (200 unless another status is given) carrying the serialized JSON-RPC message. ContentType reflects
+   the negotiated media type (not always application/json -- a bug in the prototype). The body is UTF-8, and CharacterEncoding
    -> "UTF-8" makes the advertised charset match: application/json stays bare (JSON is UTF-8 by spec),
    while a text/event-stream response correctly advertises charset=utf-8 rather than a mismatched
    iso-8859-1. *)
 jsonResponse // beginDefinition;
-jsonResponse[ result_, contentType_String, headers_List ] :=
+jsonResponse[ result_, contentType_String, headers_List ] := jsonResponse[ result, contentType, headers, 200 ];
+jsonResponse[ result_, contentType_String, headers_List, status_Integer ] :=
     HTTPResponse[
         StringToByteArray @ makeResponseString[ contentType, result ],
         <|
-            "StatusCode"  -> 200,
+            "StatusCode"  -> status,
             "ContentType" -> contentType,
             "Headers"     -> headers
         |>,
@@ -621,7 +565,9 @@ $cloudSupportPacletVersion = "2.1.40";
 (*agentToolsCloudVersion*)
 (* The Wolfram/AgentTools version installed in the connected cloud account, as a version string, or
    Missing["NotConnected"|"NotFound"]. Follows the getLLMKitInfo caching pattern (Utilities.wl): the
-   no-argument form dispatches on the live session identity, and only a successful lookup memoizes. *)
+   no-argument form dispatches on the live session identity, and only a successful lookup memoizes. A version
+   that is too old for the light payloads (see cloudAgentToolsAvailableQ) isn't memoized, since the account can
+   be updated during the session. *)
 agentToolsCloudVersion // beginDefinition;
 
 agentToolsCloudVersion[ ] := agentToolsCloudVersion[ $CloudConnected, $CloudUserID, $CloudBase ];
@@ -632,9 +578,10 @@ agentToolsCloudVersion[ False, _, _ ] := Missing[ "NotConnected" ];
 (* Connected: one CloudEvaluate lookup per (user, cloud base), memoized only when it yields a version. *)
 agentToolsCloudVersion[ True, user_, cloudBase_ ] :=
     With[ { version = fetchAgentToolsCloudVersion[ ] },
-        If[ StringQ @ version,
-            agentToolsCloudVersion[ True, user, cloudBase ] = version,
-            Missing[ "NotFound" ]
+        Which[
+            ! StringQ @ version, Missing[ "NotFound" ],
+            cloudAgentToolsAvailableQ @ version, agentToolsCloudVersion[ True, user, cloudBase ] = version,
+            True, version
         ]
     ];
 

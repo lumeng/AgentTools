@@ -14,6 +14,7 @@ This is the developer documentation for contributing to AgentTools. For user doc
 ## Core Concepts
 
 - **[Error Handling](error-handling.md)** - Error handling architecture using `catchTop`, `throwFailure`, and the `Enclose`/`Confirm` pattern
+- **[MCP Protocol Versions](protocol-versions.md)** - Supported MCP revisions and how one server serves both modern (2026-07-28, stateless) and legacy (`initialize`-based) clients
 - **[MCP Tools](tools.md)** - How MCP tools work, tool options, and how to add new tools
 - **[MCP Prompts](mcp-prompts.md)** - How MCP prompts work and how to add new prompts
 - **[MCP Apps](mcp-apps.md)** - Interactive UI resources for supported clients
@@ -24,6 +25,7 @@ This is the developer documentation for contributing to AgentTools. For user doc
 - **[Agent Skills](agent-skills.md)** - Distributable agent skills, dual-mode architecture, and how to add new skills
 - **[Deploy Agent Tools](deploy-agent-tools.md)** - Managed deployment of Wolfram tools to AI agent clients
 - **[Cloud Deployment](cloud-deployment.md)** - Deploying an `MCPServerObject` as a remote HTTP MCP server in the Wolfram Cloud
+- **[Socket Server](socket-server.md)** - Serving an `MCPServerObject` over Streamable HTTP on 127.0.0.1 from inside a running (e.g. front end) kernel with `StartMCPSocketServer`
 - **[Preferences Content](preferences-content.md)** - System preferences UI for managing deployed Wolfram toolsets
 - **[Usage Data](usage-data.md)** - Usage data collected by the built-in local servers, what it records about the installation, and how to opt out
 - **[Paclet Extensions](paclet-extensions.md)** - Third-party paclet extension system for contributing tools, prompts, and servers

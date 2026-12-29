@@ -290,11 +290,10 @@ buildPacletServerMetadata // endDefinition;
 checkRemotePacletMCPServer // beginDefinition;
 
 checkRemotePacletMCPServer[ qualifiedName_String, pacletName_String, serverName_String ] :=
-    Module[ { remote, paclet, declaredServers, metadata },
-        remote = Quiet @ PacletFindRemote[ pacletName, <| "Extension" -> "AgentTools" |> ];
-        If[ ! MatchQ[ remote, { __PacletObject } ], throwFailure[ "MCPServerNotFound", qualifiedName ] ];
+    Module[ { paclet, declaredServers, metadata },
+        paclet = findRemoteAgentToolsPaclet @ pacletName;
+        If[ ! MatchQ[ paclet, _PacletObject ], throwFailure[ "MCPServerNotFound", qualifiedName ] ];
 
-        paclet = First @ remote;
         declaredServers = Quiet @ catchAlways @ getAgentToolsDeclaredItems[ paclet, "MCPServers" ];
         If[ ! MemberQ[ declaredServers, serverName ], throwFailure[ "MCPServerNotFound", qualifiedName ] ];
 
@@ -310,17 +309,10 @@ checkRemotePacletMCPServer // endDefinition;
 buildRemotePacletServerMetadata // beginDefinition;
 
 buildRemotePacletServerMetadata[ qualifiedName_String, paclet_PacletObject, serverName_String ] :=
-    Module[ { extData, serverDecl, tools, prompts, evaluator },
+    Module[ { serverDecl, tools, prompts, evaluator },
 
-        extData = Quiet @ getAgentToolsExtensionData @ paclet;
-
-        serverDecl = If[ AssociationQ @ extData,
-            SelectFirst[
-                Lookup[ extData, "MCPServers", { } ],
-                MatchQ[ #, serverName | { serverName, _ } | KeyValuePattern[ "Name" -> serverName ] ] &
-            ],
-            Missing[ "NotAvailable" ]
-        ];
+        (* The server's declaration from any of the paclet's AgentTools entries (the first occurrence wins) *)
+        serverDecl = Quiet @ catchAlways @ getAgentToolsItemDeclaration[ paclet, "MCPServers", serverName ];
 
         tools = If[ MatchQ[ serverDecl, _Association ] && KeyExistsQ[ serverDecl, "Tools" ],
             serverDecl[ "Tools" ],
@@ -981,6 +973,39 @@ filterServersByPattern // beginDefinition;
 filterServersByPattern[ servers_List, All ] := servers;
 filterServersByPattern[ servers_List, pattern_String ] := Select[ servers, StringMatchQ[ #[ "Name" ], pattern ] & ];
 filterServersByPattern // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*ResolveLLMTool*)
+ResolveLLMTool // beginDefinition;
+ResolveLLMTool // Options = { "AllowPacletInstall" -> False };
+
+ResolveLLMTool[ name_String? StringQ, opts: OptionsPattern[ ] ] :=
+    catchMine @ resolveLLMTool[ name, TrueQ @ OptionValue[ "AllowPacletInstall" ] ];
+
+ResolveLLMTool // endExportedDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*resolveLLMTool*)
+(* Resolves a tool name as the tools of an MCP server are resolved (see getToolList): a built-in tool, a
+   paclet-qualified tool, a Chatbook tool, or a tool from the Wolfram LLM Tool Repository. With allowInstall, the
+   paclet of a paclet-qualified name is installed first if it is not installed. *)
+resolveLLMTool // beginDefinition;
+
+resolveLLMTool[ name_String, allowInstall_ ] := (
+    If[ allowInstall && pacletQualifiedNameQ @ name, ensurePacletForInstall @ name ];
+    checkResolvedTool[ name, toLLMTools @ name ]
+);
+
+resolveLLMTool // endDefinition;
+
+
+checkResolvedTool // beginDefinition;
+checkResolvedTool[ name_String, { tool_LLMTool } ] := tool;
+(* For example, a paclet tool that is declared but has no definition file: *)
+checkResolvedTool[ name_String, _ ] := throwFailure[ "ToolNameNotFound", name ];
+checkResolvedTool // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)

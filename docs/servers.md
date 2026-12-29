@@ -4,7 +4,7 @@ This document describes the predefined MCP servers available in AgentTools and h
 
 ## Overview
 
-AgentTools provides four predefined server configurations, each tailored for different use cases. These are available via `$DefaultMCPServers` and can be installed into MCP clients using `InstallMCPServer`.
+AgentTools provides four predefined server configurations, each tailored for different use cases. These are available via `$DefaultMCPServers` and can be installed into MCP clients using `InstallMCPServer`. Each also has a built-in bundle of the same name in `$DefaultAgentTools` that adds agent skills; `DeployAgentTools[client, name]` installs both (see [agent-tools-objects.md](agent-tools-objects.md#built-in-bundles)).
 
 | Server | Primary Use Case |
 |--------|------------------|
@@ -170,6 +170,12 @@ InstallMCPServer["ClaudeCode", "WolframLanguage"]
 InstallMCPServer[{"ClaudeCode", "/path/to/project"}, "WolframPacletDevelopment"]
 ```
 
+To install a server together with its built-in agent skills as a tracked deployment, use `DeployAgentTools` instead (see [deploy-agent-tools.md](deploy-agent-tools.md)):
+
+```wl
+DeployAgentTools["ClaudeCode", "WolframLanguage"]
+```
+
 See [mcp-clients.md](mcp-clients.md) for details on supported clients and installation options.
 
 ### Accessing Server Objects
@@ -290,7 +296,7 @@ Other tools (e.g. `WolframLanguageEvaluator`, `WolframAlpha`) do not depend on L
 
 ## MCP Apps Support
 
-All predefined servers support [MCP Apps](mcp-apps.md) when the client advertises the `io.modelcontextprotocol/ui` extension. When active, the `WolframAlpha` and `WolframLanguageEvaluator` tools are automatically enhanced with interactive UI (e.g., embedded cloud notebook viewers). No server configuration changes are needed; capability negotiation happens automatically during `initialize`.
+All predefined servers support [MCP Apps](mcp-apps.md) when the client advertises the `io.modelcontextprotocol/ui` extension. When active, the `WolframAlpha` and `WolframLanguageEvaluator` tools are automatically enhanced with interactive UI (e.g., embedded cloud notebook viewers). No server configuration changes are needed; the capability is negotiated automatically (during `initialize` for legacy clients, or from each request's client capabilities for 2026-07-28 clients).
 
 To disable MCP Apps for a specific installation, use:
 

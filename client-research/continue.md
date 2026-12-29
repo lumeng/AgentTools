@@ -191,7 +191,7 @@ Continue is essentially *"do what AugmentCodeIDE does, but on a YAML file, and t
 6. **Tests** in [`Tests/InstallMCPServer.wlt`](../Tests/InstallMCPServer.wlt) — install location per OS, project-path shape, install/uninstall round-trip on both scopes, name-based upsert idempotency, multi-server, standalone-file metadata, path-based auto-detection, `$SupportedMCPClients` metadata, count bump.
 7. **User-facing docs** in [`docs/mcp-clients.md`](../docs/mcp-clients.md) — table row and a "Continue" subsection covering global vs. project scope and the YAML+array shape.
 8. **`README.md`** — supported-clients table row.
-9. **`AgentSkills/References/SetUpWolframMCPServer.md`** + 4 generated skill copies — table row.
+9. **`AgentSkills/References/SetUpWolframMCPServer.md`** + the 4 built copies in `Assets/AgentSkills/*/references/` — table row.
 10. **`TODO/more-mcp-clients.md`** — mark as done.
 
 No changes to `PacletInfo.wl` or `Kernel/Main.wl` are required (client support is internal metadata plus existing `InstallMCPServer`).
@@ -204,7 +204,7 @@ The two original blockers identified in the first pass of this research are no l
 
 | Original blocker | Status |
 |---|---|
-| Paclet had no YAML support | **Resolved.** [`Kernel/YAML.wl`](../Kernel/YAML.wl) (`importYAML`, `importYAMLString`, `exportYAML`, `exportYAMLString`) shipped with the Goose integration and round-trips comments/structure cleanly. |
+| Paclet had no YAML support | **Resolved.** [`Kernel/YAML.wl`](../Kernel/YAML.wl) (`importYAML`, `importYAMLString`, `exportYAML`, `exportYAMLString`) shipped with the Goose integration (now built on the built-in YAML format) and round-trips the data, but not comments or formatting. |
 | Array-shaped `mcpServers` with inline `name` field was a novel format | **Resolved.** `AugmentCodeIDE` already implements array-rooted upsert-by-name. The same algorithm (with the path one level deeper, under the `mcpServers` key) applies here. |
 
 ### Recommended approach: native YAML, not the JSON drop-in workaround

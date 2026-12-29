@@ -146,12 +146,19 @@ preinstallVectorDatabases[ ] := preinstallVectorDatabases[ ] = (
 
 preinstallVectorDatabases // endDefinition;
 
-(* Test messages:
+(* Test messages (legacy):
 
 ```
 {"method":"initialize","params":{"clientInfo":{"name":"test-client"},"protocolVersion":"2024-11-05"},"jsonrpc":"2.0","id":0}
 {"method":"tools/list","params":{},"jsonrpc":"2.0","id":1}
 {"method":"tools/call","params":{"name":"WolframContext","arguments":{"context":"What's the 123456789th prime?"}},"jsonrpc":"2.0","id":2}
+```
+
+Test messages (modern, no initialize):
+
+```
+{"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}},"jsonrpc":"2.0","id":0}
+{"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}},"jsonrpc":"2.0","id":1}
 ```
 *)
 
@@ -204,18 +211,35 @@ processRequest[ ] :=
         ];
 
         req = <| "jsonrpc" -> "2.0", "id" -> id |>;
-        response = catchAlways @ handleMethod[ method, message, req ];
+        If[ method === "initialize", applyStderrPolicy @ message ];
+        response = catchAlways @ handleRequest[ method, message, req ];
         recordUsageData[ method, message, response ];
         If[ method === "tools/list", $warmupTools = True ];
         writeLog[ "Response" -> response ];
         If[ FailureQ @ response,
-            <| req, "error" -> <| "code" -> -32603, "message" -> "Internal error" |> |>,
+            internalErrorResponse @ req,
             response
         ]
     ];
 (* :!CodeAnalysis::EndBlock:: *)
 
 processRequest // endDefinition;
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsubsection::Closed:: *)
+(*applyStderrPolicy*)
+(* Once the client identifies itself in "initialize", messages are switched off for the rest of the session unless
+   the client is known to handle stderr output (stderrEnabledQ in Shared.wl). This happens before "initialize" itself
+   is handled, so that the messages of building its result are dropped too: superQuiet writes messages to stderr when
+   it cannot open its log file. The read loop runs inside superQuiet, which Blocks $Messages, so this assignment never
+   outlives the server session. It lives here rather than in handleMethod, because the HTTP transports handle
+   "initialize" in kernels whose messages must stay on. *)
+applyStderrPolicy // beginDefinition;
+
+applyStderrPolicy[ message_Association ] :=
+    If[ ! stderrEnabledQ @ initializeClientName @ message, $Messages = { } ];
+
+applyStderrPolicy // endDefinition;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)

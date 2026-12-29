@@ -12,32 +12,43 @@ System`DeployAgentTools;
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)
 (*Exported Symbols*)
+`$DefaultAgentTools;
 `$DefaultMCPPrompts;
 `$DefaultMCPServers;
 `$DefaultMCPToolOptions;
 `$DefaultMCPTools;
 `$LastAgentToolsFailure;
 `$LastAgentToolsFailureText;
+`$MCPClientSupportsUI;
 `$MCPEvaluationEnvironment;
 `$MCPTransport;
 `$StandaloneMCPServer;
 `$StandaloneMCPServerInformation;
+`$SupportedClients;
 `$SupportedMCPClients;
 `AgentTools;
+`AgentToolsObject;
+`AgentToolsObjects;
 `CloudDeployMCPServer;
 `CloudDeployMCPServerBundle;
 `CodeInspectorToolFunction;
 `CreateMCPServer;
 `CreatePreferencesContent;
 `DetectedMCPClients;
+`InstallAgentSkills;
 `InstallMCPServer;
 `ManageWelcomeScreenData;
 `MCPServerObject;
 `MCPServerObjectQ;
 `MCPServerObjects;
+`MCPSocketServerObject;
+`ResolveLLMSkill;
+`ResolveLLMTool;
 `RunCloudMCPServer;
 `StartMCPServer;
+`StartMCPSocketServer;
 `TestReportToolFunction;
+`UninstallAgentSkills;
 `UninstallMCPServer;
 `ValidateAgentToolsPacletExtension;
 
@@ -68,6 +79,8 @@ GeneralUtilities`SetUsage[ AgentTools, "AgentTools is a symbol for miscellaneous
 (*Load Files*)
 $AgentToolsContexts = {
     "Wolfram`AgentTools`",
+    "Wolfram`AgentTools`AgentSkills`",
+    "Wolfram`AgentTools`AgentToolsObject`",
     "Wolfram`AgentTools`Common`",
     "Wolfram`AgentTools`CreateMCPServer`",
     "Wolfram`AgentTools`DefaultServers`",
@@ -84,7 +97,6 @@ $AgentToolsContexts = {
     "Wolfram`AgentTools`Prompts`",
     "Wolfram`AgentTools`Server`",
     "Wolfram`AgentTools`SupportedClients`",
-    "Wolfram`AgentTools`TOML`",
     "Wolfram`AgentTools`Tools`",
     "Wolfram`AgentTools`UIResources`",
     "Wolfram`AgentTools`Utilities`",
@@ -106,32 +118,43 @@ $AgentToolsSymbolNames = $AgentToolsSymbolNames =
 (* ::Section::Closed:: *)
 (*Protected Symbols*)
 $AgentToolsProtectedNames = "Wolfram`AgentTools`" <> # & /@ {
+    "$DefaultAgentTools",
     "$DefaultMCPPrompts",
     "$DefaultMCPServers",
     "$DefaultMCPToolOptions",
     "$DefaultMCPTools",
     "$LastAgentToolsFailure",
     "$LastAgentToolsFailureText",
+    "$MCPClientSupportsUI",
     "$MCPEvaluationEnvironment",
     "$MCPTransport",
     "$StandaloneMCPServer",
     "$StandaloneMCPServerInformation",
+    "$SupportedClients",
     "$SupportedMCPClients",
     "AgentTools",
+    "AgentToolsObject",
+    "AgentToolsObjects",
     "CloudDeployMCPServer",
     "CloudDeployMCPServerBundle",
     "CodeInspectorToolFunction",
     "CreateMCPServer",
     "CreatePreferencesContent",
     "DetectedMCPClients",
+    "InstallAgentSkills",
     "InstallMCPServer",
     "ManageWelcomeScreenData",
     "MCPServerObject",
     "MCPServerObjectQ",
     "MCPServerObjects",
+    "MCPSocketServerObject",
+    "ResolveLLMSkill",
+    "ResolveLLMTool",
     "RunCloudMCPServer",
     "StartMCPServer",
+    "StartMCPSocketServer",
     "TestReportToolFunction",
+    "UninstallAgentSkills",
     "UninstallMCPServer",
     "ValidateAgentToolsPacletExtension"
 };

@@ -5,14 +5,14 @@ VerificationTest[
     Needs[ "Wolfram`AgentToolsTests`", FileNameJoin @ { DirectoryName @ $TestFileName, "Common.wl" } ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "GetDefinitions@@Tests/InstallMCPServer.wlt:4,1-9,2"
+    TestID   -> "GetDefinitions"
 ]
 
 VerificationTest[
     Needs[ "Wolfram`AgentTools`" ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "LoadContext@@Tests/InstallMCPServer.wlt:11,1-16,2"
+    TestID   -> "LoadContext"
 ]
 
 If[ StringQ @ Environment[ "GITHUB_ACTIONS" ], SetOptions[ InstallMCPServer, "VerifyLLMKit" -> False ] ];
@@ -47,21 +47,21 @@ VerificationTest[
     ],
     _MCPServerObject? MCPServerObjectQ,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CreateTestServer@@Tests/InstallMCPServer.wlt:41,1-51,2"
+    TestID   -> "InstallMCPServer-CreateTestServer"
 ]
 
 VerificationTest[
     result = InstallMCPServer[configFile, server],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-FileLocation@@Tests/InstallMCPServer.wlt:53,1-58,2"
+    TestID   -> "InstallMCPServer-FileLocation"
 ]
 
 VerificationTest[
     FileExistsQ[configFile],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-ConfigFileExists@@Tests/InstallMCPServer.wlt:60,1-65,2"
+    TestID   -> "InstallMCPServer-ConfigFileExists"
 ]
 
 VerificationTest[
@@ -69,14 +69,14 @@ VerificationTest[
     KeyExistsQ[jsonContent, "mcpServers"] && KeyExistsQ[jsonContent["mcpServers"], name],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyConfigContent@@Tests/InstallMCPServer.wlt:67,1-73,2"
+    TestID   -> "InstallMCPServer-VerifyConfigContent"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[configFile, server],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Uninstall@@Tests/InstallMCPServer.wlt:75,1-80,2"
+    TestID   -> "InstallMCPServer-Uninstall"
 ]
 
 VerificationTest[
@@ -84,7 +84,7 @@ VerificationTest[
     KeyExistsQ[jsonContent, "mcpServers"] && !KeyExistsQ[jsonContent["mcpServers"], name],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyUninstall@@Tests/InstallMCPServer.wlt:82,1-88,2"
+    TestID   -> "InstallMCPServer-VerifyUninstall"
 ]
 
 VerificationTest[
@@ -92,7 +92,7 @@ VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupTestServer@@Tests/InstallMCPServer.wlt:90,1-96,2"
+    TestID   -> "InstallMCPServer-CleanupTestServer"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -112,7 +112,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-RelativeFilePath-GH#108@@Tests/InstallMCPServer.wlt:101,1-116,2"
+    TestID   -> "InstallMCPServer-RelativeFilePath-GH#108"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -129,7 +129,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-EmptyConfigFile@@Tests/InstallMCPServer.wlt:121,1-133,2"
+    TestID   -> "InstallMCPServer-EmptyConfigFile"
 ]
 
 (* Files with only whitespace should be treated as empty *)
@@ -144,7 +144,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-EmptyConfigFile-Whitespace@@Tests/InstallMCPServer.wlt:136,1-148,2"
+    TestID   -> "InstallMCPServer-EmptyConfigFile-Whitespace"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -155,7 +155,7 @@ VerificationTest[
     installResult = InstallMCPServer[configFile, "WolframLanguage"],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-PredefinedServer@@Tests/InstallMCPServer.wlt:153,1-159,2"
+    TestID   -> "InstallMCPServer-PredefinedServer"
 ]
 
 VerificationTest[
@@ -163,21 +163,21 @@ VerificationTest[
     KeyExistsQ[jsonContent, "mcpServers"] && KeyExistsQ[jsonContent["mcpServers"], "Wolfram"],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyPredefinedServer@@Tests/InstallMCPServer.wlt:161,1-167,2"
+    TestID   -> "InstallMCPServer-VerifyPredefinedServer"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[configFile, "WolframLanguage"],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-UninstallPredefinedServer@@Tests/InstallMCPServer.wlt:169,1-174,2"
+    TestID   -> "InstallMCPServer-UninstallPredefinedServer"
 ]
 
 VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupPredefinedServer@@Tests/InstallMCPServer.wlt:176,1-181,2"
+    TestID   -> "InstallMCPServer-CleanupPredefinedServer"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -189,7 +189,7 @@ VerificationTest[
     installLang = InstallMCPServer[configFile, "WolframLanguage"],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-MultipleServers@@Tests/InstallMCPServer.wlt:186,1-193,2"
+    TestID   -> "InstallMCPServer-MultipleServers"
 ]
 
 VerificationTest[
@@ -198,7 +198,7 @@ VerificationTest[
     Length[Keys[jsonContent["mcpServers"]]] === 1,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyMultipleBuiltInServersShareKey@@Tests/InstallMCPServer.wlt:195,1-202,2"
+    TestID   -> "InstallMCPServer-VerifyMultipleBuiltInServersShareKey"
 ]
 
 VerificationTest[
@@ -207,14 +207,14 @@ VerificationTest[
     jsonContent["mcpServers"] === <| |>,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-UninstallAll@@Tests/InstallMCPServer.wlt:204,1-211,2"
+    TestID   -> "InstallMCPServer-UninstallAll"
 ]
 
 VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupMultipleServers@@Tests/InstallMCPServer.wlt:213,1-218,2"
+    TestID   -> "InstallMCPServer-CleanupMultipleServers"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -229,7 +229,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-WithEnvironment@@Tests/InstallMCPServer.wlt:223,1-233,2"
+    TestID   -> "InstallMCPServer-WithEnvironment"
 ]
 
 VerificationTest[
@@ -238,7 +238,7 @@ VerificationTest[
     KeyExistsQ[envVars, "TEST_VAR"] && envVars["TEST_VAR"] === "test_value",
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyEnvironmentVars@@Tests/InstallMCPServer.wlt:235,1-242,2"
+    TestID   -> "InstallMCPServer-VerifyEnvironmentVars"
 ]
 
 VerificationTest[
@@ -246,7 +246,7 @@ VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupEnvironment@@Tests/InstallMCPServer.wlt:244,1-250,2"
+    TestID   -> "InstallMCPServer-CleanupEnvironment"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -274,7 +274,7 @@ VerificationTest[
     installLLMKitEnv[ "EnableLLMKit" -> False ],
     "false",
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-EnableLLMKitFalseInjectsEnv@@Tests/InstallMCPServer.wlt:273,1-278,2"
+    TestID   -> "InstallMCPServer-EnableLLMKitFalseInjectsEnv"
 ]
 
 (* Default is Automatic (equivalent to True): no LLMKIT_ENABLED variable is injected, so LLMKit
@@ -283,21 +283,21 @@ VerificationTest[
     installLLMKitEnv[ ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-EnableLLMKitDefaultAbsent@@Tests/InstallMCPServer.wlt:282,1-287,2"
+    TestID   -> "InstallMCPServer-EnableLLMKitDefaultAbsent"
 ]
 
 VerificationTest[
     installLLMKitEnv[ "EnableLLMKit" -> True ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-EnableLLMKitTrueAbsent@@Tests/InstallMCPServer.wlt:289,1-294,2"
+    TestID   -> "InstallMCPServer-EnableLLMKitTrueAbsent"
 ]
 
 VerificationTest[
     installLLMKitEnv[ "EnableLLMKit" -> Automatic ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-EnableLLMKitAutomaticAbsent@@Tests/InstallMCPServer.wlt:296,1-301,2"
+    TestID   -> "InstallMCPServer-EnableLLMKitAutomaticAbsent"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -330,42 +330,42 @@ VerificationTest[
     MemberQ[ Keys @ Options @ InstallMCPServer, "SubmitUsageData" ],
     True,
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataOptionExists@@Tests/InstallMCPServer.wlt:329,1-334,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataOptionExists"
 ]
 
 VerificationTest[
     OptionValue[ InstallMCPServer, "SubmitUsageData" ],
     Automatic,
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultAutomatic@@Tests/InstallMCPServer.wlt:336,1-341,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultAutomatic"
 ]
 
 VerificationTest[
     installUsageDataEnv[ "SubmitUsageData" -> False ],
     "false",
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataFalseInjectsEnv@@Tests/InstallMCPServer.wlt:343,1-348,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataFalseInjectsEnv"
 ]
 
 VerificationTest[
     installUsageDataEnv[ "SubmitUsageData" -> True ],
     "true",
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataTrueInjectsEnv@@Tests/InstallMCPServer.wlt:350,1-355,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataTrueInjectsEnv"
 ]
 
 VerificationTest[
     installUsageDataEnv[ ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultAbsent@@Tests/InstallMCPServer.wlt:357,1-362,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultAbsent"
 ]
 
 VerificationTest[
     installUsageDataEnv[ "SubmitUsageData" -> Automatic ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataAutomaticAbsent@@Tests/InstallMCPServer.wlt:364,1-369,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataAutomaticAbsent"
 ]
 
 (* Built-in servers go through the same path: an opt-out lands in the config, the default adds nothing *)
@@ -373,14 +373,14 @@ VerificationTest[
     installUsageDataEnv[ MCPServerObject[ "WolframLanguage" ], "SubmitUsageData" -> False ],
     "false",
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataFalseBuiltIn@@Tests/InstallMCPServer.wlt:372,1-377,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataFalseBuiltIn"
 ]
 
 VerificationTest[
     installUsageDataEnv[ MCPServerObject[ "WolframLanguage" ] ],
     Missing[ "Absent" ],
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultBuiltInAbsent@@Tests/InstallMCPServer.wlt:379,1-384,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataDefaultBuiltInAbsent"
 ]
 
 VerificationTest[
@@ -393,7 +393,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidSubmitUsageData },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-SubmitUsageDataInvalidValue@@Tests/InstallMCPServer.wlt:386,1-397,2"
+    TestID   -> "InstallMCPServer-SubmitUsageDataInvalidValue"
 ]
 
 (* DeployAgentTools forwards the option and records it with the deployment *)
@@ -409,7 +409,7 @@ VerificationTest[
     ],
     { "false", False },
     SameTest -> SameQ,
-    TestID   -> "DeployAgentTools-SubmitUsageDataForwarded@@Tests/InstallMCPServer.wlt:400,1-413,2"
+    TestID   -> "DeployAgentTools-SubmitUsageDataForwarded"
 ]
 
 (* "EnableLLMKit" -> False must also skip the install-time LLMKit requirement check, so a server with
@@ -437,7 +437,128 @@ VerificationTest[
     ],
     { None, False },
     SameTest -> SameQ,
-    TestID   -> "CheckLLMKitRequirements-DisabledSkipsCheck@@Tests/InstallMCPServer.wlt:421,1-441,2"
+    TestID   -> "CheckLLMKitRequirements-DisabledSkipsCheck"
+]
+
+(* Without a cloud connection, the LLMKit check asks for a cloud account instead of an LLMKit subscription. For a server
+   that requires LLMKit, it first prompts to connect: at most once per session, and only in a notebook front end
+   session, outside of an MCP server and of preemptive evaluations. llmKitCloudCheck runs the check n times for a new
+   server with the given default tool, in a kernel that has never prompted. The keys of state mock the cloud state:
+   "Connected" (initially), "Connects" (whether CloudConnect connects), "Subscribed" (LLMKit), and the kernel:
+   "Notebooks" (a front end), "MCPEvaluation" (running in an MCP server), and "Synchronous" (a preemptive evaluation).
+   They are all False by default, except "Notebooks". Returns the check results and the number of prompts. *)
+llmKitCloudCheck[ tool_String, env_String, n_Integer, state_Association ] := Module[ { server, prompts = 0, results },
+    server = CreateMCPServer[
+        StringJoin[ "TestServer_LLMKitCloud_", CreateUUID[ ] ],
+        LLMConfiguration @ <| "Tools" -> { $DefaultMCPTools[ tool ] } |>
+    ];
+    results = Block[
+        {
+            $CloudConnected        = Lookup[ state, "Connected", False ],
+            $EvaluationEnvironment = env,
+            CloudConnect           = Function[ prompts++; If[ Lookup[ state, "Connects", False ], $CloudConnected = True ]; $Failed ],
+            Wolfram`AgentTools`Common`llmKitSubscribedQ = ( Lookup[ state, "Subscribed", False ] & ),
+            Wolfram`AgentTools`Common`getLLMKitInfo     = ( <| "buyNowUrl" -> "https://www.wolfram.com" |> & ),
+            Wolfram`AgentTools`Common`$mcpEvaluation    = Lookup[ state, "MCPEvaluation", False ],
+            $Notebooks             = Lookup[ state, "Notebooks", True ],
+            $SynchronousEvaluation = Lookup[ state, "Synchronous", False ],
+            Wolfram`AgentTools`InstallMCPServer`Private`$cloudConnectPrompted = False
+        },
+        Table[ Wolfram`AgentTools`InstallMCPServer`Private`checkLLMKitRequirements @ server, n ]
+    ];
+    DeleteObject @ server;
+    { results, prompts }
+];
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 2, <| |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ], Failure[ "AgentTools::CloudAccountRequired", _ ] }, 1 },
+    { AgentTools::CloudAccountRequired, AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoCloudPromptsOnce"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connects" -> True, "Subscribed" -> True |> ],
+    { { None }, 1 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-PromptConnects"
+]
+
+(* Installing a server that only suggests LLMKit succeeds anyway, so it doesn't prompt *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageContext", "Session", 1, <| |> ],
+    { { "Suggested" }, 0 },
+    { AgentTools::CloudAccountSuggested },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptSuggested"
+]
+
+(* Without a front end, CloudConnect[] reads a verification code from stdin, where no one may be there to answer *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Notebooks" -> False |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptWithoutFrontEnd"
+]
+
+(* A script can use a front end (UsingFrontEnd), but no one is there to sign in *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Script", 1, <| |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptInScript"
+]
+
+(* The dialog would hold up the agent's request, e.g. in a socket server running in a front end kernel *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "MCPEvaluation" -> True |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptInMCPServer"
+]
+
+(* The login dialog refuses to open in a preemptive evaluation, such as a Dynamic's setter *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Synchronous" -> True |> ],
+    { { Failure[ "AgentTools::CloudAccountRequired", _ ] }, 0 },
+    { AgentTools::CloudAccountRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-NoPromptPreemptive"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageEvaluator", "Session", 1, <| |> ],
+    { { None }, 0 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-NoLLMKitToolsNoPrompt"
+]
+
+(* With a cloud connection, the check asks for an LLMKit subscription *)
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connected" -> True |> ],
+    { { Failure[ "AgentTools::LLMKitRequired", _ ] }, 0 },
+    { AgentTools::LLMKitRequired },
+    SameTest -> MatchQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedNotSubscribedRequired"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframLanguageContext", "Session", 1, <| "Connected" -> True |> ],
+    { { "Suggested" }, 0 },
+    { AgentTools::LLMKitSuggested },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedNotSubscribedSuggested"
+]
+
+VerificationTest[
+    llmKitCloudCheck[ "WolframAlphaContext", "Session", 1, <| "Connected" -> True, "Subscribed" -> True |> ],
+    { { None }, 0 },
+    SameTest -> SameQ,
+    TestID   -> "CheckLLMKitRequirements-ConnectedSubscribed"
 ]
 (* :!CodeAnalysis::EndBlock:: *)
 
@@ -466,14 +587,14 @@ VerificationTest[
     MemberQ[ Keys @ Options @ InstallMCPServer, # ] & /@ { "WolframCommand", "CommandLineArguments" },
     { True, True },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-CommandOptionsExist@@Tests/InstallMCPServer.wlt:465,1-470,2"
+    TestID   -> "InstallMCPServer-CommandOptionsExist"
 ]
 
 VerificationTest[
     OptionValue[ InstallMCPServer, # ] & /@ { "WolframCommand", "CommandLineArguments" },
     { Automatic, Automatic },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-CommandOptionsDefaultAutomatic@@Tests/InstallMCPServer.wlt:472,1-477,2"
+    TestID   -> "InstallMCPServer-CommandOptionsDefaultAutomatic"
 ]
 
 (* The defaults launch the local kernel with the standard server startup arguments *)
@@ -484,21 +605,21 @@ VerificationTest[
         { "-run", _String? (StringContainsQ[ "StartMCPServer" ]), "-noinit", "-noprompt" }
     },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CommandDefaultsLocalKernel@@Tests/InstallMCPServer.wlt:480,1-488,2"
+    TestID   -> "InstallMCPServer-CommandDefaultsLocalKernel"
 ]
 
 VerificationTest[
     installCommandConfig[ "WolframCommand" -> "/opt/wolfram-mcp/server" ],
     { "/opt/wolfram-mcp/server", defaultCommandConfig[[ 2 ]] },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-WolframCommandOverridesCommand@@Tests/InstallMCPServer.wlt:490,1-495,2"
+    TestID   -> "InstallMCPServer-WolframCommandOverridesCommand"
 ]
 
 VerificationTest[
     installCommandConfig[ "CommandLineArguments" -> { "--stdio", "--verbose" } ],
     { defaultCommandConfig[[ 1 ]], { "--stdio", "--verbose" } },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-CommandLineArgumentsOverridesArgs@@Tests/InstallMCPServer.wlt:497,1-502,2"
+    TestID   -> "InstallMCPServer-CommandLineArgumentsOverridesArgs"
 ]
 
 (* A standalone executable that takes no arguments gets an empty args list *)
@@ -506,7 +627,7 @@ VerificationTest[
     installCommandConfig[ "WolframCommand" -> "wolfram-mcp", "CommandLineArguments" -> { } ],
     { "wolfram-mcp", { } },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-CommandOptionsStandaloneExecutable@@Tests/InstallMCPServer.wlt:505,1-510,2"
+    TestID   -> "InstallMCPServer-CommandOptionsStandaloneExecutable"
 ]
 
 (* Explicit Automatic is the default, and the overrides above did not leak into later installations *)
@@ -514,7 +635,7 @@ VerificationTest[
     { installCommandConfig[ "WolframCommand" -> Automatic, "CommandLineArguments" -> Automatic ], installCommandConfig[ ] },
     { defaultCommandConfig, defaultCommandConfig },
     SameTest -> SameQ,
-    TestID   -> "InstallMCPServer-CommandOptionsAutomaticRestoresDefaults@@Tests/InstallMCPServer.wlt:513,1-518,2"
+    TestID   -> "InstallMCPServer-CommandOptionsAutomaticRestoresDefaults"
 ]
 
 VerificationTest[
@@ -522,7 +643,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidWolframCommand },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-WolframCommandInvalidValue@@Tests/InstallMCPServer.wlt:520,1-526,2"
+    TestID   -> "InstallMCPServer-WolframCommandInvalidValue"
 ]
 
 (* A single string is rejected: MCP clients expect "args" to be a JSON array *)
@@ -531,7 +652,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidCommandLineArguments },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CommandLineArgumentsSingleStringInvalid@@Tests/InstallMCPServer.wlt:529,1-535,2"
+    TestID   -> "InstallMCPServer-CommandLineArgumentsSingleStringInvalid"
 ]
 
 VerificationTest[
@@ -539,7 +660,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidCommandLineArguments },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CommandLineArgumentsNonStringInvalid@@Tests/InstallMCPServer.wlt:537,1-543,2"
+    TestID   -> "InstallMCPServer-CommandLineArgumentsNonStringInvalid"
 ]
 
 (* DeployAgentTools forwards both options and records them with the deployment *)
@@ -562,7 +683,7 @@ VerificationTest[
     ],
     { "wolfram-mcp", { "--stdio" }, "wolfram-mcp", { "--stdio" } },
     SameTest -> SameQ,
-    TestID   -> "DeployAgentTools-CommandOptionsForwarded@@Tests/InstallMCPServer.wlt:546,1-566,2"
+    TestID   -> "DeployAgentTools-CommandOptionsForwarded"
 ]
 
 (* makeJSONConfiguration guards the resolved values itself, so a bad value that bypasses the option validation is an
@@ -576,7 +697,7 @@ VerificationTest[
     Failure[ "AgentTools::Internal", _ ],
     { General::AgentToolsInternal },
     SameTest -> MatchQ,
-    TestID   -> "MakeJSONConfiguration-RejectsNonListArgs@@Tests/InstallMCPServer.wlt:572,1-580,2"
+    TestID   -> "MakeJSONConfiguration-RejectsNonListArgs"
 ]
 (* :!CodeAnalysis::EndBlock:: *)
 
@@ -591,7 +712,7 @@ VerificationTest[
     installResult = InstallMCPServer[configFile, server],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-FromAssociation@@Tests/InstallMCPServer.wlt:586,1-595,2"
+    TestID   -> "InstallMCPServer-FromAssociation"
 ]
 
 VerificationTest[
@@ -599,7 +720,7 @@ VerificationTest[
     KeyExistsQ[jsonContent, "mcpServers"] && KeyExistsQ[jsonContent["mcpServers"], name],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-VerifyAssociationServer@@Tests/InstallMCPServer.wlt:597,1-603,2"
+    TestID   -> "InstallMCPServer-VerifyAssociationServer"
 ]
 
 VerificationTest[
@@ -608,7 +729,7 @@ VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupAssociation@@Tests/InstallMCPServer.wlt:605,1-612,2"
+    TestID   -> "InstallMCPServer-CleanupAssociation"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -621,7 +742,7 @@ VerificationTest[
     installResult = InstallMCPServer[configFile, "WolframLanguage"],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-ClaudeCodeLike@@Tests/InstallMCPServer.wlt:617,1-625,2"
+    TestID   -> "InstallMCPServer-ClaudeCodeLike"
 ]
 
 VerificationTest[
@@ -633,7 +754,7 @@ VerificationTest[
     jsonContent["numStartups"] === 1,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-PreservesOtherData@@Tests/InstallMCPServer.wlt:627,1-637,2"
+    TestID   -> "InstallMCPServer-PreservesOtherData"
 ]
 
 VerificationTest[
@@ -644,7 +765,7 @@ VerificationTest[
     KeyExistsQ[jsonContent["mcpServers"], "Wolfram"],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-MultipleBuiltInOverwrite@@Tests/InstallMCPServer.wlt:639,1-648,2"
+    TestID   -> "InstallMCPServer-MultipleBuiltInOverwrite"
 ]
 
 VerificationTest[
@@ -652,7 +773,7 @@ VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupClaudeCodeLike@@Tests/InstallMCPServer.wlt:650,1-656,2"
+    TestID   -> "InstallMCPServer-CleanupClaudeCodeLike"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -665,7 +786,7 @@ VerificationTest[
     _Failure,
     {InstallMCPServer::InvalidMCPConfiguration},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-InvalidJSON@@Tests/InstallMCPServer.wlt:661,1-669,2"
+    TestID   -> "InstallMCPServer-InvalidJSON"
 ]
 
 VerificationTest[
@@ -675,14 +796,14 @@ VerificationTest[
     _Failure,
     {InstallMCPServer::MCPServerNotFound},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-NonExistentServer@@Tests/InstallMCPServer.wlt:671,1-679,2"
+    TestID   -> "InstallMCPServer-NonExistentServer"
 ]
 
 VerificationTest[
     cleanupTestFiles[configFile],
     {Null},
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-CleanupErrorTests@@Tests/InstallMCPServer.wlt:681,1-686,2"
+    TestID   -> "InstallMCPServer-CleanupErrorTests"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -696,35 +817,35 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Antigravity", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Antigravity-Windows@@Tests/InstallMCPServer.wlt:695,1-700,2"
+    TestID   -> "InstallLocation-Antigravity-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Antigravity", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Antigravity-MacOSX@@Tests/InstallMCPServer.wlt:702,1-707,2"
+    TestID   -> "InstallLocation-Antigravity-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Antigravity", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Antigravity-Unix@@Tests/InstallMCPServer.wlt:709,1-714,2"
+    TestID   -> "InstallLocation-Antigravity-Unix"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Antigravity" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Antigravity" ],
     "Antigravity",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Antigravity@@Tests/InstallMCPServer.wlt:716,1-721,2"
+    TestID   -> "InstallDisplayName-Antigravity"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "GoogleAntigravity" ],
     "Antigravity",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-GoogleAntigravity@@Tests/InstallMCPServer.wlt:723,1-728,2"
+    TestID   -> "ToInstallName-GoogleAntigravity"
 ]
 
 (* Antigravity install path detection: when the 2.0 installer migrates a pre-2.0 IDE
@@ -748,7 +869,7 @@ VerificationTest[
         "mcp_config.json", FileNameJoin @ { "antigravity", "mcp_config.json" }
     },
     SameTest -> Equal,
-    TestID   -> "AntigravityInstallLocation-MigratedVsFresh@@Tests/InstallMCPServer.wlt:734,1-752,2"
+    TestID   -> "AntigravityInstallLocation-MigratedVsFresh"
 ]
 
 (* "AntigravityCLI" and "GoogleAntigravityCLI" are aliases of the unified "Antigravity"
@@ -759,14 +880,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AntigravityCLI" ],
     "Antigravity",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AntigravityCLI@@Tests/InstallMCPServer.wlt:758,1-763,2"
+    TestID   -> "ToInstallName-AntigravityCLI"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "GoogleAntigravityCLI" ],
     "Antigravity",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-GoogleAntigravityCLI@@Tests/InstallMCPServer.wlt:765,1-770,2"
+    TestID   -> "ToInstallName-GoogleAntigravityCLI"
 ]
 
 (* installLocation alias-resolves internally, so the CLI alias yields the same _File as
@@ -776,7 +897,7 @@ VerificationTest[
         Wolfram`AgentTools`Common`installLocation[ "Antigravity", "Windows" ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallLocation-AntigravityCLI-AliasMatchesCanonical@@Tests/InstallMCPServer.wlt:774,1-780,2"
+    TestID   -> "InstallLocation-AntigravityCLI-AliasMatchesCanonical"
 ]
 
 (* The unified entry has project support (the CLI's workspace path .agents/mcp_config.json),
@@ -785,7 +906,7 @@ VerificationTest[
     TrueQ @ $SupportedMCPClients[ "Antigravity", "ProjectSupport" ],
     True,
     SameTest -> Equal,
-    TestID   -> "Antigravity-HasProjectSupport@@Tests/InstallMCPServer.wlt:784,1-789,2"
+    TestID   -> "Antigravity-HasProjectSupport"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -801,7 +922,7 @@ VerificationTest[
     ],
     ".mcp.json",
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-ClaudeCode@@Tests/InstallMCPServer.wlt:796,1-805,2"
+    TestID   -> "ProjectInstallLocation-ClaudeCode"
 ]
 
 VerificationTest[
@@ -811,7 +932,7 @@ VerificationTest[
     ],
     ".mcp.json",
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-ClaudeCode-FileWrapper@@Tests/InstallMCPServer.wlt:807,1-815,2"
+    TestID   -> "ProjectInstallLocation-ClaudeCode-FileWrapper"
 ]
 
 VerificationTest[
@@ -822,7 +943,7 @@ VerificationTest[
     ],
     "opencode.json",
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-OpenCode@@Tests/InstallMCPServer.wlt:817,1-826,2"
+    TestID   -> "ProjectInstallLocation-OpenCode"
 ]
 
 VerificationTest[
@@ -833,7 +954,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".codex", "config.toml" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-Codex@@Tests/InstallMCPServer.wlt:828,1-837,2"
+    TestID   -> "ProjectInstallLocation-Codex"
 ]
 
 (* Workspace install for the unified Antigravity entry goes to .agents/mcp_config.json
@@ -848,7 +969,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".agents", "mcp_config.json" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-Antigravity@@Tests/InstallMCPServer.wlt:843,1-852,2"
+    TestID   -> "ProjectInstallLocation-Antigravity"
 ]
 
 VerificationTest[
@@ -859,7 +980,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".vscode", "mcp.json" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-VisualStudioCode@@Tests/InstallMCPServer.wlt:854,1-863,2"
+    TestID   -> "ProjectInstallLocation-VisualStudioCode"
 ]
 
 VerificationTest[
@@ -869,7 +990,7 @@ VerificationTest[
     _Failure,
     { AgentTools::InvalidProjectDirectory },
     SameTest -> MatchQ,
-    TestID   -> "ProjectInstallLocation-InvalidDirectory-Symbol@@Tests/InstallMCPServer.wlt:865,1-873,2"
+    TestID   -> "ProjectInstallLocation-InvalidDirectory-Symbol"
 ]
 
 VerificationTest[
@@ -879,7 +1000,7 @@ VerificationTest[
     _Failure,
     { AgentTools::InvalidProjectDirectory },
     SameTest -> MatchQ,
-    TestID   -> "ProjectInstallLocation-InvalidDirectory-Integer@@Tests/InstallMCPServer.wlt:875,1-883,2"
+    TestID   -> "ProjectInstallLocation-InvalidDirectory-Integer"
 ]
 
 VerificationTest[
@@ -887,7 +1008,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidProjectDirectory },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-InvalidProjectDirectory@@Tests/InstallMCPServer.wlt:885,1-891,2"
+    TestID   -> "InstallMCPServer-InvalidProjectDirectory"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -897,7 +1018,7 @@ VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`makeDevelopmentArgs[ DirectoryName[ $TestFileName, 2 ] ],
     { "-script", _String? FileExistsQ, "-noinit", "-noprompt" },
     SameTest -> MatchQ,
-    TestID   -> "MakeDevelopmentArgs-ValidPath@@Tests/InstallMCPServer.wlt:896,1-901,2"
+    TestID   -> "MakeDevelopmentArgs-ValidPath"
 ]
 
 VerificationTest[
@@ -907,7 +1028,7 @@ VerificationTest[
     Failure[ "InstallMCPServer::DevelopmentModeUnavailable", _ ],
     { InstallMCPServer::DevelopmentModeUnavailable },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-DevelopmentMode-InvalidPath@@Tests/InstallMCPServer.wlt:903,1-911,2"
+    TestID   -> "InstallMCPServer-DevelopmentMode-InvalidPath"
 ]
 
 VerificationTest[
@@ -916,7 +1037,7 @@ VerificationTest[
     Failure[ "InstallMCPServer::InvalidDevelopmentMode", _ ],
     { InstallMCPServer::InvalidDevelopmentMode },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-DevelopmentMode-InvalidValue@@Tests/InstallMCPServer.wlt:913,1-920,2"
+    TestID   -> "InstallMCPServer-DevelopmentMode-InvalidValue"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -925,7 +1046,7 @@ VerificationTest[
 VerificationTest[
     MemberQ[ Keys @ Options @ InstallMCPServer, "DevelopmentMode" ],
     True,
-    TestID -> "DevelopmentMode-OptionExists@@Tests/InstallMCPServer.wlt:925,1-929,2"
+    TestID -> "DevelopmentMode-OptionExists"
 ]
 
 VerificationTest[
@@ -933,7 +1054,7 @@ VerificationTest[
     InstallMCPServer[ configFile, "DevelopmentMode" -> DirectoryName[ $TestFileName, 2 ], "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-DevelopmentMode-Success@@Tests/InstallMCPServer.wlt:931,1-937,2"
+    TestID   -> "InstallMCPServer-DevelopmentMode-Success"
 ]
 
 VerificationTest[
@@ -941,14 +1062,14 @@ VerificationTest[
     json[ "mcpServers", "Wolfram", "args" ],
     { "-script", _String, "-noinit", "-noprompt" },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-DevelopmentMode-Args@@Tests/InstallMCPServer.wlt:939,1-945,2"
+    TestID   -> "InstallMCPServer-DevelopmentMode-Args"
 ]
 
 VerificationTest[
     cleanupTestFiles[ configFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-DevelopmentMode-Cleanup@@Tests/InstallMCPServer.wlt:947,1-952,2"
+    TestID   -> "InstallMCPServer-DevelopmentMode-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -967,21 +1088,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Codex", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Codex-Windows@@Tests/InstallMCPServer.wlt:966,1-971,2"
+    TestID   -> "InstallLocation-Codex-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Codex", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Codex-MacOSX@@Tests/InstallMCPServer.wlt:973,1-978,2"
+    TestID   -> "InstallLocation-Codex-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Codex", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Codex-Unix@@Tests/InstallMCPServer.wlt:980,1-985,2"
+    TestID   -> "InstallLocation-Codex-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -991,67 +1112,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "OpenAICodex" ],
     "Codex",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-OpenAICodex@@Tests/InstallMCPServer.wlt:990,1-995,2"
+    TestID   -> "ToInstallName-OpenAICodex"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Codex" ],
     "Codex",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Codex@@Tests/InstallMCPServer.wlt:997,1-1002,2"
+    TestID   -> "ToInstallName-Codex"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Codex" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Codex" ],
     "Codex CLI",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Codex@@Tests/InstallMCPServer.wlt:1004,1-1009,2"
-]
-
-(* ::**************************************************************************************************************:: *)
-(* ::Subsection::Closed:: *)
-(*TOML Parsing and Writing*)
-VerificationTest[
-    toml = Wolfram`AgentTools`Common`readTOMLFile @ FileNameJoin @ { $TemporaryDirectory, "nonexistent.toml" };
-    toml[ "Data" ],
-    <| |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-NonExistent@@Tests/InstallMCPServer.wlt:1014,1-1020,2"
-]
-
-VerificationTest[
-    Module[ { tempFile, content },
-        tempFile = First @ testTOMLFile[];
-        content = "[section]\nkey = \"value\"\nnumber = 42\nenabled = true\n";
-        WriteString[ tempFile, content ];
-        Close @ tempFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ tempFile;
-        DeleteFile @ tempFile;
-        toml[ "Data", "section" ]
-    ],
-    <| "key" -> "value", "number" -> 42, "enabled" -> True |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-BasicParsing@@Tests/InstallMCPServer.wlt:1022,1-1035,2"
-]
-
-VerificationTest[
-    Module[ { tempFile, content },
-        tempFile = First @ testTOMLFile[];
-        content = "[mcp_servers.TestServer]\ncommand = \"wolfram\"\nargs = [\"-run\", \"test\"]\nenv = { KEY = \"value\" }\nenabled = true\n";
-        WriteString[ tempFile, content ];
-        Close @ tempFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ tempFile;
-        DeleteFile @ tempFile;
-        toml[ "Data", "mcp_servers", "TestServer" ]
-    ],
-    <|
-        "command" -> "wolfram",
-        "args" -> { "-run", "test" },
-        "env" -> <| "KEY" -> "value" |>,
-        "enabled" -> True
-    |>,
-    SameTest -> Equal,
-    TestID   -> "ReadTOMLFile-MCPServerSection@@Tests/InstallMCPServer.wlt:1037,1-1055,2"
+    TestID   -> "InstallDisplayName-Codex"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1063,25 +1138,21 @@ VerificationTest[
     installResult = InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-Basic@@Tests/InstallMCPServer.wlt:1060,1-1067,2"
+    TestID   -> "InstallMCPServer-Codex-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ codexConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-FileExists@@Tests/InstallMCPServer.wlt:1069,1-1074,2"
+    TestID   -> "InstallMCPServer-Codex-FileExists"
 ]
 
 VerificationTest[
-    Module[ { content, toml },
-        content = ReadString @ codexConfigFile;
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        KeyExistsQ[ toml[ "Data", "mcp_servers" ], "Wolfram" ]
-    ],
-    True,
-    SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-VerifyContent@@Tests/InstallMCPServer.wlt:1076,1-1085,2"
+    Import[ codexConfigFile, "TOML" ][ "mcp_servers", "Wolfram" ],
+    KeyValuePattern @ { "command" -> _String, "args" -> { __String }, "env" -> _? AssociationQ, "enabled" -> True },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-VerifyContent"
 ]
 
 VerificationTest[
@@ -1091,7 +1162,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-VerifySectionFormat@@Tests/InstallMCPServer.wlt:1087,1-1095,2"
+    TestID   -> "InstallMCPServer-Codex-VerifySectionFormat"
 ]
 
 VerificationTest[
@@ -1099,24 +1170,21 @@ VerificationTest[
     uninstallResult = UninstallMCPServer[ codexConfigFile, "WolframLanguage" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Codex-Basic@@Tests/InstallMCPServer.wlt:1097,1-1103,2"
+    TestID   -> "UninstallMCPServer-Codex-Basic"
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        ! KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    ! KeyExistsQ[ Lookup[ Import[ codexConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Codex-VerifyRemoval@@Tests/InstallMCPServer.wlt:1105,1-1113,2"
+    TestID   -> "UninstallMCPServer-Codex-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ codexConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-Cleanup@@Tests/InstallMCPServer.wlt:1115,1-1120,2"
+    TestID   -> "InstallMCPServer-Codex-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1129,25 +1197,24 @@ VerificationTest[
     InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-MultipleServers@@Tests/InstallMCPServer.wlt:1125,1-1133,2"
+    TestID   -> "InstallMCPServer-Codex-MultipleServers"
 ]
 
 VerificationTest[
-    Module[ { toml, mcpServers },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexConfigFile;
-        mcpServers = Lookup[ toml[ "Data" ], "mcp_servers", <| |> ];
+    Module[ { mcpServers },
+        mcpServers = Lookup[ Import[ codexConfigFile, "TOML" ], "mcp_servers", <| |> ];
         KeyExistsQ[ mcpServers, "Wolfram" ] && Length[ Keys @ mcpServers ] === 1
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-VerifyMultipleBuiltInShareKey@@Tests/InstallMCPServer.wlt:1135,1-1144,2"
+    TestID   -> "InstallMCPServer-Codex-VerifyMultipleBuiltInShareKey"
 ]
 
 VerificationTest[
     cleanupTestFiles[ codexConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-MultipleServers-Cleanup@@Tests/InstallMCPServer.wlt:1146,1-1151,2"
+    TestID   -> "InstallMCPServer-Codex-MultipleServers-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1164,26 +1231,193 @@ VerificationTest[
     InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-PreserveExisting@@Tests/InstallMCPServer.wlt:1156,1-1168,2"
+    TestID   -> "InstallMCPServer-Codex-PreserveExisting"
 ]
 
 VerificationTest[
-    Module[ { content },
-        content = ReadString @ codexConfigFile;
-        StringContainsQ[ content, "model = \"gpt-4\"" ] &&
-        StringContainsQ[ content, "history_size = 100" ] &&
-        StringContainsQ[ content, "[mcp_servers.Wolfram]" ]
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        { data[ "model" ], data[ "history_size" ], KeyExistsQ[ data[ "mcp_servers" ], "Wolfram" ] }
     ],
-    True,
+    { "gpt-4", 100, True },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-VerifyPreserved@@Tests/InstallMCPServer.wlt:1170,1-1180,2"
+    TestID   -> "InstallMCPServer-Codex-VerifyPreserved"
 ]
 
 VerificationTest[
     cleanupTestFiles[ codexConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:1182,1-1187,2"
+    TestID   -> "InstallMCPServer-Codex-PreserveExisting-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Preserve Other Servers (Codex)*)
+(* Installing must keep every key of the other servers, not just command/args/env/enabled *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[
+            stream,
+            StringJoin[
+                "[mcp_servers.github]\n",
+                "url = \"https://api.githubcopilot.com/mcp/\"\n",
+                "bearer_token_env_var = \"GITHUB_TOKEN\"\n",
+                "startup_timeout_sec = 20\n",
+                "\n",
+                "[mcp_servers.docs]\n",
+                "command = \"npx\"\n",
+                "cwd = \"/tmp\"\n",
+                "\n",
+                "[mcp_servers.docs.tools.search]\n",
+                "approval_mode = \"approve\"\n"
+            ]
+        ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-PreserveOtherServers"
+]
+
+VerificationTest[
+    With[ { servers = Import[ codexConfigFile, "TOML" ][ "mcp_servers" ] },
+        {
+            Sort @ Keys @ servers,
+            servers[ "github", "url" ],
+            servers[ "github", "bearer_token_env_var" ],
+            servers[ "github", "startup_timeout_sec" ],
+            servers[ "docs", "cwd" ],
+            servers[ "docs", "tools", "search", "approval_mode" ]
+        }
+    ],
+    { { "docs", "github", "Wolfram" }, "https://api.githubcopilot.com/mcp/", "GITHUB_TOKEN", 20, "/tmp", "approve" },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyOtherServers"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-PreserveOtherServers-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Non-ASCII Keys (Codex)*)
+(* TOML only allows ASCII bare keys, so a key such as "d\[EAcute]veloppement" must stay quoted when the file is rewritten *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite[ First @ codexConfigFile, CharacterEncoding -> "UTF-8" ];
+        WriteString[ stream, "profile = \"d\[EAcute]veloppement\"\n\n[profiles.\"d\[EAcute]veloppement\"]\nmodel = \"o3\"\n" ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-NonASCIIKeys"
+]
+
+VerificationTest[
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        {
+            data[ "profile" ],
+            data[ "profiles", "d\[EAcute]veloppement", "model" ],
+            (* Non-ASCII characters are escaped, so no bare key can contain one *)
+            Max @ Normal @ ReadByteArray @ First @ codexConfigFile < 128
+        }
+    ],
+    { "d\[EAcute]veloppement", "o3", True },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyNonASCIIKeys"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-NonASCIIKeys-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Multi-Line Strings (Codex)*)
+(* By default the built-in export writes a value with a newline as '''...''' even when it contains ''', which is
+   invalid TOML, and drops a leading newline *)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[
+            stream,
+            StringJoin[
+                "developer_instructions = \"\"\"\n",
+                "Use docstrings like:\n",
+                "'''\n",
+                "Summary line.\n",
+                "'''\n",
+                "\"\"\"\n",
+                "leading = \"\\nindented\"\n"
+            ]
+        ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Success,
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-MultiLineStrings"
+]
+
+VerificationTest[
+    With[ { data = Import[ codexConfigFile, "TOML" ] },
+        { data[ "developer_instructions" ], data[ "leading" ], KeyExistsQ[ data[ "mcp_servers" ], "Wolfram" ] }
+    ],
+    { "Use docstrings like:\n'''\nSummary line.\n'''\n", "\nindented", True },
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-VerifyMultiLineStrings"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-MultiLineStrings-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Refuse to Overwrite Unparseable TOML (Codex)*)
+VerificationTest[
+    codexConfigFile = testTOMLFile[ ];
+    Module[ { stream },
+        stream = OpenWrite @ First @ codexConfigFile;
+        WriteString[ stream, "model = \"gpt-5\"\n[mcp_servers.Other\ncommand = \"other\"\n" ];
+        Close @ stream
+    ];
+    InstallMCPServer[ codexConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
+    _Failure,
+    { InstallMCPServer::InvalidMCPConfiguration },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-RefusesUnparseableTOML"
+]
+
+VerificationTest[
+    (* The file must NOT have been overwritten *)
+    ReadString @ First @ codexConfigFile,
+    "model = \"gpt-5\"\n[mcp_servers.Other\ncommand = \"other\"\n",
+    SameTest -> Equal,
+    TestID   -> "InstallMCPServer-Codex-PreservesUnparseableTOML"
+]
+
+VerificationTest[
+    cleanupTestFiles[ codexConfigFile ],
+    { Null },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-Codex-RefusesUnparseableTOML-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1202,7 +1436,7 @@ VerificationTest[
         "enabled" -> True
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToCodexFormat-Basic@@Tests/InstallMCPServer.wlt:1192,1-1206,2"
+    TestID   -> "ConvertToCodexFormat-Basic"
 ]
 
 VerificationTest[
@@ -1211,7 +1445,7 @@ VerificationTest[
     |>,
     <| "command" -> "wolfram", "enabled" -> True |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToCodexFormat-MinimalConfig@@Tests/InstallMCPServer.wlt:1208,1-1215,2"
+    TestID   -> "ConvertToCodexFormat-MinimalConfig"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1227,41 +1461,35 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Codex-ProjectInstall@@Tests/InstallMCPServer.wlt:1220,1-1231,2"
+    TestID   -> "InstallMCPServer-Codex-ProjectInstall"
 ]
 
 VerificationTest[
     FileExistsQ @ codexProjectConfigFile,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-ProjectConfigExists@@Tests/InstallMCPServer.wlt:1233,1-1238,2"
+    TestID   -> "InstallMCPServer-Codex-ProjectConfigExists"
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexProjectConfigFile;
-        KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    KeyExistsQ[ Lookup[ Import[ codexProjectConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-ProjectVerifyContent@@Tests/InstallMCPServer.wlt:1240,1-1248,2"
+    TestID   -> "InstallMCPServer-Codex-ProjectVerifyContent"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ { "Codex", codexProjectDir }, "WolframLanguage" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Codex-ProjectInstall@@Tests/InstallMCPServer.wlt:1250,1-1255,2"
+    TestID   -> "UninstallMCPServer-Codex-ProjectInstall"
 ]
 
 VerificationTest[
-    Module[ { toml },
-        toml = Wolfram`AgentTools`Common`readTOMLFile @ codexProjectConfigFile;
-        ! KeyExistsQ[ Lookup[ toml[ "Data" ], "mcp_servers", <| |> ], "Wolfram" ]
-    ],
+    ! KeyExistsQ[ Lookup[ Import[ codexProjectConfigFile, "TOML" ], "mcp_servers", <| |> ], "Wolfram" ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Codex-ProjectVerifyRemoval@@Tests/InstallMCPServer.wlt:1257,1-1265,2"
+    TestID   -> "UninstallMCPServer-Codex-ProjectVerifyRemoval"
 ]
 
 VerificationTest[
@@ -1275,7 +1503,7 @@ VerificationTest[
     Null,
     Null,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Codex-ProjectCleanup@@Tests/InstallMCPServer.wlt:1267,1-1279,2"
+    TestID   -> "InstallMCPServer-Codex-ProjectCleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1294,31 +1522,31 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Goose", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Goose-Windows@@Tests/InstallMCPServer.wlt:1293,1-1298,2"
+    TestID   -> "InstallLocation-Goose-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Goose", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Goose-MacOSX@@Tests/InstallMCPServer.wlt:1300,1-1305,2"
+    TestID   -> "InstallLocation-Goose-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Goose", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Goose-Unix@@Tests/InstallMCPServer.wlt:1307,1-1312,2"
+    TestID   -> "InstallLocation-Goose-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Display Name*)
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Goose" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Goose" ],
     "Goose",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Goose@@Tests/InstallMCPServer.wlt:1317,1-1322,2"
+    TestID   -> "InstallDisplayName-Goose"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1339,7 +1567,7 @@ VerificationTest[
         "timeout" -> 300
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToGooseFormat-Basic@@Tests/InstallMCPServer.wlt:1327,1-1343,2"
+    TestID   -> "ConvertToGooseFormat-Basic"
 ]
 
 VerificationTest[
@@ -1353,7 +1581,7 @@ VerificationTest[
         "timeout" -> 300
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToGooseFormat-MinimalConfig@@Tests/InstallMCPServer.wlt:1345,1-1357,2"
+    TestID   -> "ConvertToGooseFormat-MinimalConfig"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1364,14 +1592,14 @@ VerificationTest[
     installResult = InstallMCPServer[ gooseConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-Basic@@Tests/InstallMCPServer.wlt:1362,1-1368,2"
+    TestID   -> "InstallMCPServer-Goose-Basic"
 ]
 
 VerificationTest[
     FileExistsQ @ gooseConfigFile,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-FileExists@@Tests/InstallMCPServer.wlt:1370,1-1375,2"
+    TestID   -> "InstallMCPServer-Goose-FileExists"
 ]
 
 VerificationTest[
@@ -1383,7 +1611,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyContent@@Tests/InstallMCPServer.wlt:1377,1-1387,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyContent"
 ]
 
 VerificationTest[
@@ -1397,7 +1625,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyAllFields@@Tests/InstallMCPServer.wlt:1389,1-1401,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyAllFields"
 ]
 
 VerificationTest[
@@ -1411,26 +1639,26 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyFieldValues@@Tests/InstallMCPServer.wlt:1403,1-1415,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyFieldValues"
 ]
 
 VerificationTest[
     Module[ { content },
         content = ReadString @ gooseConfigFile;
-        StringContainsQ[ content, "extensions:" ] &&
-            StringContainsQ[ content, "cmd:" ] &&
-            StringContainsQ[ content, "type: stdio" ]
+        StringContainsQ[ content, "\"extensions\":" ] &&
+            StringContainsQ[ content, "\"cmd\":" ] &&
+            StringContainsQ[ content, "\"type\": \"stdio\"" ]
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyLiteralYAML@@Tests/InstallMCPServer.wlt:1417,1-1427,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyLiteralYAML"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ gooseConfigFile, "WolframLanguage" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Goose-Basic@@Tests/InstallMCPServer.wlt:1429,1-1434,2"
+    TestID   -> "UninstallMCPServer-Goose-Basic"
 ]
 
 VerificationTest[
@@ -1440,14 +1668,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Goose-VerifyRemoval@@Tests/InstallMCPServer.wlt:1436,1-1444,2"
+    TestID   -> "UninstallMCPServer-Goose-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ gooseConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-Cleanup@@Tests/InstallMCPServer.wlt:1446,1-1451,2"
+    TestID   -> "InstallMCPServer-Goose-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1459,7 +1687,7 @@ VerificationTest[
     InstallMCPServer[ gooseConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-MultipleServers@@Tests/InstallMCPServer.wlt:1456,1-1463,2"
+    TestID   -> "InstallMCPServer-Goose-MultipleServers"
 ]
 
 VerificationTest[
@@ -1470,14 +1698,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyMultipleBuiltInShareKey@@Tests/InstallMCPServer.wlt:1465,1-1474,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyMultipleBuiltInShareKey"
 ]
 
 VerificationTest[
     cleanupTestFiles[ gooseConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-MultipleServers-Cleanup@@Tests/InstallMCPServer.wlt:1476,1-1481,2"
+    TestID   -> "InstallMCPServer-Goose-MultipleServers-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1496,7 +1724,7 @@ VerificationTest[
     InstallMCPServer[ gooseConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-PreserveExisting@@Tests/InstallMCPServer.wlt:1486,1-1500,2"
+    TestID   -> "InstallMCPServer-Goose-PreserveExisting"
 ]
 
 VerificationTest[
@@ -1507,14 +1735,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-VerifyPreserved@@Tests/InstallMCPServer.wlt:1502,1-1511,2"
+    TestID   -> "InstallMCPServer-Goose-VerifyPreserved"
 ]
 
 VerificationTest[
     cleanupTestFiles[ gooseConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:1513,1-1518,2"
+    TestID   -> "InstallMCPServer-Goose-PreserveExisting-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1532,7 +1760,7 @@ VerificationTest[
     _Failure,
     { InstallMCPServer::InvalidMCPConfiguration },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-RefusesUnparseableYAML@@Tests/InstallMCPServer.wlt:1523,1-1536,2"
+    TestID   -> "InstallMCPServer-Goose-RefusesUnparseableYAML"
 ]
 
 VerificationTest[
@@ -1543,14 +1771,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Goose-PreservesUnparseableYAML@@Tests/InstallMCPServer.wlt:1538,1-1547,2"
+    TestID   -> "InstallMCPServer-Goose-PreservesUnparseableYAML"
 ]
 
 VerificationTest[
     cleanupTestFiles[ gooseConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-RefusesUnparseableYAML-Cleanup@@Tests/InstallMCPServer.wlt:1549,1-1554,2"
+    TestID   -> "InstallMCPServer-Goose-RefusesUnparseableYAML-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1567,7 +1795,7 @@ VerificationTest[
     _Failure,
     { UninstallMCPServer::InvalidMCPConfiguration },
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Goose-RefusesUnparseableYAML@@Tests/InstallMCPServer.wlt:1559,1-1571,2"
+    TestID   -> "UninstallMCPServer-Goose-RefusesUnparseableYAML"
 ]
 
 VerificationTest[
@@ -1578,14 +1806,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Goose-PreservesUnparseableYAML@@Tests/InstallMCPServer.wlt:1573,1-1582,2"
+    TestID   -> "UninstallMCPServer-Goose-PreservesUnparseableYAML"
 ]
 
 VerificationTest[
     cleanupTestFiles[ gooseConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Goose-RefusesUnparseableYAML-Cleanup@@Tests/InstallMCPServer.wlt:1584,1-1589,2"
+    TestID   -> "UninstallMCPServer-Goose-RefusesUnparseableYAML-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1600,7 +1828,7 @@ VerificationTest[
     _Failure,
     { AgentTools::UnsupportedMCPClientProject },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Goose-NoProjectSupport@@Tests/InstallMCPServer.wlt:1594,1-1604,2"
+    TestID   -> "InstallMCPServer-Goose-NoProjectSupport"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1619,21 +1847,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Continue", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Continue-Windows@@Tests/InstallMCPServer.wlt:1618,1-1623,2"
+    TestID   -> "InstallLocation-Continue-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Continue", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Continue-MacOSX@@Tests/InstallMCPServer.wlt:1625,1-1630,2"
+    TestID   -> "InstallLocation-Continue-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Continue", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Continue-Unix@@Tests/InstallMCPServer.wlt:1632,1-1637,2"
+    TestID   -> "InstallLocation-Continue-Unix"
 ]
 
 (* Continue's user-scope path is .continue/config.yaml under $HomeDirectory on every OS *)
@@ -1645,7 +1873,7 @@ VerificationTest[
     ],
     { ".continue", "config.yaml" },
     SameTest -> Equal,
-    TestID   -> "InstallLocation-Continue-PathShape@@Tests/InstallMCPServer.wlt:1640,1-1649,2"
+    TestID   -> "InstallLocation-Continue-PathShape"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1655,14 +1883,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Continue" ],
     "Continue",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Continue@@Tests/InstallMCPServer.wlt:1654,1-1659,2"
+    TestID   -> "ToInstallName-Continue"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Continue" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Continue" ],
     "Continue",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Continue@@Tests/InstallMCPServer.wlt:1661,1-1666,2"
+    TestID   -> "InstallDisplayName-Continue"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1683,7 +1911,7 @@ VerificationTest[
         "env" -> <| "KEY" -> "value" |>
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToContinueFormat-Basic@@Tests/InstallMCPServer.wlt:1673,1-1687,2"
+    TestID   -> "ConvertToContinueFormat-Basic"
 ]
 
 (* Empty args and env are omitted *)
@@ -1695,7 +1923,7 @@ VerificationTest[
     |>,
     <| "command" -> "wolfram" |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToContinueFormat-OmitsEmpty@@Tests/InstallMCPServer.wlt:1690,1-1699,2"
+    TestID   -> "ConvertToContinueFormat-OmitsEmpty"
 ]
 
 (* Converter does NOT set the "name" field -- the install flow prepends it after conversion *)
@@ -1706,7 +1934,7 @@ VerificationTest[
     ],
     False,
     SameTest -> Equal,
-    TestID   -> "ConvertToContinueFormat-NoNameField@@Tests/InstallMCPServer.wlt:1702,1-1710,2"
+    TestID   -> "ConvertToContinueFormat-NoNameField"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1719,7 +1947,7 @@ VerificationTest[
         FileNameJoin @ { $TemporaryDirectory, "continue_noexist_" <> CreateUUID[] <> ".yaml" },
     <| |>,
     SameTest -> Equal,
-    TestID   -> "ReadExistingContinueConfig-NonExistent@@Tests/InstallMCPServer.wlt:1717,1-1723,2"
+    TestID   -> "ReadExistingContinueConfig-NonExistent"
 ]
 
 (* Valid YAML with mcpServers array is returned as an Association *)
@@ -1738,7 +1966,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "ReadExistingContinueConfig-ValidYAML@@Tests/InstallMCPServer.wlt:1726,1-1742,2"
+    TestID   -> "ReadExistingContinueConfig-ValidYAML"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1754,14 +1982,14 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Continue-Basic@@Tests/InstallMCPServer.wlt:1747,1-1758,2"
+    TestID   -> "InstallMCPServer-Continue-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ continueConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-FileExists@@Tests/InstallMCPServer.wlt:1760,1-1765,2"
+    TestID   -> "InstallMCPServer-Continue-FileExists"
 ]
 
 (* Root is an Association with mcpServers as an array *)
@@ -1774,7 +2002,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-RootShape@@Tests/InstallMCPServer.wlt:1768,1-1778,2"
+    TestID   -> "InstallMCPServer-Continue-RootShape"
 ]
 
 (* The single entry has inline name + command + args + env *)
@@ -1789,7 +2017,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-EntryShape@@Tests/InstallMCPServer.wlt:1781,1-1793,2"
+    TestID   -> "InstallMCPServer-Continue-EntryShape"
 ]
 
 (* Continue REQUIRES name / version / schema at the top of every config.yaml -- including
@@ -1804,7 +2032,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-Global-RequiredMetadata@@Tests/InstallMCPServer.wlt:1798,1-1808,2"
+    TestID   -> "InstallMCPServer-Continue-Global-RequiredMetadata"
 ]
 
 (* Continue uses the standard server fields -- no Cline disabled/autoApprove, no Copilot tools *)
@@ -1819,7 +2047,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-StandardFormat@@Tests/InstallMCPServer.wlt:1811,1-1823,2"
+    TestID   -> "InstallMCPServer-Continue-StandardFormat"
 ]
 
 (* Idempotent re-install: array stays length 1 *)
@@ -1832,7 +2060,7 @@ VerificationTest[
     ],
     1,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-Idempotent@@Tests/InstallMCPServer.wlt:1826,1-1836,2"
+    TestID   -> "InstallMCPServer-Continue-Idempotent"
 ]
 
 (* Second, differently-named server is appended, not replaced *)
@@ -1846,14 +2074,14 @@ VerificationTest[
     ],
     { "Wolfram", "WolframAlphaExtra" },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-MultiServer@@Tests/InstallMCPServer.wlt:1839,1-1850,2"
+    TestID   -> "InstallMCPServer-Continue-MultiServer"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ continueConfigFile, "WolframLanguage", "ApplicationName" -> "Continue" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Continue-Basic@@Tests/InstallMCPServer.wlt:1852,1-1857,2"
+    TestID   -> "UninstallMCPServer-Continue-Basic"
 ]
 
 (* After removing WolframLanguage, only WolframAlphaExtra remains *)
@@ -1865,7 +2093,7 @@ VerificationTest[
     ],
     { "WolframAlphaExtra" },
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Continue-VerifyRemoval@@Tests/InstallMCPServer.wlt:1860,1-1869,2"
+    TestID   -> "UninstallMCPServer-Continue-VerifyRemoval"
 ]
 
 (* Uninstalling a name that isn't in the array returns NotInstalled *)
@@ -1873,14 +2101,14 @@ VerificationTest[
     UninstallMCPServer[ continueConfigFile, "WolframLanguage", "ApplicationName" -> "Continue" ],
     Missing[ "NotInstalled", _ ],
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Continue-NotInstalled@@Tests/InstallMCPServer.wlt:1872,1-1877,2"
+    TestID   -> "UninstallMCPServer-Continue-NotInstalled"
 ]
 
 VerificationTest[
     cleanupTestFiles[ continueConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Continue-Cleanup@@Tests/InstallMCPServer.wlt:1879,1-1884,2"
+    TestID   -> "InstallMCPServer-Continue-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1918,7 +2146,7 @@ VerificationTest[
     ],
     { True, True, True, "Wolfram", True, "v1", True, 1 },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-ProjectLevel@@Tests/InstallMCPServer.wlt:1891,1-1922,2"
+    TestID   -> "InstallMCPServer-Continue-ProjectLevel"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1959,7 +2187,7 @@ VerificationTest[
     ],
     { "My Continue Config", { <| "name" -> "gpt-4", "provider" -> "openai" |> }, { "Be concise." }, True, 1, True, "v1" },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-PreservesUnrelatedKeys@@Tests/InstallMCPServer.wlt:1932,1-1963,2"
+    TestID   -> "InstallMCPServer-Continue-PreservesUnrelatedKeys"
 ]
 
 (* Fresh global config.yaml (no pre-existing user keys) gets the "Local Config" default
@@ -1976,7 +2204,7 @@ VerificationTest[
     ],
     "Local Config",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Continue-Global-DefaultName@@Tests/InstallMCPServer.wlt:1967,1-1980,2"
+    TestID   -> "InstallMCPServer-Continue-Global-DefaultName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1998,7 +2226,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-Continue-GlobalPath@@Tests/InstallMCPServer.wlt:1987,1-2002,2"
+    TestID   -> "GuessClientName-Continue-GlobalPath"
 ]
 
 (* File at .continue/mcpServers/<X>.yaml is auto-detected as Continue *)
@@ -2019,7 +2247,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-Continue-ProjectPath@@Tests/InstallMCPServer.wlt:2005,1-2023,2"
+    TestID   -> "GuessClientName-Continue-ProjectPath"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2029,42 +2257,42 @@ VerificationTest[
     $SupportedMCPClients[ "Continue", "DisplayName" ],
     "Continue",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueDisplayName@@Tests/InstallMCPServer.wlt:2028,1-2033,2"
+    TestID   -> "SupportedMCPClients-ContinueDisplayName"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Continue", "ConfigFormat" ],
     "YAML",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueConfigFormat@@Tests/InstallMCPServer.wlt:2035,1-2040,2"
+    TestID   -> "SupportedMCPClients-ContinueConfigFormat"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Continue", "ConfigKey" ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueConfigKey@@Tests/InstallMCPServer.wlt:2042,1-2047,2"
+    TestID   -> "SupportedMCPClients-ContinueConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Continue", "ProjectSupport" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueProjectSupport@@Tests/InstallMCPServer.wlt:2049,1-2054,2"
+    TestID   -> "SupportedMCPClients-ContinueProjectSupport"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Continue", "DefaultToolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueDefaultToolset@@Tests/InstallMCPServer.wlt:2056,1-2061,2"
+    TestID   -> "SupportedMCPClients-ContinueDefaultToolset"
 ]
 
 VerificationTest[
     StringStartsQ[ $SupportedMCPClients[ "Continue", "URL" ], "https://" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ContinueURL@@Tests/InstallMCPServer.wlt:2063,1-2068,2"
+    TestID   -> "SupportedMCPClients-ContinueURL"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2078,21 +2306,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "CopilotCLI", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-CopilotCLI-Windows@@Tests/InstallMCPServer.wlt:2077,1-2082,2"
+    TestID   -> "InstallLocation-CopilotCLI-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "CopilotCLI", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-CopilotCLI-MacOSX@@Tests/InstallMCPServer.wlt:2084,1-2089,2"
+    TestID   -> "InstallLocation-CopilotCLI-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "CopilotCLI", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-CopilotCLI-Unix@@Tests/InstallMCPServer.wlt:2091,1-2096,2"
+    TestID   -> "InstallLocation-CopilotCLI-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2102,21 +2330,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Copilot" ],
     "CopilotCLI",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Copilot@@Tests/InstallMCPServer.wlt:2101,1-2106,2"
+    TestID   -> "ToInstallName-Copilot"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "CopilotCLI" ],
     "CopilotCLI",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-CopilotCLI@@Tests/InstallMCPServer.wlt:2108,1-2113,2"
+    TestID   -> "ToInstallName-CopilotCLI"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "CopilotCLI" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "CopilotCLI" ],
     "Copilot CLI",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-CopilotCLI@@Tests/InstallMCPServer.wlt:2115,1-2120,2"
+    TestID   -> "InstallDisplayName-CopilotCLI"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2135,7 +2363,7 @@ VerificationTest[
         "tools" -> { "*" }
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToCopilotCLIFormat-Basic@@Tests/InstallMCPServer.wlt:2125,1-2139,2"
+    TestID   -> "ConvertToCopilotCLIFormat-Basic"
 ]
 
 VerificationTest[
@@ -2144,7 +2372,7 @@ VerificationTest[
     |>,
     <| "command" -> "wolfram", "tools" -> { "*" } |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToCopilotCLIFormat-MinimalConfig@@Tests/InstallMCPServer.wlt:2141,1-2148,2"
+    TestID   -> "ConvertToCopilotCLIFormat-MinimalConfig"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2158,21 +2386,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Windsurf", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Windsurf-Windows@@Tests/InstallMCPServer.wlt:2157,1-2162,2"
+    TestID   -> "InstallLocation-Windsurf-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Windsurf", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Windsurf-MacOSX@@Tests/InstallMCPServer.wlt:2164,1-2169,2"
+    TestID   -> "InstallLocation-Windsurf-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Windsurf", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Windsurf-Unix@@Tests/InstallMCPServer.wlt:2171,1-2176,2"
+    TestID   -> "InstallLocation-Windsurf-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2182,21 +2410,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Codeium" ],
     "Windsurf",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Codeium@@Tests/InstallMCPServer.wlt:2181,1-2186,2"
+    TestID   -> "ToInstallName-Codeium"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Windsurf" ],
     "Windsurf",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Windsurf@@Tests/InstallMCPServer.wlt:2188,1-2193,2"
+    TestID   -> "ToInstallName-Windsurf"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Windsurf" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Windsurf" ],
     "Windsurf",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Windsurf@@Tests/InstallMCPServer.wlt:2195,1-2200,2"
+    TestID   -> "InstallDisplayName-Windsurf"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2210,21 +2438,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Cline", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Cline-Windows@@Tests/InstallMCPServer.wlt:2209,1-2214,2"
+    TestID   -> "InstallLocation-Cline-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Cline", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Cline-MacOSX@@Tests/InstallMCPServer.wlt:2216,1-2221,2"
+    TestID   -> "InstallLocation-Cline-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Cline", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Cline-Unix@@Tests/InstallMCPServer.wlt:2223,1-2228,2"
+    TestID   -> "InstallLocation-Cline-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2234,14 +2462,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Cline" ],
     "Cline",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Cline@@Tests/InstallMCPServer.wlt:2233,1-2238,2"
+    TestID   -> "ToInstallName-Cline"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Cline" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Cline" ],
     "Cline",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Cline@@Tests/InstallMCPServer.wlt:2240,1-2245,2"
+    TestID   -> "InstallDisplayName-Cline"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2261,7 +2489,7 @@ VerificationTest[
         "autoApprove" -> { }
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToClineFormat-Basic@@Tests/InstallMCPServer.wlt:2250,1-2265,2"
+    TestID   -> "ConvertToClineFormat-Basic"
 ]
 
 VerificationTest[
@@ -2270,7 +2498,7 @@ VerificationTest[
     |>,
     <| "command" -> "wolfram", "disabled" -> False, "autoApprove" -> { } |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToClineFormat-MinimalConfig@@Tests/InstallMCPServer.wlt:2267,1-2274,2"
+    TestID   -> "ConvertToClineFormat-MinimalConfig"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2281,14 +2509,14 @@ VerificationTest[
     installResult = InstallMCPServer[ clineConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Cline" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Cline-Basic@@Tests/InstallMCPServer.wlt:2279,1-2285,2"
+    TestID   -> "InstallMCPServer-Cline-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ clineConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Cline-FileExists@@Tests/InstallMCPServer.wlt:2287,1-2292,2"
+    TestID   -> "InstallMCPServer-Cline-FileExists"
 ]
 
 VerificationTest[
@@ -2298,7 +2526,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Cline-VerifyContent@@Tests/InstallMCPServer.wlt:2294,1-2302,2"
+    TestID   -> "InstallMCPServer-Cline-VerifyContent"
 ]
 
 VerificationTest[
@@ -2310,14 +2538,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Cline-VerifyClineFields@@Tests/InstallMCPServer.wlt:2304,1-2314,2"
+    TestID   -> "InstallMCPServer-Cline-VerifyClineFields"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ clineConfigFile, "WolframLanguage", "ApplicationName" -> "Cline" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Cline-Basic@@Tests/InstallMCPServer.wlt:2316,1-2321,2"
+    TestID   -> "UninstallMCPServer-Cline-Basic"
 ]
 
 VerificationTest[
@@ -2327,14 +2555,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Cline-VerifyRemoval@@Tests/InstallMCPServer.wlt:2323,1-2331,2"
+    TestID   -> "UninstallMCPServer-Cline-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ clineConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Cline-Cleanup@@Tests/InstallMCPServer.wlt:2333,1-2338,2"
+    TestID   -> "InstallMCPServer-Cline-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2345,14 +2573,14 @@ VerificationTest[
     installResult = InstallMCPServer[ windsurfConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Windsurf-Basic@@Tests/InstallMCPServer.wlt:2343,1-2349,2"
+    TestID   -> "InstallMCPServer-Windsurf-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ windsurfConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Windsurf-FileExists@@Tests/InstallMCPServer.wlt:2351,1-2356,2"
+    TestID   -> "InstallMCPServer-Windsurf-FileExists"
 ]
 
 VerificationTest[
@@ -2362,14 +2590,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Windsurf-VerifyContent@@Tests/InstallMCPServer.wlt:2358,1-2366,2"
+    TestID   -> "InstallMCPServer-Windsurf-VerifyContent"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ windsurfConfigFile, "WolframLanguage" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Windsurf-Basic@@Tests/InstallMCPServer.wlt:2368,1-2373,2"
+    TestID   -> "UninstallMCPServer-Windsurf-Basic"
 ]
 
 VerificationTest[
@@ -2379,14 +2607,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Windsurf-VerifyRemoval@@Tests/InstallMCPServer.wlt:2375,1-2383,2"
+    TestID   -> "UninstallMCPServer-Windsurf-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ windsurfConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Windsurf-Cleanup@@Tests/InstallMCPServer.wlt:2385,1-2390,2"
+    TestID   -> "InstallMCPServer-Windsurf-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2400,21 +2628,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCode", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCode-Windows@@Tests/InstallMCPServer.wlt:2399,1-2404,2"
+    TestID   -> "InstallLocation-AugmentCode-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCode", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCode-MacOSX@@Tests/InstallMCPServer.wlt:2406,1-2411,2"
+    TestID   -> "InstallLocation-AugmentCode-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCode", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCode-Unix@@Tests/InstallMCPServer.wlt:2413,1-2418,2"
+    TestID   -> "InstallLocation-AugmentCode-Unix"
 ]
 
 (* Install location path must end with .augment/settings.json on all platforms *)
@@ -2426,7 +2654,7 @@ VerificationTest[
     ],
     { ".augment", "settings.json" },
     SameTest -> Equal,
-    TestID   -> "InstallLocation-AugmentCode-PathShape@@Tests/InstallMCPServer.wlt:2421,1-2430,2"
+    TestID   -> "InstallLocation-AugmentCode-PathShape"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2436,28 +2664,28 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AugmentCode" ],
     "AugmentCode",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AugmentCode@@Tests/InstallMCPServer.wlt:2435,1-2440,2"
+    TestID   -> "ToInstallName-AugmentCode"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Auggie" ],
     "AugmentCode",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Auggie@@Tests/InstallMCPServer.wlt:2442,1-2447,2"
+    TestID   -> "ToInstallName-Auggie"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Augment" ],
     "AugmentCode",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Augment@@Tests/InstallMCPServer.wlt:2449,1-2454,2"
+    TestID   -> "ToInstallName-Augment"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "AugmentCode" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "AugmentCode" ],
     "Augment Code",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-AugmentCode@@Tests/InstallMCPServer.wlt:2456,1-2461,2"
+    TestID   -> "InstallDisplayName-AugmentCode"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2468,14 +2696,14 @@ VerificationTest[
     installResult = InstallMCPServer[ augmentConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "AugmentCode" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AugmentCode-Basic@@Tests/InstallMCPServer.wlt:2466,1-2472,2"
+    TestID   -> "InstallMCPServer-AugmentCode-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ augmentConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCode-FileExists@@Tests/InstallMCPServer.wlt:2474,1-2479,2"
+    TestID   -> "InstallMCPServer-AugmentCode-FileExists"
 ]
 
 VerificationTest[
@@ -2485,7 +2713,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCode-VerifyContent@@Tests/InstallMCPServer.wlt:2481,1-2489,2"
+    TestID   -> "InstallMCPServer-AugmentCode-VerifyContent"
 ]
 
 (* AugmentCode uses the standard mcpServers format: no Cline-style disabled/autoApprove fields
@@ -2501,14 +2729,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCode-StandardFormat@@Tests/InstallMCPServer.wlt:2493,1-2505,2"
+    TestID   -> "InstallMCPServer-AugmentCode-StandardFormat"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ augmentConfigFile, "WolframLanguage", "ApplicationName" -> "AugmentCode" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-AugmentCode-Basic@@Tests/InstallMCPServer.wlt:2507,1-2512,2"
+    TestID   -> "UninstallMCPServer-AugmentCode-Basic"
 ]
 
 VerificationTest[
@@ -2518,14 +2746,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-AugmentCode-VerifyRemoval@@Tests/InstallMCPServer.wlt:2514,1-2522,2"
+    TestID   -> "UninstallMCPServer-AugmentCode-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ augmentConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AugmentCode-Cleanup@@Tests/InstallMCPServer.wlt:2524,1-2529,2"
+    TestID   -> "InstallMCPServer-AugmentCode-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2548,7 +2776,7 @@ VerificationTest[
         "env" -> <| "KEY" -> "value" |>
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-NonWindows@@Tests/InstallMCPServer.wlt:2536,1-2552,2"
+    TestID   -> "ConvertToAugmentCodeFormat-NonWindows"
 ]
 
 (* Non-Windows with a space-containing command: still unchanged *)
@@ -2559,7 +2787,7 @@ VerificationTest[
     ],
     <| "command" -> "/Applications/Wolfram Desktop.app/Contents/MacOS/wolfram" |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-NonWindows-WithSpaces@@Tests/InstallMCPServer.wlt:2555,1-2563,2"
+    TestID   -> "ConvertToAugmentCodeFormat-NonWindows-WithSpaces"
 ]
 
 (* Windows with a space-free command: unchanged (no short-path lookup needed) *)
@@ -2576,7 +2804,7 @@ VerificationTest[
         "args" -> { "-run", "test" }
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-Windows-NoSpaces@@Tests/InstallMCPServer.wlt:2566,1-2580,2"
+    TestID   -> "ConvertToAugmentCodeFormat-Windows-NoSpaces"
 ]
 
 (* Missing command: converter should not error *)
@@ -2587,7 +2815,7 @@ VerificationTest[
     ],
     <| "args" -> { "-run", "test" } |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-MissingCommand@@Tests/InstallMCPServer.wlt:2583,1-2591,2"
+    TestID   -> "ConvertToAugmentCodeFormat-MissingCommand"
 ]
 
 (* Windows with a space-containing path to a non-existent file: falls back to the
@@ -2599,7 +2827,7 @@ VerificationTest[
     ],
     <| "command" -> "C:\\Does Not Exist\\wolfram.exe" |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-Windows-NonExistentPath@@Tests/InstallMCPServer.wlt:2595,1-2603,2"
+    TestID   -> "ConvertToAugmentCodeFormat-Windows-NonExistentPath"
 ]
 
 (* 1-arg form dispatches to 2-arg form using $OperatingSystem *)
@@ -2609,7 +2837,7 @@ VerificationTest[
     |>,
     <| "command" -> "/no/spaces/here" |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeFormat-OneArgForm@@Tests/InstallMCPServer.wlt:2606,1-2613,2"
+    TestID   -> "ConvertToAugmentCodeFormat-OneArgForm"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2623,21 +2851,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCodeIDE", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCodeIDE-Windows@@Tests/InstallMCPServer.wlt:2622,1-2627,2"
+    TestID   -> "InstallLocation-AugmentCodeIDE-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCodeIDE", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCodeIDE-MacOSX@@Tests/InstallMCPServer.wlt:2629,1-2634,2"
+    TestID   -> "InstallLocation-AugmentCodeIDE-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AugmentCodeIDE", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AugmentCodeIDE-Unix@@Tests/InstallMCPServer.wlt:2636,1-2641,2"
+    TestID   -> "InstallLocation-AugmentCodeIDE-Unix"
 ]
 
 (* Install location must end with augment.vscode-augment/augment-global-state/mcpServers.json on all platforms *)
@@ -2649,7 +2877,7 @@ VerificationTest[
     ],
     { "augment.vscode-augment", "augment-global-state", "mcpServers.json" },
     SameTest -> Equal,
-    TestID   -> "InstallLocation-AugmentCodeIDE-PathShape@@Tests/InstallMCPServer.wlt:2644,1-2653,2"
+    TestID   -> "InstallLocation-AugmentCodeIDE-PathShape"
 ]
 
 (* Install locations for AugmentCode (CLI) and AugmentCodeIDE must differ *)
@@ -2658,7 +2886,7 @@ VerificationTest[
         Wolfram`AgentTools`Common`installLocation[ "AugmentCodeIDE", $OperatingSystem ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallLocation-AugmentCode-vs-AugmentCodeIDE-Distinct@@Tests/InstallMCPServer.wlt:2656,1-2662,2"
+    TestID   -> "InstallLocation-AugmentCode-vs-AugmentCodeIDE-Distinct"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2668,28 +2896,28 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AugmentCodeIDE" ],
     "AugmentCodeIDE",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AugmentCodeIDE@@Tests/InstallMCPServer.wlt:2667,1-2672,2"
+    TestID   -> "ToInstallName-AugmentCodeIDE"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AugmentIDE" ],
     "AugmentCodeIDE",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AugmentIDE@@Tests/InstallMCPServer.wlt:2674,1-2679,2"
+    TestID   -> "ToInstallName-AugmentIDE"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AuggieIDE" ],
     "AugmentCodeIDE",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AuggieIDE@@Tests/InstallMCPServer.wlt:2681,1-2686,2"
+    TestID   -> "ToInstallName-AuggieIDE"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "AugmentCodeIDE" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "AugmentCodeIDE" ],
     "Augment Code IDE",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-AugmentCodeIDE@@Tests/InstallMCPServer.wlt:2688,1-2693,2"
+    TestID   -> "InstallDisplayName-AugmentCodeIDE"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2700,14 +2928,14 @@ VerificationTest[
     installResult = InstallMCPServer[ augmentIDEConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "AugmentCodeIDE" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-Basic@@Tests/InstallMCPServer.wlt:2698,1-2704,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ augmentIDEConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-FileExists@@Tests/InstallMCPServer.wlt:2706,1-2711,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-FileExists"
 ]
 
 (* The file root is a JSON array, not an object *)
@@ -2718,7 +2946,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-RootIsArray@@Tests/InstallMCPServer.wlt:2714,1-2722,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-RootIsArray"
 ]
 
 (* Verify the Wolfram server entry is present with the required array-entry fields *)
@@ -2733,7 +2961,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-EntryShape@@Tests/InstallMCPServer.wlt:2725,1-2737,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-EntryShape"
 ]
 
 (* Installing the same server a second time should upsert (not duplicate) *)
@@ -2746,7 +2974,7 @@ VerificationTest[
     ],
     1,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-Idempotent@@Tests/InstallMCPServer.wlt:2740,1-2750,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-Idempotent"
 ]
 
 (* A second, differently-named server is appended (not replaced) *)
@@ -2759,14 +2987,14 @@ VerificationTest[
     ],
     { "Wolfram", "WolframAlphaExtra" },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-MultiServer@@Tests/InstallMCPServer.wlt:2753,1-2763,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-MultiServer"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ augmentIDEConfigFile, "WolframLanguage", "ApplicationName" -> "AugmentCodeIDE" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-AugmentCodeIDE-Basic@@Tests/InstallMCPServer.wlt:2765,1-2770,2"
+    TestID   -> "UninstallMCPServer-AugmentCodeIDE-Basic"
 ]
 
 VerificationTest[
@@ -2777,7 +3005,7 @@ VerificationTest[
     ],
     0,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-AugmentCodeIDE-VerifyRemoval@@Tests/InstallMCPServer.wlt:2772,1-2781,2"
+    TestID   -> "UninstallMCPServer-AugmentCodeIDE-VerifyRemoval"
 ]
 
 (* Uninstalling the other entry as well leaves an empty array, not a removed file *)
@@ -2786,7 +3014,7 @@ VerificationTest[
     Import[ augmentIDEConfigFile, "RawJSON" ],
     { },
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-AugmentCodeIDE-EmptiesToArray@@Tests/InstallMCPServer.wlt:2784,1-2790,2"
+    TestID   -> "UninstallMCPServer-AugmentCodeIDE-EmptiesToArray"
 ]
 
 (* Uninstalling a server that isn't installed returns NotInstalled, not an error *)
@@ -2794,14 +3022,14 @@ VerificationTest[
     UninstallMCPServer[ augmentIDEConfigFile, "WolframLanguage", "ApplicationName" -> "AugmentCodeIDE" ],
     Missing[ "NotInstalled", _ ],
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-AugmentCodeIDE-NotInstalled@@Tests/InstallMCPServer.wlt:2793,1-2798,2"
+    TestID   -> "UninstallMCPServer-AugmentCodeIDE-NotInstalled"
 ]
 
 VerificationTest[
     cleanupTestFiles[ augmentIDEConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AugmentCodeIDE-Cleanup@@Tests/InstallMCPServer.wlt:2800,1-2805,2"
+    TestID   -> "InstallMCPServer-AugmentCodeIDE-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2825,7 +3053,7 @@ VerificationTest[
         "env" -> <| "KEY" -> "value" |>
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeIDEFormat-Basic@@Tests/InstallMCPServer.wlt:2812,1-2829,2"
+    TestID   -> "ConvertToAugmentCodeIDEFormat-Basic"
 ]
 
 (* Non-Windows with a space-containing path: does NOT apply short-path coercion *)
@@ -2839,7 +3067,7 @@ VerificationTest[
         "command" -> "/Applications/Wolfram Desktop.app/Contents/MacOS/wolfram"
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeIDEFormat-NonWindows-WithSpaces@@Tests/InstallMCPServer.wlt:2832,1-2843,2"
+    TestID   -> "ConvertToAugmentCodeIDEFormat-NonWindows-WithSpaces"
 ]
 
 (* Windows with a space-free command: unchanged *)
@@ -2854,7 +3082,7 @@ VerificationTest[
         "args" -> { "-run" }
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeIDEFormat-Windows-NoSpaces@@Tests/InstallMCPServer.wlt:2846,1-2858,2"
+    TestID   -> "ConvertToAugmentCodeIDEFormat-Windows-NoSpaces"
 ]
 
 (* Missing command: converter should not error, just omit "command" *)
@@ -2868,7 +3096,7 @@ VerificationTest[
         "args" -> { "-run" }
     |>,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeIDEFormat-MissingCommand@@Tests/InstallMCPServer.wlt:2861,1-2872,2"
+    TestID   -> "ConvertToAugmentCodeIDEFormat-MissingCommand"
 ]
 
 (* Converter does NOT set the "name" field - the install flow prepends it after conversion *)
@@ -2882,7 +3110,7 @@ VerificationTest[
     ],
     False,
     SameTest -> Equal,
-    TestID   -> "ConvertToAugmentCodeIDEFormat-NoNameField@@Tests/InstallMCPServer.wlt:2875,1-2886,2"
+    TestID   -> "ConvertToAugmentCodeIDEFormat-NoNameField"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2895,7 +3123,7 @@ VerificationTest[
         FileNameJoin @ { $TemporaryDirectory, "ide_noexist_" <> CreateUUID[] <> ".json" },
     { },
     SameTest -> Equal,
-    TestID   -> "ReadExistingAugmentCodeIDEConfig-NonExistent@@Tests/InstallMCPServer.wlt:2893,1-2899,2"
+    TestID   -> "ReadExistingAugmentCodeIDEConfig-NonExistent"
 ]
 
 (* Empty file returns empty list *)
@@ -2910,7 +3138,7 @@ VerificationTest[
     ],
     { },
     SameTest -> Equal,
-    TestID   -> "ReadExistingAugmentCodeIDEConfig-EmptyFile@@Tests/InstallMCPServer.wlt:2902,1-2914,2"
+    TestID   -> "ReadExistingAugmentCodeIDEConfig-EmptyFile"
 ]
 
 (* File with a valid array is returned as-is *)
@@ -2926,7 +3154,7 @@ VerificationTest[
     ],
     { <| "name" -> "X", "type" -> "stdio" |> },
     SameTest -> Equal,
-    TestID   -> "ReadExistingAugmentCodeIDEConfig-ValidArray@@Tests/InstallMCPServer.wlt:2917,1-2930,2"
+    TestID   -> "ReadExistingAugmentCodeIDEConfig-ValidArray"
 ]
 
 (* File with a non-list top level issues InvalidMCPConfiguration when installing.
@@ -2944,7 +3172,7 @@ VerificationTest[
     ],
     _Failure,
     SameTest -> MatchQ,
-    TestID   -> "ReadExistingAugmentCodeIDEConfig-NonListRoot@@Tests/InstallMCPServer.wlt:2935,1-2948,2"
+    TestID   -> "ReadExistingAugmentCodeIDEConfig-NonListRoot"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2971,7 +3199,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-AugmentCodeIDE-PathMatch@@Tests/InstallMCPServer.wlt:2957,1-2975,2"
+    TestID   -> "GuessClientName-AugmentCodeIDE-PathMatch"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -2981,21 +3209,21 @@ VerificationTest[
     $SupportedMCPClients[ "AugmentCodeIDE", "DisplayName" ],
     "Augment Code IDE",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEDisplayName@@Tests/InstallMCPServer.wlt:2980,1-2985,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEDisplayName"
 ]
 
 VerificationTest[
     Sort @ $SupportedMCPClients[ "AugmentCodeIDE", "Aliases" ],
     Sort @ { "AugmentIDE", "AuggieIDE" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEAliases@@Tests/InstallMCPServer.wlt:2987,1-2992,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEAliases"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "AugmentCodeIDE", "ConfigFormat" ],
     "JSON",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEConfigFormat@@Tests/InstallMCPServer.wlt:2994,1-2999,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEConfigFormat"
 ]
 
 (* Empty ConfigKey signals the root of the file is an array, not a keyed object *)
@@ -3003,21 +3231,21 @@ VerificationTest[
     $SupportedMCPClients[ "AugmentCodeIDE", "ConfigKey" ],
     { },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEConfigKey@@Tests/InstallMCPServer.wlt:3002,1-3007,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "AugmentCodeIDE", "ProjectSupport" ],
     False,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEProjectSupport@@Tests/InstallMCPServer.wlt:3009,1-3014,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEProjectSupport"
 ]
 
 VerificationTest[
     StringStartsQ[ $SupportedMCPClients[ "AugmentCodeIDE", "URL" ], "https://" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeIDEURL@@Tests/InstallMCPServer.wlt:3016,1-3021,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeIDEURL"
 ]
 
 (* AugmentCode (CLI) and AugmentCodeIDE (VS Code) must be distinct entries with distinct display names *)
@@ -3026,7 +3254,7 @@ VerificationTest[
         $SupportedMCPClients[ "AugmentCodeIDE", "DisplayName" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCode-vs-AugmentCodeIDE-Distinct@@Tests/InstallMCPServer.wlt:3024,1-3030,2"
+    TestID   -> "SupportedMCPClients-AugmentCode-vs-AugmentCodeIDE-Distinct"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3040,7 +3268,7 @@ VerificationTest[
     ],
     _String? (! StringContainsQ[ #, "~" ] &),
     SameTest -> MatchQ,
-    TestID   -> "ToWindowsShortPath-NonExistent@@Tests/InstallMCPServer.wlt:3037,1-3044,2"
+    TestID   -> "ToWindowsShortPath-NonExistent"
 ]
 
 (* Space-free existing path on Windows: result equals the input (no short form needed).
@@ -3051,7 +3279,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "ToWindowsShortPath-ReturnsString@@Tests/InstallMCPServer.wlt:3048,1-3055,2"
+    TestID   -> "ToWindowsShortPath-ReturnsString"
 ]
 
 (* Windows-only: the wolfram.exe short path should not contain spaces when the
@@ -3066,7 +3294,7 @@ If[ $OperatingSystem === "Windows",
         ],
         True,
         SameTest -> Equal,
-        TestID   -> "ToWindowsShortPath-WolframExe@@Tests/InstallMCPServer.wlt:3060,5-3070,6"
+        TestID   -> "ToWindowsShortPath-WolframExe"
     ]
 ]
 
@@ -3077,42 +3305,42 @@ VerificationTest[
     $SupportedMCPClients[ "AugmentCode", "DisplayName" ],
     "Augment Code",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeDisplayName@@Tests/InstallMCPServer.wlt:3076,1-3081,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeDisplayName"
 ]
 
 VerificationTest[
     Sort @ $SupportedMCPClients[ "AugmentCode", "Aliases" ],
     Sort @ { "Auggie", "Augment" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeAliases@@Tests/InstallMCPServer.wlt:3083,1-3088,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeAliases"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "AugmentCode", "ConfigFormat" ],
     "JSON",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeConfigFormat@@Tests/InstallMCPServer.wlt:3090,1-3095,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeConfigFormat"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "AugmentCode", "ConfigKey" ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeConfigKey@@Tests/InstallMCPServer.wlt:3097,1-3102,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "AugmentCode", "ProjectSupport" ],
     False,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeProjectSupport@@Tests/InstallMCPServer.wlt:3104,1-3109,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeProjectSupport"
 ]
 
 VerificationTest[
     StringStartsQ[ $SupportedMCPClients[ "AugmentCode", "URL" ], "https://" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AugmentCodeURL@@Tests/InstallMCPServer.wlt:3111,1-3116,2"
+    TestID   -> "SupportedMCPClients-AugmentCodeURL"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3126,21 +3354,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Zed", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Zed-Windows@@Tests/InstallMCPServer.wlt:3125,1-3130,2"
+    TestID   -> "InstallLocation-Zed-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Zed", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Zed-MacOSX@@Tests/InstallMCPServer.wlt:3132,1-3137,2"
+    TestID   -> "InstallLocation-Zed-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Zed", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Zed-Unix@@Tests/InstallMCPServer.wlt:3139,1-3144,2"
+    TestID   -> "InstallLocation-Zed-Unix"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3150,14 +3378,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Zed" ],
     "Zed",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Zed@@Tests/InstallMCPServer.wlt:3149,1-3154,2"
+    TestID   -> "ToInstallName-Zed"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Zed" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Zed" ],
     "Zed",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Zed@@Tests/InstallMCPServer.wlt:3156,1-3161,2"
+    TestID   -> "InstallDisplayName-Zed"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3171,7 +3399,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".zed", "settings.json" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-Zed@@Tests/InstallMCPServer.wlt:3166,1-3175,2"
+    TestID   -> "ProjectInstallLocation-Zed"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3182,14 +3410,14 @@ VerificationTest[
     installResult = InstallMCPServer[ zedConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Zed" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Zed-Basic@@Tests/InstallMCPServer.wlt:3180,1-3186,2"
+    TestID   -> "InstallMCPServer-Zed-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ zedConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Zed-FileExists@@Tests/InstallMCPServer.wlt:3188,1-3193,2"
+    TestID   -> "InstallMCPServer-Zed-FileExists"
 ]
 
 VerificationTest[
@@ -3199,7 +3427,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Zed-VerifyContent@@Tests/InstallMCPServer.wlt:3195,1-3203,2"
+    TestID   -> "InstallMCPServer-Zed-VerifyContent"
 ]
 
 VerificationTest[
@@ -3210,14 +3438,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Zed-VerifyServerFields@@Tests/InstallMCPServer.wlt:3205,1-3214,2"
+    TestID   -> "InstallMCPServer-Zed-VerifyServerFields"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ zedConfigFile, "WolframLanguage", "ApplicationName" -> "Zed" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Zed-Basic@@Tests/InstallMCPServer.wlt:3216,1-3221,2"
+    TestID   -> "UninstallMCPServer-Zed-Basic"
 ]
 
 VerificationTest[
@@ -3227,14 +3455,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Zed-VerifyRemoval@@Tests/InstallMCPServer.wlt:3223,1-3231,2"
+    TestID   -> "UninstallMCPServer-Zed-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ zedConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Zed-Cleanup@@Tests/InstallMCPServer.wlt:3233,1-3238,2"
+    TestID   -> "InstallMCPServer-Zed-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3246,7 +3474,7 @@ VerificationTest[
     installResult = InstallMCPServer[ zedConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Zed" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Zed-PreserveExisting@@Tests/InstallMCPServer.wlt:3243,1-3250,2"
+    TestID   -> "InstallMCPServer-Zed-PreserveExisting"
 ]
 
 VerificationTest[
@@ -3257,14 +3485,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Zed-VerifyPreserved@@Tests/InstallMCPServer.wlt:3252,1-3261,2"
+    TestID   -> "InstallMCPServer-Zed-VerifyPreserved"
 ]
 
 VerificationTest[
     cleanupTestFiles[ zedConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Zed-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:3263,1-3268,2"
+    TestID   -> "InstallMCPServer-Zed-PreserveExisting-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3278,21 +3506,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Junie", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Junie-Windows@@Tests/InstallMCPServer.wlt:3277,1-3282,2"
+    TestID   -> "InstallLocation-Junie-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Junie", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Junie-MacOSX@@Tests/InstallMCPServer.wlt:3284,1-3289,2"
+    TestID   -> "InstallLocation-Junie-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Junie", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Junie-Unix@@Tests/InstallMCPServer.wlt:3291,1-3296,2"
+    TestID   -> "InstallLocation-Junie-Unix"
 ]
 
 (* Junie's user-scope path is .junie/mcp/mcp.json under $HomeDirectory on every OS *)
@@ -3304,7 +3532,7 @@ VerificationTest[
     ],
     { ".junie", "mcp", "mcp.json" },
     SameTest -> Equal,
-    TestID   -> "InstallLocation-Junie-PathShape@@Tests/InstallMCPServer.wlt:3299,1-3308,2"
+    TestID   -> "InstallLocation-Junie-PathShape"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3314,21 +3542,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Junie" ],
     "Junie",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Junie@@Tests/InstallMCPServer.wlt:3313,1-3318,2"
+    TestID   -> "ToInstallName-Junie"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "JetBrainsJunie" ],
     "Junie",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-JetBrainsJunie@@Tests/InstallMCPServer.wlt:3320,1-3325,2"
+    TestID   -> "ToInstallName-JetBrainsJunie"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Junie" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Junie" ],
     "Junie",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Junie@@Tests/InstallMCPServer.wlt:3327,1-3332,2"
+    TestID   -> "InstallDisplayName-Junie"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3339,14 +3567,14 @@ VerificationTest[
     installResult = InstallMCPServer[ junieConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Junie" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Junie-Basic@@Tests/InstallMCPServer.wlt:3337,1-3343,2"
+    TestID   -> "InstallMCPServer-Junie-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ junieConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Junie-FileExists@@Tests/InstallMCPServer.wlt:3345,1-3350,2"
+    TestID   -> "InstallMCPServer-Junie-FileExists"
 ]
 
 VerificationTest[
@@ -3356,7 +3584,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Junie-VerifyContent@@Tests/InstallMCPServer.wlt:3352,1-3360,2"
+    TestID   -> "InstallMCPServer-Junie-VerifyContent"
 ]
 
 (* Junie uses the standard mcpServers format: no Cline-style disabled/autoApprove fields,
@@ -3373,14 +3601,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Junie-StandardFormat@@Tests/InstallMCPServer.wlt:3364,1-3377,2"
+    TestID   -> "InstallMCPServer-Junie-StandardFormat"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ junieConfigFile, "WolframLanguage", "ApplicationName" -> "Junie" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Junie-Basic@@Tests/InstallMCPServer.wlt:3379,1-3384,2"
+    TestID   -> "UninstallMCPServer-Junie-Basic"
 ]
 
 VerificationTest[
@@ -3390,14 +3618,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Junie-VerifyRemoval@@Tests/InstallMCPServer.wlt:3386,1-3394,2"
+    TestID   -> "UninstallMCPServer-Junie-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ junieConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Junie-Cleanup@@Tests/InstallMCPServer.wlt:3396,1-3401,2"
+    TestID   -> "InstallMCPServer-Junie-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3416,7 +3644,7 @@ VerificationTest[
     ],
     { True, True },
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Junie-ProjectLevel@@Tests/InstallMCPServer.wlt:3406,1-3420,2"
+    TestID   -> "InstallMCPServer-Junie-ProjectLevel"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3440,7 +3668,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-Junie-PathMatch@@Tests/InstallMCPServer.wlt:3428,1-3444,2"
+    TestID   -> "GuessClientName-Junie-PathMatch"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3450,42 +3678,42 @@ VerificationTest[
     $SupportedMCPClients[ "Junie", "DisplayName" ],
     "Junie",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieDisplayName@@Tests/InstallMCPServer.wlt:3449,1-3454,2"
+    TestID   -> "SupportedMCPClients-JunieDisplayName"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Junie", "Aliases" ],
     { "JetBrainsJunie" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieAliases@@Tests/InstallMCPServer.wlt:3456,1-3461,2"
+    TestID   -> "SupportedMCPClients-JunieAliases"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Junie", "ConfigFormat" ],
     "JSON",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieConfigFormat@@Tests/InstallMCPServer.wlt:3463,1-3468,2"
+    TestID   -> "SupportedMCPClients-JunieConfigFormat"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Junie", "ConfigKey" ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieConfigKey@@Tests/InstallMCPServer.wlt:3470,1-3475,2"
+    TestID   -> "SupportedMCPClients-JunieConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Junie", "ProjectSupport" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieProjectSupport@@Tests/InstallMCPServer.wlt:3477,1-3482,2"
+    TestID   -> "SupportedMCPClients-JunieProjectSupport"
 ]
 
 VerificationTest[
     StringStartsQ[ $SupportedMCPClients[ "Junie", "URL" ], "https://" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieURL@@Tests/InstallMCPServer.wlt:3484,1-3489,2"
+    TestID   -> "SupportedMCPClients-JunieURL"
 ]
 
 (* Junie is a coding agent - default toolset is WolframLanguage (matches Cursor, ClaudeCode, etc.) *)
@@ -3493,7 +3721,7 @@ VerificationTest[
     $SupportedMCPClients[ "Junie", "DefaultToolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-JunieDefaultToolset@@Tests/InstallMCPServer.wlt:3492,1-3497,2"
+    TestID   -> "SupportedMCPClients-JunieDefaultToolset"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3511,7 +3739,7 @@ VerificationTest[
     ],
     "KimiCode",
     SameTest -> Equal,
-    TestID   -> "GuessClientName-KimiCode-Direct@@Tests/InstallMCPServer.wlt:3508,1-3515,2"
+    TestID   -> "GuessClientName-KimiCode-Direct"
 ]
 
 (* File at .kimi/mcp.json under any directory should be detected as Kimi Code when
@@ -3530,7 +3758,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-KimiCode-PathMatch@@Tests/InstallMCPServer.wlt:3519,1-3534,2"
+    TestID   -> "GuessClientName-KimiCode-PathMatch"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3545,35 +3773,35 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Kiro", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Kiro-Windows@@Tests/InstallMCPServer.wlt:3544,1-3549,2"
+    TestID   -> "InstallLocation-Kiro-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Kiro", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Kiro-MacOSX@@Tests/InstallMCPServer.wlt:3551,1-3556,2"
+    TestID   -> "InstallLocation-Kiro-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "Kiro", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-Kiro-Unix@@Tests/InstallMCPServer.wlt:3558,1-3563,2"
+    TestID   -> "InstallLocation-Kiro-Unix"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "Kiro" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "Kiro" ],
     "Kiro",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-Kiro@@Tests/InstallMCPServer.wlt:3565,1-3570,2"
+    TestID   -> "InstallDisplayName-Kiro"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Kiro" ],
     "Kiro",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-Kiro@@Tests/InstallMCPServer.wlt:3572,1-3577,2"
+    TestID   -> "ToInstallName-Kiro"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3587,7 +3815,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".kiro", "settings", "mcp.json" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-Kiro@@Tests/InstallMCPServer.wlt:3582,1-3591,2"
+    TestID   -> "ProjectInstallLocation-Kiro"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3598,14 +3826,14 @@ VerificationTest[
     installResult = InstallMCPServer[ kiroConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Kiro" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Kiro-Basic@@Tests/InstallMCPServer.wlt:3596,1-3602,2"
+    TestID   -> "InstallMCPServer-Kiro-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ kiroConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Kiro-FileExists@@Tests/InstallMCPServer.wlt:3604,1-3609,2"
+    TestID   -> "InstallMCPServer-Kiro-FileExists"
 ]
 
 VerificationTest[
@@ -3615,7 +3843,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Kiro-VerifyContent@@Tests/InstallMCPServer.wlt:3611,1-3619,2"
+    TestID   -> "InstallMCPServer-Kiro-VerifyContent"
 ]
 
 VerificationTest[
@@ -3627,14 +3855,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Kiro-VerifyKiroFields@@Tests/InstallMCPServer.wlt:3621,1-3631,2"
+    TestID   -> "InstallMCPServer-Kiro-VerifyKiroFields"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ kiroConfigFile, "WolframLanguage", "ApplicationName" -> "Kiro" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-Kiro-Basic@@Tests/InstallMCPServer.wlt:3633,1-3638,2"
+    TestID   -> "UninstallMCPServer-Kiro-Basic"
 ]
 
 VerificationTest[
@@ -3644,14 +3872,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-Kiro-VerifyRemoval@@Tests/InstallMCPServer.wlt:3640,1-3648,2"
+    TestID   -> "UninstallMCPServer-Kiro-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ kiroConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Kiro-Cleanup@@Tests/InstallMCPServer.wlt:3650,1-3655,2"
+    TestID   -> "InstallMCPServer-Kiro-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3663,7 +3891,7 @@ VerificationTest[
     installResult = InstallMCPServer[ kiroConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "Kiro" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Kiro-PreserveExisting@@Tests/InstallMCPServer.wlt:3660,1-3667,2"
+    TestID   -> "InstallMCPServer-Kiro-PreserveExisting"
 ]
 
 VerificationTest[
@@ -3674,14 +3902,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Kiro-VerifyPreserved@@Tests/InstallMCPServer.wlt:3669,1-3678,2"
+    TestID   -> "InstallMCPServer-Kiro-VerifyPreserved"
 ]
 
 VerificationTest[
     cleanupTestFiles[ kiroConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-Kiro-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:3680,1-3685,2"
+    TestID   -> "InstallMCPServer-Kiro-PreserveExisting-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3695,21 +3923,21 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "LMStudio", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-LMStudio-Windows@@Tests/InstallMCPServer.wlt:3694,1-3699,2"
+    TestID   -> "InstallLocation-LMStudio-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "LMStudio", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-LMStudio-MacOSX@@Tests/InstallMCPServer.wlt:3701,1-3706,2"
+    TestID   -> "InstallLocation-LMStudio-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "LMStudio", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-LMStudio-Unix@@Tests/InstallMCPServer.wlt:3708,1-3713,2"
+    TestID   -> "InstallLocation-LMStudio-Unix"
 ]
 
 (* LM Studio's path is .lmstudio/mcp.json under $HomeDirectory on every OS *)
@@ -3721,7 +3949,7 @@ VerificationTest[
     ],
     { ".lmstudio", "mcp.json" },
     SameTest -> Equal,
-    TestID   -> "InstallLocation-LMStudio-PathShape@@Tests/InstallMCPServer.wlt:3716,1-3725,2"
+    TestID   -> "InstallLocation-LMStudio-PathShape"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3731,14 +3959,14 @@ VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "LMStudio" ],
     "LMStudio",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-LMStudio@@Tests/InstallMCPServer.wlt:3730,1-3735,2"
+    TestID   -> "ToInstallName-LMStudio"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "LMStudio" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "LMStudio" ],
     "LM Studio",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-LMStudio@@Tests/InstallMCPServer.wlt:3737,1-3742,2"
+    TestID   -> "InstallDisplayName-LMStudio"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3749,14 +3977,14 @@ VerificationTest[
     installResult = InstallMCPServer[ lmStudioConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "LMStudio" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-LMStudio-Basic@@Tests/InstallMCPServer.wlt:3747,1-3753,2"
+    TestID   -> "InstallMCPServer-LMStudio-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ lmStudioConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-LMStudio-FileExists@@Tests/InstallMCPServer.wlt:3755,1-3760,2"
+    TestID   -> "InstallMCPServer-LMStudio-FileExists"
 ]
 
 VerificationTest[
@@ -3766,7 +3994,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-LMStudio-VerifyContent@@Tests/InstallMCPServer.wlt:3762,1-3770,2"
+    TestID   -> "InstallMCPServer-LMStudio-VerifyContent"
 ]
 
 (* LM Studio uses the standard mcpServers format (Cursor notation): no Cline-style
@@ -3783,14 +4011,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-LMStudio-StandardFormat@@Tests/InstallMCPServer.wlt:3774,1-3787,2"
+    TestID   -> "InstallMCPServer-LMStudio-StandardFormat"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ lmStudioConfigFile, "WolframLanguage", "ApplicationName" -> "LMStudio" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-LMStudio-Basic@@Tests/InstallMCPServer.wlt:3789,1-3794,2"
+    TestID   -> "UninstallMCPServer-LMStudio-Basic"
 ]
 
 VerificationTest[
@@ -3800,14 +4028,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-LMStudio-VerifyRemoval@@Tests/InstallMCPServer.wlt:3796,1-3804,2"
+    TestID   -> "UninstallMCPServer-LMStudio-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ lmStudioConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-LMStudio-Cleanup@@Tests/InstallMCPServer.wlt:3806,1-3811,2"
+    TestID   -> "InstallMCPServer-LMStudio-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3826,14 +4054,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-LMStudio-PreserveExisting@@Tests/InstallMCPServer.wlt:3818,1-3830,2"
+    TestID   -> "InstallMCPServer-LMStudio-PreserveExisting"
 ]
 
 VerificationTest[
     cleanupTestFiles[ lmStudioPreserveFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-LMStudio-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:3832,1-3837,2"
+    TestID   -> "InstallMCPServer-LMStudio-PreserveExisting-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3855,7 +4083,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "GuessClientName-LMStudio-PathMatch@@Tests/InstallMCPServer.wlt:3844,1-3859,2"
+    TestID   -> "GuessClientName-LMStudio-PathMatch"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3865,28 +4093,28 @@ VerificationTest[
     $SupportedMCPClients[ "LMStudio", "DisplayName" ],
     "LM Studio",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioDisplayName@@Tests/InstallMCPServer.wlt:3864,1-3869,2"
+    TestID   -> "SupportedMCPClients-LMStudioDisplayName"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "LMStudio", "ConfigFormat" ],
     "JSON",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioConfigFormat@@Tests/InstallMCPServer.wlt:3871,1-3876,2"
+    TestID   -> "SupportedMCPClients-LMStudioConfigFormat"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "LMStudio", "ConfigKey" ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioConfigKey@@Tests/InstallMCPServer.wlt:3878,1-3883,2"
+    TestID   -> "SupportedMCPClients-LMStudioConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "LMStudio", "ProjectSupport" ],
     False,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioProjectSupport@@Tests/InstallMCPServer.wlt:3885,1-3890,2"
+    TestID   -> "SupportedMCPClients-LMStudioProjectSupport"
 ]
 
 (* LM Studio is a chat-first client, so its default toolset is "Wolfram" (like Claude Desktop / Goose) *)
@@ -3894,14 +4122,14 @@ VerificationTest[
     $SupportedMCPClients[ "LMStudio", "DefaultToolset" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioDefaultToolset@@Tests/InstallMCPServer.wlt:3893,1-3898,2"
+    TestID   -> "SupportedMCPClients-LMStudioDefaultToolset"
 ]
 
 VerificationTest[
     StringStartsQ[ $SupportedMCPClients[ "LMStudio", "URL" ], "https://" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-LMStudioURL@@Tests/InstallMCPServer.wlt:3900,1-3905,2"
+    TestID   -> "SupportedMCPClients-LMStudioURL"
 ]
 
 (* Confirm the chat-client default flows through defaultToolsetForTarget *)
@@ -3909,7 +4137,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`defaultToolsetForTarget[ "LMStudio" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-LMStudio@@Tests/InstallMCPServer.wlt:3908,1-3913,2"
+    TestID   -> "DefaultToolsetForTarget-LMStudio"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3924,56 +4152,56 @@ VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AmazonQ", "Windows" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AmazonQ-Windows@@Tests/InstallMCPServer.wlt:3923,1-3928,2"
+    TestID   -> "InstallLocation-AmazonQ-Windows"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AmazonQ", "MacOSX" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AmazonQ-MacOSX@@Tests/InstallMCPServer.wlt:3930,1-3935,2"
+    TestID   -> "InstallLocation-AmazonQ-MacOSX"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`installLocation[ "AmazonQ", "Unix" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "InstallLocation-AmazonQ-Unix@@Tests/InstallMCPServer.wlt:3937,1-3942,2"
+    TestID   -> "InstallLocation-AmazonQ-Unix"
 ]
 
 VerificationTest[
-    Wolfram`AgentTools`InstallMCPServer`Private`installDisplayName[ "AmazonQ" ],
+    Wolfram`AgentTools`Common`installDisplayName[ "AmazonQ" ],
     "Amazon Q Developer",
     SameTest -> Equal,
-    TestID   -> "InstallDisplayName-AmazonQ@@Tests/InstallMCPServer.wlt:3944,1-3949,2"
+    TestID   -> "InstallDisplayName-AmazonQ"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AmazonQ" ],
     "AmazonQ",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AmazonQ@@Tests/InstallMCPServer.wlt:3951,1-3956,2"
+    TestID   -> "ToInstallName-AmazonQ"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "AmazonQDeveloper" ],
     "AmazonQ",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AmazonQ-Alias-AmazonQDeveloper@@Tests/InstallMCPServer.wlt:3958,1-3963,2"
+    TestID   -> "ToInstallName-AmazonQ-Alias-AmazonQDeveloper"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "Q" ],
     "AmazonQ",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AmazonQ-Alias-Q@@Tests/InstallMCPServer.wlt:3965,1-3970,2"
+    TestID   -> "ToInstallName-AmazonQ-Alias-Q"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`Common`toInstallName[ "QDeveloper" ],
     "AmazonQ",
     SameTest -> Equal,
-    TestID   -> "ToInstallName-AmazonQ-Alias-QDeveloper@@Tests/InstallMCPServer.wlt:3972,1-3977,2"
+    TestID   -> "ToInstallName-AmazonQ-Alias-QDeveloper"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3987,7 +4215,7 @@ VerificationTest[
     ],
     FileNameJoin @ { ".amazonq", "mcp.json" },
     SameTest -> Equal,
-    TestID   -> "ProjectInstallLocation-AmazonQ@@Tests/InstallMCPServer.wlt:3982,1-3991,2"
+    TestID   -> "ProjectInstallLocation-AmazonQ"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -3998,14 +4226,14 @@ VerificationTest[
     installResult = InstallMCPServer[ amazonQConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "AmazonQ" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-Basic@@Tests/InstallMCPServer.wlt:3996,1-4002,2"
+    TestID   -> "InstallMCPServer-AmazonQ-Basic"
 ]
 
 VerificationTest[
     FileExistsQ[ amazonQConfigFile ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AmazonQ-FileExists@@Tests/InstallMCPServer.wlt:4004,1-4009,2"
+    TestID   -> "InstallMCPServer-AmazonQ-FileExists"
 ]
 
 VerificationTest[
@@ -4015,7 +4243,7 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AmazonQ-VerifyContent@@Tests/InstallMCPServer.wlt:4011,1-4019,2"
+    TestID   -> "InstallMCPServer-AmazonQ-VerifyContent"
 ]
 
 VerificationTest[
@@ -4028,14 +4256,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AmazonQ-VerifyFields@@Tests/InstallMCPServer.wlt:4021,1-4032,2"
+    TestID   -> "InstallMCPServer-AmazonQ-VerifyFields"
 ]
 
 VerificationTest[
     uninstallResult = UninstallMCPServer[ amazonQConfigFile, "WolframLanguage", "ApplicationName" -> "AmazonQ" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "UninstallMCPServer-AmazonQ-Basic@@Tests/InstallMCPServer.wlt:4034,1-4039,2"
+    TestID   -> "UninstallMCPServer-AmazonQ-Basic"
 ]
 
 VerificationTest[
@@ -4045,14 +4273,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "UninstallMCPServer-AmazonQ-VerifyRemoval@@Tests/InstallMCPServer.wlt:4041,1-4049,2"
+    TestID   -> "UninstallMCPServer-AmazonQ-VerifyRemoval"
 ]
 
 VerificationTest[
     cleanupTestFiles[ amazonQConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-Cleanup@@Tests/InstallMCPServer.wlt:4051,1-4056,2"
+    TestID   -> "InstallMCPServer-AmazonQ-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4064,7 +4292,7 @@ VerificationTest[
     installResult = InstallMCPServer[ amazonQConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "AmazonQ" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-PreserveExisting@@Tests/InstallMCPServer.wlt:4061,1-4068,2"
+    TestID   -> "InstallMCPServer-AmazonQ-PreserveExisting"
 ]
 
 VerificationTest[
@@ -4075,14 +4303,14 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-AmazonQ-VerifyPreserved@@Tests/InstallMCPServer.wlt:4070,1-4079,2"
+    TestID   -> "InstallMCPServer-AmazonQ-VerifyPreserved"
 ]
 
 VerificationTest[
     cleanupTestFiles[ amazonQConfigFile ],
     { Null },
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-PreserveExisting-Cleanup@@Tests/InstallMCPServer.wlt:4081,1-4086,2"
+    TestID   -> "InstallMCPServer-AmazonQ-PreserveExisting-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4098,7 +4326,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-AutoDetect-Project@@Tests/InstallMCPServer.wlt:4091,1-4102,2"
+    TestID   -> "InstallMCPServer-AmazonQ-AutoDetect-Project"
 ]
 
 VerificationTest[
@@ -4111,7 +4339,7 @@ VerificationTest[
     ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallMCPServer-AmazonQ-AutoDetect-Global@@Tests/InstallMCPServer.wlt:4104,1-4115,2"
+    TestID   -> "InstallMCPServer-AmazonQ-AutoDetect-Global"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4121,21 +4349,21 @@ VerificationTest[
     $SupportedMCPClients,
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "SupportedMCPClients-ReturnsAssociation@@Tests/InstallMCPServer.wlt:4120,1-4125,2"
+    TestID   -> "SupportedMCPClients-ReturnsAssociation"
 ]
 
 VerificationTest[
     Length @ $SupportedMCPClients,
     23,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-Has22Clients@@Tests/InstallMCPServer.wlt:4127,1-4132,2"
+    TestID   -> "SupportedMCPClients-Has23Clients"
 ]
 
 VerificationTest[
     Keys @ $SupportedMCPClients,
     { "AmazonQ", "Antigravity", "AugmentCode", "AugmentCodeIDE", "ClaudeCode", "ClaudeDesktop", "Cline", "Codex", "Continue", "CopilotCLI", "Cursor", "GeminiCLI", "Goose", "Junie", "KimiCode", "Kiro", "LMStudio", "MiMoCode", "OpenCode", "QwenCode", "VisualStudioCode", "Windsurf", "Zed" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-KeysSorted@@Tests/InstallMCPServer.wlt:4134,1-4139,2"
+    TestID   -> "SupportedMCPClients-KeysSorted"
 ]
 
 VerificationTest[
@@ -4154,70 +4382,70 @@ VerificationTest[
     ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AllHaveRequiredKeys@@Tests/InstallMCPServer.wlt:4141,1-4158,2"
+    TestID   -> "SupportedMCPClients-AllHaveRequiredKeys"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "ClaudeDesktop", "DisplayName" ],
     "Claude Desktop",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ClaudeDesktopDisplayName@@Tests/InstallMCPServer.wlt:4160,1-4165,2"
+    TestID   -> "SupportedMCPClients-ClaudeDesktopDisplayName"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "ClaudeDesktop", "Aliases" ],
     { "Claude" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ClaudeDesktopAliases@@Tests/InstallMCPServer.wlt:4167,1-4172,2"
+    TestID   -> "SupportedMCPClients-ClaudeDesktopAliases"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Codex", "ConfigFormat" ],
     "TOML",
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-CodexConfigFormat@@Tests/InstallMCPServer.wlt:4174,1-4179,2"
+    TestID   -> "SupportedMCPClients-CodexConfigFormat"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Codex", "ProjectSupport" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-CodexProjectSupport@@Tests/InstallMCPServer.wlt:4181,1-4186,2"
+    TestID   -> "SupportedMCPClients-CodexProjectSupport"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "ClaudeCode", "ProjectSupport" ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ClaudeCodeProjectSupport@@Tests/InstallMCPServer.wlt:4188,1-4193,2"
+    TestID   -> "SupportedMCPClients-ClaudeCodeProjectSupport"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "Zed", "ConfigKey" ],
     { "context_servers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-ZedConfigKey@@Tests/InstallMCPServer.wlt:4195,1-4200,2"
+    TestID   -> "SupportedMCPClients-ZedConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "VisualStudioCode", "ConfigKey" ],
     { "servers" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-VSCodeConfigKey@@Tests/InstallMCPServer.wlt:4202,1-4207,2"
+    TestID   -> "SupportedMCPClients-VSCodeConfigKey"
 ]
 
 VerificationTest[
     $SupportedMCPClients[ "OpenCode", "ConfigKey" ],
     { "mcp" },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-OpenCodeConfigKey@@Tests/InstallMCPServer.wlt:4209,1-4214,2"
+    TestID   -> "SupportedMCPClients-OpenCodeConfigKey"
 ]
 
 VerificationTest[
     AllTrue[ Values @ $SupportedMCPClients, StringQ[ #[ "URL" ] ] && StringStartsQ[ #[ "URL" ], "https://" ] & ],
     True,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-AllHaveValidURLs@@Tests/InstallMCPServer.wlt:4216,1-4221,2"
+    TestID   -> "SupportedMCPClients-AllHaveValidURLs"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4254,7 +4482,7 @@ VerificationTest[
     ],
     "Zed",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-Zed@@Tests/InstallMCPServer.wlt:4248,1-4258,2"
+    TestID   -> "GuessClientNameFromJSON-Zed"
 ]
 
 (* VSCode legacy: has "mcp" with nested "servers" (settings.json format) *)
@@ -4267,7 +4495,7 @@ VerificationTest[
     ],
     "VisualStudioCode",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-VisualStudioCode-Legacy@@Tests/InstallMCPServer.wlt:4261,1-4271,2"
+    TestID   -> "GuessClientNameFromJSON-VisualStudioCode-Legacy"
 ]
 
 (* VSCode: has "servers" at root level (mcp.json format) *)
@@ -4281,7 +4509,7 @@ VerificationTest[
     ],
     "VisualStudioCode",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-VisualStudioCode@@Tests/InstallMCPServer.wlt:4274,1-4285,2"
+    TestID   -> "GuessClientNameFromJSON-VisualStudioCode"
 ]
 
 (* Generic "servers" key in non-mcp.json file -> None (avoid false positives) *)
@@ -4294,7 +4522,7 @@ VerificationTest[
     ],
     None,
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-GenericServersKey@@Tests/InstallMCPServer.wlt:4288,1-4298,2"
+    TestID   -> "GuessClientNameFromJSON-GenericServersKey"
 ]
 
 (* OpenCode: has "mcp" with entries that have "type" and List-valued "command" *)
@@ -4307,7 +4535,7 @@ VerificationTest[
     ],
     "OpenCode",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-OpenCode@@Tests/InstallMCPServer.wlt:4301,1-4311,2"
+    TestID   -> "GuessClientNameFromJSON-OpenCode"
 ]
 
 (* CopilotCLI: has "mcpServers" with entries that have "tools" *)
@@ -4320,7 +4548,7 @@ VerificationTest[
     ],
     "CopilotCLI",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-CopilotCLI@@Tests/InstallMCPServer.wlt:4314,1-4324,2"
+    TestID   -> "GuessClientNameFromJSON-CopilotCLI"
 ]
 
 (* Cline: has "mcpServers" with entries that have "disabled" and "autoApprove" *)
@@ -4333,7 +4561,7 @@ VerificationTest[
     ],
     "Cline",
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-Cline@@Tests/InstallMCPServer.wlt:4327,1-4337,2"
+    TestID   -> "GuessClientNameFromJSON-Cline"
 ]
 
 (* Ambiguous: standard mcpServers with only command/args/env -> None *)
@@ -4346,7 +4574,7 @@ VerificationTest[
     ],
     None,
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-Ambiguous@@Tests/InstallMCPServer.wlt:4340,1-4350,2"
+    TestID   -> "GuessClientNameFromJSON-Ambiguous"
 ]
 
 (* Empty JSON -> None *)
@@ -4359,7 +4587,7 @@ VerificationTest[
     ],
     None,
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-EmptyJSON@@Tests/InstallMCPServer.wlt:4353,1-4363,2"
+    TestID   -> "GuessClientNameFromJSON-EmptyJSON"
 ]
 
 (* Non-existent file -> None *)
@@ -4368,7 +4596,7 @@ VerificationTest[
         FileNameJoin @ { $TemporaryDirectory, "nonexistent_" <> CreateUUID[] <> ".json" },
     None,
     SameTest -> Equal,
-    TestID   -> "GuessClientNameFromJSON-NonExistentFile@@Tests/InstallMCPServer.wlt:4366,1-4372,2"
+    TestID   -> "GuessClientNameFromJSON-NonExistentFile"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4380,7 +4608,7 @@ VerificationTest[
     ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-ClaudeDesktop@@Tests/InstallMCPServer.wlt:4377,1-4384,2"
+    TestID   -> "ConfigKeyPath-ClaudeDesktop"
 ]
 
 VerificationTest[
@@ -4389,7 +4617,7 @@ VerificationTest[
     ],
     { "servers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-VSCode@@Tests/InstallMCPServer.wlt:4386,1-4393,2"
+    TestID   -> "ConfigKeyPath-VSCode"
 ]
 
 (* VS Code with mcp.json file: uses new key path *)
@@ -4400,7 +4628,7 @@ VerificationTest[
     ],
     { "servers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-VSCode-MCPJson@@Tests/InstallMCPServer.wlt:4396,1-4404,2"
+    TestID   -> "ConfigKeyPath-VSCode-MCPJson"
 ]
 
 (* VS Code with legacy settings.json: uses old nested key path *)
@@ -4411,7 +4639,7 @@ VerificationTest[
     ],
     { "mcp", "servers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-VSCode-LegacySettings@@Tests/InstallMCPServer.wlt:4407,1-4415,2"
+    TestID   -> "ConfigKeyPath-VSCode-LegacySettings"
 ]
 
 VerificationTest[
@@ -4420,7 +4648,7 @@ VerificationTest[
     ],
     { "context_servers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-Zed@@Tests/InstallMCPServer.wlt:4417,1-4424,2"
+    TestID   -> "ConfigKeyPath-Zed"
 ]
 
 VerificationTest[
@@ -4429,14 +4657,14 @@ VerificationTest[
     ],
     { "mcp" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-OpenCode@@Tests/InstallMCPServer.wlt:4426,1-4433,2"
+    TestID   -> "ConfigKeyPath-OpenCode"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`configKeyPath[ "UnknownClient" ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-UnknownFallback@@Tests/InstallMCPServer.wlt:4435,1-4440,2"
+    TestID   -> "ConfigKeyPath-UnknownFallback"
 ]
 
 VerificationTest[
@@ -4445,7 +4673,7 @@ VerificationTest[
     ],
     { "mcpServers" },
     SameTest -> Equal,
-    TestID   -> "ConfigKeyPath-NoneFallback@@Tests/InstallMCPServer.wlt:4442,1-4449,2"
+    TestID   -> "ConfigKeyPath-NoneFallback"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4455,21 +4683,21 @@ VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`emptyConfigForPath @ { "mcpServers" },
     <| "mcpServers" -> <| |> |>,
     SameTest -> Equal,
-    TestID   -> "EmptyConfigForPath-SingleKey@@Tests/InstallMCPServer.wlt:4454,1-4459,2"
+    TestID   -> "EmptyConfigForPath-SingleKey"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`emptyConfigForPath @ { "mcp", "servers" },
     <| "mcp" -> <| "servers" -> <| |> |> |>,
     SameTest -> Equal,
-    TestID   -> "EmptyConfigForPath-NestedKeys@@Tests/InstallMCPServer.wlt:4461,1-4466,2"
+    TestID   -> "EmptyConfigForPath-NestedKeys"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`emptyConfigForPath @ { },
     <| |>,
     SameTest -> Equal,
-    TestID   -> "EmptyConfigForPath-EmptyPath@@Tests/InstallMCPServer.wlt:4468,1-4473,2"
+    TestID   -> "EmptyConfigForPath-EmptyPath"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4479,7 +4707,7 @@ VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`ensureNestedKey[ <| "other" -> 1 |>, { "mcpServers" } ],
     <| "other" -> 1, "mcpServers" -> <| |> |>,
     SameTest -> Equal,
-    TestID   -> "EnsureNestedKey-AddMissing@@Tests/InstallMCPServer.wlt:4478,1-4483,2"
+    TestID   -> "EnsureNestedKey-AddMissing"
 ]
 
 VerificationTest[
@@ -4489,7 +4717,7 @@ VerificationTest[
     ],
     <| "mcpServers" -> <| "existing" -> "data" |> |>,
     SameTest -> Equal,
-    TestID   -> "EnsureNestedKey-PreserveExisting@@Tests/InstallMCPServer.wlt:4485,1-4493,2"
+    TestID   -> "EnsureNestedKey-PreserveExisting"
 ]
 
 VerificationTest[
@@ -4499,7 +4727,7 @@ VerificationTest[
     ],
     <| "theme" -> "dark", "mcp" -> <| "servers" -> <| |> |> |>,
     SameTest -> Equal,
-    TestID   -> "EnsureNestedKey-DeepNesting@@Tests/InstallMCPServer.wlt:4495,1-4503,2"
+    TestID   -> "EnsureNestedKey-DeepNesting"
 ]
 
 VerificationTest[
@@ -4509,14 +4737,14 @@ VerificationTest[
     ],
     <| "mcp" -> <| "existing" -> 1, "servers" -> <| |> |> |>,
     SameTest -> Equal,
-    TestID   -> "EnsureNestedKey-PartiallyExisting@@Tests/InstallMCPServer.wlt:4505,1-4513,2"
+    TestID   -> "EnsureNestedKey-PartiallyExisting"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`ensureNestedKey[ "notAssoc", { "mcpServers" } ],
     <| "mcpServers" -> <| |> |>,
     SameTest -> Equal,
-    TestID   -> "EnsureNestedKey-NonAssocInput@@Tests/InstallMCPServer.wlt:4515,1-4520,2"
+    TestID   -> "EnsureNestedKey-NonAssocInput"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4526,28 +4754,28 @@ VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`serverConverter[ "OpenCode" ],
     Wolfram`AgentTools`SupportedClients`Private`convertToOpenCodeFormat,
     SameTest -> SameQ,
-    TestID   -> "ServerConverter-OpenCode@@Tests/InstallMCPServer.wlt:4525,1-4530,2"
+    TestID   -> "ServerConverter-OpenCode"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`serverConverter[ "CopilotCLI" ],
     Wolfram`AgentTools`SupportedClients`Private`convertToCopilotCLIFormat,
     SameTest -> SameQ,
-    TestID   -> "ServerConverter-CopilotCLI@@Tests/InstallMCPServer.wlt:4532,1-4537,2"
+    TestID   -> "ServerConverter-CopilotCLI"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`serverConverter[ "Cline" ],
     Wolfram`AgentTools`SupportedClients`Private`convertToClineFormat,
     SameTest -> SameQ,
-    TestID   -> "ServerConverter-Cline@@Tests/InstallMCPServer.wlt:4539,1-4544,2"
+    TestID   -> "ServerConverter-Cline"
 ]
 
 VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`serverConverter[ "ClaudeDesktop" ],
     Identity,
     SameTest -> SameQ,
-    TestID   -> "ServerConverter-Default@@Tests/InstallMCPServer.wlt:4546,1-4551,2"
+    TestID   -> "ServerConverter-Default"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4559,7 +4787,7 @@ VerificationTest[
     ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "ResolveMCPServerName-BuiltInServer@@Tests/InstallMCPServer.wlt:4556,1-4563,2"
+    TestID   -> "ResolveMCPServerName-BuiltInServer"
 ]
 
 VerificationTest[
@@ -4568,7 +4796,7 @@ VerificationTest[
     ],
     "CustomKey",
     SameTest -> Equal,
-    TestID   -> "ResolveMCPServerName-OptionOverride@@Tests/InstallMCPServer.wlt:4565,1-4572,2"
+    TestID   -> "ResolveMCPServerName-OptionOverride"
 ]
 
 VerificationTest[
@@ -4577,7 +4805,7 @@ VerificationTest[
     ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "ResolveMCPServerName-WolframServer@@Tests/InstallMCPServer.wlt:4574,1-4581,2"
+    TestID   -> "ResolveMCPServerName-WolframServer"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4595,7 +4823,7 @@ VerificationTest[
     $mockPaclet[ "Name" ],
     "MockMCPPacletTest",
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-MockPacletSetup@@Tests/InstallMCPServer.wlt:4592,1-4599,2"
+    TestID   -> "InstallPacletServer-MockPacletSetup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4605,7 +4833,7 @@ VerificationTest[
     MCPServerObject[ "MockMCPPacletTest/TestServer" ][ "MCPServerName" ],
     "TestServer",
     SameTest -> Equal,
-    TestID   -> "MCPServerName-PacletServerProperty@@Tests/InstallMCPServer.wlt:4604,1-4609,2"
+    TestID   -> "MCPServerName-PacletServerProperty"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4617,7 +4845,7 @@ VerificationTest[
     ],
     "TestServer",
     SameTest -> Equal,
-    TestID   -> "ResolveMCPServerName-PacletServerShortName@@Tests/InstallMCPServer.wlt:4614,1-4621,2"
+    TestID   -> "ResolveMCPServerName-PacletServerShortName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4627,7 +4855,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`ensurePacletForInstall[ "MockMCPPacletTest/TestServer" ],
     _PacletObject,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-EnsurePacletAlreadyInstalled@@Tests/InstallMCPServer.wlt:4626,1-4631,2"
+    TestID   -> "InstallPacletServer-EnsurePacletAlreadyInstalled"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4639,7 +4867,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-EnsurePacletThreeSegment@@Tests/InstallMCPServer.wlt:4636,1-4643,2"
+    TestID   -> "InstallPacletServer-EnsurePacletThreeSegment"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4650,7 +4878,7 @@ VerificationTest[
     $pacletInstallResult = InstallMCPServer[ $pacletConfigFile, "MockMCPPacletTest/TestServer", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-Install@@Tests/InstallMCPServer.wlt:4648,1-4654,2"
+    TestID   -> "InstallPacletServer-Install"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4660,7 +4888,7 @@ VerificationTest[
     FileExistsQ @ $pacletConfigFile,
     True,
     SameTest -> Equal,
-    TestID   -> "InstallPacletServer-ConfigFileExists@@Tests/InstallMCPServer.wlt:4659,1-4664,2"
+    TestID   -> "InstallPacletServer-ConfigFileExists"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4671,7 +4899,7 @@ VerificationTest[
     KeyExistsQ[ $pacletConfigJSON[ "mcpServers" ], "TestServer" ],
     True,
     SameTest -> Equal,
-    TestID   -> "InstallPacletServer-ConfigHasServerName@@Tests/InstallMCPServer.wlt:4669,1-4675,2"
+    TestID   -> "InstallPacletServer-ConfigHasServerName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4681,7 +4909,7 @@ VerificationTest[
     $pacletConfigJSON[ "mcpServers", "TestServer", "env", "MCP_SERVER_NAME" ],
     "MockMCPPacletTest/TestServer",
     SameTest -> Equal,
-    TestID   -> "InstallPacletServer-ConfigEnvServerName@@Tests/InstallMCPServer.wlt:4680,1-4685,2"
+    TestID   -> "InstallPacletServer-ConfigEnvServerName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4691,7 +4919,7 @@ VerificationTest[
     UninstallMCPServer[ $pacletConfigFile, MCPServerObject[ "MockMCPPacletTest/TestServer" ] ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-Uninstall@@Tests/InstallMCPServer.wlt:4690,1-4695,2"
+    TestID   -> "InstallPacletServer-Uninstall"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4702,7 +4930,7 @@ VerificationTest[
     KeyExistsQ[ updatedJSON[ "mcpServers" ], "TestServer" ],
     False,
     SameTest -> Equal,
-    TestID   -> "InstallPacletServer-VerifyUninstall@@Tests/InstallMCPServer.wlt:4700,1-4706,2"
+    TestID   -> "InstallPacletServer-VerifyUninstall"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4713,7 +4941,7 @@ VerificationTest[
     $pacletInstallResult2[ "MCPServerObject" ],
     _MCPServerObject? MCPServerObjectQ,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-ResultHasMCPServerObject@@Tests/InstallMCPServer.wlt:4711,1-4717,2"
+    TestID   -> "InstallPacletServer-ResultHasMCPServerObject"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4724,7 +4952,7 @@ VerificationTest[
     Wolfram`AgentTools`InstallMCPServer`Private`validatePacletServerDefinitions @ obj,
     Null,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-ValidateDefinitionsValid@@Tests/InstallMCPServer.wlt:4722,1-4728,2"
+    TestID   -> "InstallPacletServer-ValidateDefinitionsValid"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4740,7 +4968,7 @@ VerificationTest[
     result,
     Null,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-ValidateDefinitionsNoOp@@Tests/InstallMCPServer.wlt:4733,1-4744,2"
+    TestID   -> "InstallPacletServer-ValidateDefinitionsNoOp"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4760,7 +4988,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-ValidateToolError@@Tests/InstallMCPServer.wlt:4749,1-4764,2"
+    TestID   -> "InstallPacletServer-ValidateToolError"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4780,7 +5008,7 @@ VerificationTest[
     _Failure,
     { AgentTools::PacletNotInstalled },
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-ValidatePromptError@@Tests/InstallMCPServer.wlt:4769,1-4784,2"
+    TestID   -> "InstallPacletServer-ValidatePromptError"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4791,7 +5019,7 @@ VerificationTest[
     Wolfram`AgentTools`Common`clearPacletDefinitionCache[ ],
     <| |>,
     SameTest -> MatchQ,
-    TestID   -> "InstallPacletServer-Cleanup@@Tests/InstallMCPServer.wlt:4789,1-4795,2"
+    TestID   -> "InstallPacletServer-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4806,7 +5034,7 @@ VerificationTest[
     InstallMCPServer[ mcpNameConfigFile, "WolframLanguage", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-BuiltInUsesWolframKey-Install@@Tests/InstallMCPServer.wlt:4804,1-4810,2"
+    TestID   -> "MCPServerName-BuiltInUsesWolframKey-Install"
 ]
 
 VerificationTest[
@@ -4815,7 +5043,7 @@ VerificationTest[
     ! KeyExistsQ[ jsonContent[ "mcpServers" ], "WolframLanguage" ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-BuiltInUsesWolframKey-Verify@@Tests/InstallMCPServer.wlt:4812,1-4819,2"
+    TestID   -> "MCPServerName-BuiltInUsesWolframKey-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4825,7 +5053,7 @@ VerificationTest[
     InstallMCPServer[ mcpNameConfigFile, "WolframAlpha", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-SecondBuiltInOverwrites-Install@@Tests/InstallMCPServer.wlt:4824,1-4829,2"
+    TestID   -> "MCPServerName-SecondBuiltInOverwrites-Install"
 ]
 
 VerificationTest[
@@ -4834,7 +5062,7 @@ VerificationTest[
     KeyExistsQ[ jsonContent[ "mcpServers" ], "Wolfram" ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-SecondBuiltInOverwrites-Verify@@Tests/InstallMCPServer.wlt:4831,1-4838,2"
+    TestID   -> "MCPServerName-SecondBuiltInOverwrites-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4844,7 +5072,7 @@ VerificationTest[
     UninstallMCPServer[ mcpNameConfigFile, "WolframAlpha" ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-UninstallBuiltIn@@Tests/InstallMCPServer.wlt:4843,1-4848,2"
+    TestID   -> "MCPServerName-UninstallBuiltIn"
 ]
 
 VerificationTest[
@@ -4852,7 +5080,7 @@ VerificationTest[
     ! KeyExistsQ[ jsonContent[ "mcpServers" ], "Wolfram" ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-UninstallBuiltIn-Verify@@Tests/InstallMCPServer.wlt:4850,1-4856,2"
+    TestID   -> "MCPServerName-UninstallBuiltIn-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4867,7 +5095,7 @@ VerificationTest[
     InstallMCPServer[ mcpNameConfigFile, mcpNameCustomServer, "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-CustomServerUsesName-Install@@Tests/InstallMCPServer.wlt:4861,1-4871,2"
+    TestID   -> "MCPServerName-CustomServerUsesName-Install"
 ]
 
 VerificationTest[
@@ -4875,7 +5103,7 @@ VerificationTest[
     KeyExistsQ[ jsonContent[ "mcpServers" ], mcpNameCustomName ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-CustomServerUsesName-Verify@@Tests/InstallMCPServer.wlt:4873,1-4879,2"
+    TestID   -> "MCPServerName-CustomServerUsesName-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4885,7 +5113,7 @@ VerificationTest[
     InstallMCPServer[ mcpNameConfigFile, "WolframLanguage", "MCPServerName" -> "WolframDev", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-OptionOverride-Install@@Tests/InstallMCPServer.wlt:4884,1-4889,2"
+    TestID   -> "MCPServerName-OptionOverride-Install"
 ]
 
 VerificationTest[
@@ -4893,7 +5121,7 @@ VerificationTest[
     KeyExistsQ[ jsonContent[ "mcpServers" ], "WolframDev" ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-OptionOverride-Verify@@Tests/InstallMCPServer.wlt:4891,1-4897,2"
+    TestID   -> "MCPServerName-OptionOverride-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4905,7 +5133,7 @@ VerificationTest[
     InstallMCPServer[ mcpNameConfigFile2, "WolframLanguage", "MCPServerName" -> "WolframDev2", "VerifyLLMKit" -> False ],
     _Success,
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-TwoBuiltInWithOverrides-Install@@Tests/InstallMCPServer.wlt:4902,1-4909,2"
+    TestID   -> "MCPServerName-TwoBuiltInWithOverrides-Install"
 ]
 
 VerificationTest[
@@ -4914,7 +5142,7 @@ VerificationTest[
     KeyExistsQ[ jsonContent[ "mcpServers" ], "WolframDev2" ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-TwoBuiltInWithOverrides-Verify@@Tests/InstallMCPServer.wlt:4911,1-4918,2"
+    TestID   -> "MCPServerName-TwoBuiltInWithOverrides-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4927,7 +5155,7 @@ VerificationTest[
     MemberQ[ wolframInstalls, KeyValuePattern[ "ConfigurationFile" -> mcpNameConfigFile3 ] ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-StaleRecordClearing-Setup@@Tests/InstallMCPServer.wlt:4923,1-4931,2"
+    TestID   -> "MCPServerName-StaleRecordClearing-Setup"
 ]
 
 VerificationTest[
@@ -4939,7 +5167,7 @@ VerificationTest[
     MemberQ[ wlInstalls, KeyValuePattern[ "ConfigurationFile" -> mcpNameConfigFile3 ] ],
     True,
     SameTest -> Equal,
-    TestID   -> "MCPServerName-StaleRecordClearing-Verify@@Tests/InstallMCPServer.wlt:4933,1-4943,2"
+    TestID   -> "MCPServerName-StaleRecordClearing-Verify"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4953,7 +5181,7 @@ VerificationTest[
     cleanupTestFiles[ { mcpNameConfigFile, mcpNameConfigFile2, mcpNameConfigFile3 } ],
     { Null.. },
     SameTest -> MatchQ,
-    TestID   -> "MCPServerName-Cleanup@@Tests/InstallMCPServer.wlt:4948,1-4957,2"
+    TestID   -> "MCPServerName-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -4968,28 +5196,28 @@ VerificationTest[
     defaultToolsetForTarget[ "ClaudeCode" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-ClaudeCode@@Tests/InstallMCPServer.wlt:4966,1-4972,2"
+    TestID   -> "DefaultToolsetForTarget-ClaudeCode"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ "ClaudeDesktop" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-ClaudeDesktop@@Tests/InstallMCPServer.wlt:4974,1-4979,2"
+    TestID   -> "DefaultToolsetForTarget-ClaudeDesktop"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ "Goose" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Goose@@Tests/InstallMCPServer.wlt:4981,1-4986,2"
+    TestID   -> "DefaultToolsetForTarget-Goose"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ "Cursor" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Cursor@@Tests/InstallMCPServer.wlt:4988,1-4993,2"
+    TestID   -> "DefaultToolsetForTarget-Cursor"
 ]
 
 (* Junie is a coding agent (covers JetBrains IDE plugin and Junie CLI), so it defaults to WolframLanguage *)
@@ -4997,7 +5225,7 @@ VerificationTest[
     defaultToolsetForTarget[ "Junie" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Junie@@Tests/InstallMCPServer.wlt:4996,1-5001,2"
+    TestID   -> "DefaultToolsetForTarget-Junie"
 ]
 
 (* Junie alias resolves to the canonical client's default *)
@@ -5005,7 +5233,7 @@ VerificationTest[
     defaultToolsetForTarget[ "JetBrainsJunie" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Alias-JetBrainsJunie@@Tests/InstallMCPServer.wlt:5004,1-5009,2"
+    TestID   -> "DefaultToolsetForTarget-Alias-JetBrainsJunie"
 ]
 
 (* {Junie, dir} project-install form *)
@@ -5013,7 +5241,7 @@ VerificationTest[
     defaultToolsetForTarget[ { "Junie", "/some/dir" } ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-NameDir-Junie@@Tests/InstallMCPServer.wlt:5012,1-5017,2"
+    TestID   -> "DefaultToolsetForTarget-NameDir-Junie"
 ]
 
 (* Aliases resolve to their canonical client's default *)
@@ -5021,14 +5249,14 @@ VerificationTest[
     defaultToolsetForTarget[ "Claude" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Alias-Claude@@Tests/InstallMCPServer.wlt:5020,1-5025,2"
+    TestID   -> "DefaultToolsetForTarget-Alias-Claude"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ "VSCode" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Alias-VSCode@@Tests/InstallMCPServer.wlt:5027,1-5032,2"
+    TestID   -> "DefaultToolsetForTarget-Alias-VSCode"
 ]
 
 (* Unknown client falls back to $defaultMCPServer *)
@@ -5036,7 +5264,7 @@ VerificationTest[
     defaultToolsetForTarget[ "TotallyMadeUpClient" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-Unknown@@Tests/InstallMCPServer.wlt:5035,1-5040,2"
+    TestID   -> "DefaultToolsetForTarget-Unknown"
 ]
 
 (* {name, dir} project-install form dispatches on the name *)
@@ -5044,14 +5272,14 @@ VerificationTest[
     defaultToolsetForTarget[ { "ClaudeCode", "/some/dir" } ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-NameDir-ClaudeCode@@Tests/InstallMCPServer.wlt:5043,1-5048,2"
+    TestID   -> "DefaultToolsetForTarget-NameDir-ClaudeCode"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ { "ClaudeDesktop", "/some/dir" } ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-NameDir-ClaudeDesktop@@Tests/InstallMCPServer.wlt:5050,1-5055,2"
+    TestID   -> "DefaultToolsetForTarget-NameDir-ClaudeDesktop"
 ]
 
 (* File target with no client match falls back *)
@@ -5059,7 +5287,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "C:/this/path/is/not/a/known/client.json" ] ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-Unknown@@Tests/InstallMCPServer.wlt:5058,1-5063,2"
+    TestID   -> "DefaultToolsetForTarget-File-Unknown"
 ]
 
 (* Recognizable File[...] targets resolve via path-based client detection
@@ -5072,7 +5300,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "/some/project/.mcp.json" ] ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-ClaudeCodeProject@@Tests/InstallMCPServer.wlt:5071,1-5076,2"
+    TestID   -> "DefaultToolsetForTarget-File-ClaudeCodeProject"
 ]
 
 (* .vscode/mcp.json -> VisualStudioCode (coding client, "WolframLanguage") *)
@@ -5080,7 +5308,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "/some/project/.vscode/mcp.json" ] ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-VSCodeProject@@Tests/InstallMCPServer.wlt:5079,1-5084,2"
+    TestID   -> "DefaultToolsetForTarget-File-VSCodeProject"
 ]
 
 (* opencode.json -> OpenCode (coding client, "WolframLanguage") *)
@@ -5088,7 +5316,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "/some/project/opencode.json" ] ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-OpenCodeProject@@Tests/InstallMCPServer.wlt:5087,1-5092,2"
+    TestID   -> "DefaultToolsetForTarget-File-OpenCodeProject"
 ]
 
 (* Non-target argument falls back *)
@@ -5096,7 +5324,7 @@ VerificationTest[
     defaultToolsetForTarget[ 42 ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-NonTarget@@Tests/InstallMCPServer.wlt:5095,1-5100,2"
+    TestID   -> "DefaultToolsetForTarget-NonTarget"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5108,14 +5336,14 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "C:/this/path/is/not/a/known/client.json" ], "Cline" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-AppName-Cline@@Tests/InstallMCPServer.wlt:5107,1-5112,2"
+    TestID   -> "DefaultToolsetForTarget-File-AppName-Cline"
 ]
 
 VerificationTest[
     defaultToolsetForTarget[ File[ "C:/this/path/is/not/a/known/client.json" ], "ClaudeDesktop" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-AppName-ClaudeDesktop@@Tests/InstallMCPServer.wlt:5114,1-5119,2"
+    TestID   -> "DefaultToolsetForTarget-File-AppName-ClaudeDesktop"
 ]
 
 (* Aliases route through toInstallName, so an alias picks up the canonical client's default *)
@@ -5123,7 +5351,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "C:/this/path/is/not/a/known/client.json" ], "VSCode" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-AppName-Alias@@Tests/InstallMCPServer.wlt:5122,1-5127,2"
+    TestID   -> "DefaultToolsetForTarget-File-AppName-Alias"
 ]
 
 (* Automatic in the 2-arg form falls back to the existing target-based resolution *)
@@ -5131,7 +5359,7 @@ VerificationTest[
     defaultToolsetForTarget[ File[ "C:/this/path/is/not/a/known/client.json" ], Automatic ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-File-AppName-Automatic@@Tests/InstallMCPServer.wlt:5130,1-5135,2"
+    TestID   -> "DefaultToolsetForTarget-File-AppName-Automatic"
 ]
 
 (* String target is also overridden by an explicit ApplicationName *)
@@ -5139,7 +5367,7 @@ VerificationTest[
     defaultToolsetForTarget[ "ClaudeCode", "ClaudeDesktop" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DefaultToolsetForTarget-StringTarget-AppName@@Tests/InstallMCPServer.wlt:5138,1-5143,2"
+    TestID   -> "DefaultToolsetForTarget-StringTarget-AppName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5155,7 +5383,7 @@ VerificationTest[
     autoInstallResultAuto[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Automatic-ClaudeCode@@Tests/InstallMCPServer.wlt:5148,1-5159,2"
+    TestID   -> "InstallMCPServer-Automatic-ClaudeCode"
 ]
 
 (* 1-arg form should give the same result as Automatic *)
@@ -5169,7 +5397,7 @@ VerificationTest[
     autoInstallResult1Arg[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-1Arg-ClaudeCode@@Tests/InstallMCPServer.wlt:5162,1-5173,2"
+    TestID   -> "InstallMCPServer-1Arg-ClaudeCode"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5188,7 +5416,7 @@ VerificationTest[
     autoInstallResultFileApp[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Automatic-File-AppName-Cline@@Tests/InstallMCPServer.wlt:5180,1-5192,2"
+    TestID   -> "InstallMCPServer-Automatic-File-AppName-Cline"
 ]
 
 VerificationTest[
@@ -5203,7 +5431,7 @@ VerificationTest[
     autoInstallResultFileChat[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Automatic-File-AppName-ClaudeDesktop@@Tests/InstallMCPServer.wlt:5194,1-5207,2"
+    TestID   -> "InstallMCPServer-Automatic-File-AppName-ClaudeDesktop"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5226,7 +5454,7 @@ VerificationTest[
     autoInstallResultFileClaudeCode[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Automatic-File-ClaudeCodeProject@@Tests/InstallMCPServer.wlt:5218,1-5230,2"
+    TestID   -> "InstallMCPServer-Automatic-File-ClaudeCodeProject"
 ]
 
 (* .vscode/mcp.json -> VisualStudioCode -> "WolframLanguage" *)
@@ -5243,7 +5471,7 @@ VerificationTest[
     autoInstallResultFileVSCode[[ 2 ]][ "MCPServerObject" ][ "Name" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "InstallMCPServer-Automatic-File-VSCodeProject@@Tests/InstallMCPServer.wlt:5233,1-5247,2"
+    TestID   -> "InstallMCPServer-Automatic-File-VSCodeProject"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5264,7 +5492,7 @@ VerificationTest[
     ],
     { },
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-DefaultToolset-Coverage@@Tests/InstallMCPServer.wlt:5255,1-5268,2"
+    TestID   -> "SupportedMCPClients-DefaultToolset-Coverage"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -5276,7 +5504,375 @@ VerificationTest[
     cleanupTestFiles @ autoCustomFile;
     True,
     True,
-    TestID -> "Automatic-Cleanup@@Tests/InstallMCPServer.wlt:5273,1-5280,2"
+    TestID -> "Automatic-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Configuration Keys*)
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Setup*)
+VerificationTest[
+    PacletDirectoryLoad @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletTest" };
+    PacletDirectoryLoad @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletConfigKey" };
+    configKey      = Wolfram`AgentTools`Common`mcpServerConfigKey;
+    localConfigKey = Wolfram`AgentTools`Common`localMCPServerConfigKey;
+    PacletObject[ "MockMCPPacletConfigKey" ][ "Name" ],
+    "MockMCPPacletConfigKey",
+    SameTest -> Equal,
+    TestID   -> "ConfigKey-Setup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*mcpServerConfigKey*)
+
+(* Every built-in server shares the "Wolfram" key *)
+VerificationTest[
+    DeleteDuplicates[ configKey[ #, Automatic ] & /@ Values @ $DefaultMCPServers ],
+    { "Wolfram" },
+    SameTest -> Equal,
+    TestID   -> "MCPServerConfigKey-BuiltIn"
+]
+
+VerificationTest[
+    configKey[ MCPServerObject[ "WolframLanguage" ], "CustomKey" ],
+    "CustomKey",
+    SameTest -> Equal,
+    TestID   -> "MCPServerConfigKey-OptionString"
+]
+
+(* Anything other than a string falls back to the server's own key *)
+VerificationTest[
+    configKey[ MCPServerObject[ "WolframLanguage" ], # ] & /@ { Automatic, None, 123 },
+    { "Wolfram", "Wolfram", "Wolfram" },
+    SameTest -> Equal,
+    TestID   -> "MCPServerConfigKey-OptionNotString"
+]
+
+VerificationTest[
+    {
+        configKey[ MCPServerObject[ "MockMCPPacletTest/TestServer" ], Automatic ],
+        configKey[ MCPServerObject[ "MockMCPPacletConfigKey/KeyServer" ], Automatic ]
+    },
+    { "TestServer", "CustomConfigKey" },
+    SameTest -> Equal,
+    TestID   -> "MCPServerConfigKey-PacletServers"
+]
+
+(* A user server without an "MCPServerName" uses its name *)
+VerificationTest[
+    withTemporaryRoot @ configKey[
+        CreateMCPServer[
+            "ConfigKeyTestServer",
+            LLMConfiguration @ <| "Tools" -> { LLMTool[ "Doubler", { "x" -> "Number" }, 2 * #x & ] } |>
+        ],
+        Automatic
+    ],
+    "ConfigKeyTestServer",
+    SameTest -> Equal,
+    TestID   -> "MCPServerConfigKey-UserServer"
+]
+
+(* resolveMCPServerName reads the "MCPServerName" option through mcpServerConfigKey *)
+VerificationTest[
+    Block[ { Wolfram`AgentTools`InstallMCPServer`Private`$installMCPServerName = Automatic },
+        Wolfram`AgentTools`InstallMCPServer`Private`resolveMCPServerName @ MCPServerObject[
+            "MockMCPPacletConfigKey/KeyServer"
+        ]
+    ],
+    "CustomConfigKey",
+    SameTest -> Equal,
+    TestID   -> "ResolveMCPServerName-CustomPacletKey"
+]
+
+(* Installing a paclet server with a custom "MCPServerName" writes that key, and uninstalling removes it *)
+VerificationTest[
+    Module[ { file, installed, uninstalled },
+        file = testConfigFile[ ];
+        installed = InstallMCPServer[ file, "MockMCPPacletConfigKey/KeyServer", "VerifyLLMKit" -> False ];
+        installed = { installed, Keys @ Developer`ReadRawJSONFile[ First @ file ][ "mcpServers" ] };
+        uninstalled = UninstallMCPServer[ file, "MockMCPPacletConfigKey/KeyServer" ];
+        uninstalled = { uninstalled, Keys @ Developer`ReadRawJSONFile[ First @ file ][ "mcpServers" ] };
+        cleanupTestFiles @ file;
+        { installed, uninstalled }
+    ],
+    { { _Success, { "CustomConfigKey" } }, { _Success, { } } },
+    SameTest -> MatchQ,
+    TestID   -> "InstallMCPServer-CustomPacletConfigKey"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*localMCPServerConfigKey*)
+VerificationTest[
+    localConfigKey[ "WolframLanguage", <| "MCPServerName" -> "CustomKey" |> ],
+    "CustomKey",
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-OptionString"
+]
+
+VerificationTest[
+    withTemporaryRoot @ {
+        localConfigKey[ "WolframLanguage", <| "MCPServerName" -> Automatic |> ],
+        localConfigKey[ "WolframLanguage", <| "ToolOptions" -> <| |> |> ]
+    },
+    { "Wolfram", "Wolfram" },
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-OptionNotString"
+]
+
+VerificationTest[
+    withTemporaryRoot @ AssociationMap[ localConfigKey[ #, <| |> ] &, Keys @ $DefaultMCPServers ],
+    _Association? (AllTrue[ #, # === "Wolfram" & ] &),
+    SameTest -> MatchQ,
+    TestID   -> "LocalMCPServerConfigKey-BuiltIn"
+]
+
+VerificationTest[
+    withTemporaryRoot @ Module[ { name },
+        name = "LocalConfigKeyTestServer";
+        CreateMCPServer[
+            name,
+            LLMConfiguration @ <| "Tools" -> { LLMTool[ "Doubler", { "x" -> "Number" }, 2 * #x & ] } |>
+        ];
+        localConfigKey[ name, <| |> ]
+    ],
+    "LocalConfigKeyTestServer",
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-UserServer"
+]
+
+(* User server metadata is read directly: its "MCPServerName" wins, and a user server shadows a built-in server of the
+   same name (as in MCPServerObject[ name ]) *)
+VerificationTest[
+    withTemporaryRoot @ (
+        Wolfram`AgentTools`Common`writeWXFFile[
+            Wolfram`AgentTools`Common`mcpServerFile[ "ManualServer" ],
+            <| "Name" -> "ManualServer", "MCPServerName" -> "ManualKey" |>
+        ];
+        Wolfram`AgentTools`Common`writeWXFFile[
+            Wolfram`AgentTools`Common`mcpServerFile[ "WolframLanguage" ],
+            <| "Name" -> "WolframLanguage" |>
+        ];
+        { localConfigKey[ "ManualServer", <| |> ], localConfigKey[ "WolframLanguage", <| |> ] }
+    ),
+    { "ManualKey", "WolframLanguage" },
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-UserServerMetadata"
+]
+
+VerificationTest[
+    {
+        localConfigKey[ "MockMCPPacletTest/TestServer", <| |> ],
+        localConfigKey[ "MockMCPPacletConfigKey/KeyServer", <| |> ],
+        (* Not declared by the installed paclet: falls back to the item name without failing *)
+        localConfigKey[ "MockMCPPacletConfigKey/NotAServer", <| |> ]
+    },
+    { "TestServer", "CustomConfigKey", "NotAServer" },
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-InstalledPacletServers"
+]
+
+(* Uninstalled paclets are never looked up remotely or installed *)
+VerificationTest[
+    Module[ { calls = 0, keys },
+        keys = Block[
+            {
+                PacletFindRemote = Function[ calls++; { } ],
+                PacletInstall    = Function[ calls++; $Failed ]
+            },
+            {
+                localConfigKey[ "NotInstalledPublisher/NotInstalledPaclet/SomeServer", <| |> ],
+                localConfigKey[ "NotInstalledPaclet/OtherServer", <| |> ]
+            }
+        ];
+        { keys, calls }
+    ],
+    { { "SomeServer", "OtherServer" }, 0 },
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-UninstalledPaclet-NoNetwork"
+]
+
+VerificationTest[
+    withTemporaryRoot @ { localConfigKey[ "SomeUnknownServer", <| |> ], localConfigKey[ "a/b/c/d", <| |> ] },
+    { "SomeUnknownServer", "d" },
+    SameTest -> Equal,
+    TestID   -> "LocalMCPServerConfigKey-Unknown"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*preflightMCPServerInstall*)
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Setup*)
+VerificationTest[
+    preflight = Wolfram`AgentTools`Common`preflightMCPServerInstall;
+    createPreflightServer[ ] := CreateMCPServer[
+        "PreflightTestServer",
+        LLMConfiguration @ <| "Tools" -> { LLMTool[ "Doubler", { "x" -> "Number" }, 2 * #x & ] } |>
+    ];
+    rootFiles[ ] := Sort @ FileNames[ All, Wolfram`AgentTools`Common`$rootPath, Infinity ];
+    Head @ preflight,
+    Symbol,
+    SameTest -> Equal,
+    TestID   -> "PreflightMCPServerInstall-Setup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Valid options write nothing*)
+VerificationTest[
+    withTemporaryRoot @ Module[ { server, before, result },
+        server = createPreflightServer[ ];
+        before = rootFiles[ ];
+        result = preflight[
+            server,
+            "ApplicationName"      -> "ClaudeCode",
+            "CommandLineArguments" -> { "-noinit" },
+            "DevelopmentMode"      -> DirectoryName[ $TestFileName, 2 ],
+            "MCPServerName"        -> "CustomKey",
+            "SubmitUsageData"      -> False,
+            "ToolOptions"          -> <| "Doubler" -> <| |> |>,
+            "VerifyLLMKit"         -> False,
+            "WolframCommand"       -> "/opt/wolfram/bin/wolfram",
+            OverwriteTarget        -> True (* not an InstallMCPServer option: ignored *)
+        ];
+        { result, rootFiles[ ] === before }
+    ],
+    { Null, True },
+    SameTest -> Equal,
+    TestID   -> "PreflightMCPServerInstall-ValidOptions-NoWrites"
+]
+
+VerificationTest[
+    withTemporaryRoot @ { preflight[ createPreflightServer[ ], "VerifyLLMKit" -> False ], rootFiles[ ] },
+    { Null, { ___String? (StringEndsQ[ "PreflightTestServer" | "Metadata.wxf" | "Servers" ]) } },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-NoInstallationRecord"
+]
+
+VerificationTest[
+    preflight[ MCPServerObject[ "MockMCPPacletConfigKey/KeyServer" ], "VerifyLLMKit" -> False ],
+    Null,
+    SameTest -> Equal,
+    TestID   -> "PreflightMCPServerInstall-PacletServer"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Invalid options fail*)
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[ MCPServerObject[ "Wolfram" ], "SubmitUsageData" -> "yes" ],
+    Failure[ "AgentTools::InvalidSubmitUsageData", _ ],
+    { AgentTools::InvalidSubmitUsageData },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidSubmitUsageData"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[ MCPServerObject[ "Wolfram" ], "WolframCommand" -> 123 ],
+    Failure[ "AgentTools::InvalidWolframCommand", _ ],
+    { AgentTools::InvalidWolframCommand },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidWolframCommand"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[ MCPServerObject[ "Wolfram" ], "CommandLineArguments" -> "-noinit" ],
+    Failure[ "AgentTools::InvalidCommandLineArguments", _ ],
+    { AgentTools::InvalidCommandLineArguments },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidCommandLineArguments"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[ MCPServerObject[ "Wolfram" ], "DevelopmentMode" -> InvalidValue ],
+    Failure[ "AgentTools::InvalidDevelopmentMode", _ ],
+    { AgentTools::InvalidDevelopmentMode },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidDevelopmentMode"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[
+        MCPServerObject[ "Wolfram" ],
+        "DevelopmentMode" -> FileNameJoin @ { $TemporaryDirectory, CreateUUID[ "InvalidPath-" ] }
+    ],
+    Failure[ "AgentTools::DevelopmentModeUnavailable", _ ],
+    { AgentTools::DevelopmentModeUnavailable },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-DevelopmentModeUnavailable"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`Common`catchAlways @ preflight[ MCPServerObject[ "Wolfram" ], "ApplicationName" -> 123 ],
+    Failure[ "AgentTools::InvalidApplicationName", _ ],
+    { AgentTools::InvalidApplicationName },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidApplicationName"
+]
+
+(* Unknown tool options are warnings, as in InstallMCPServer *)
+VerificationTest[
+    withTemporaryRoot @ Wolfram`AgentTools`Common`catchAlways @ preflight[
+        createPreflightServer[ ],
+        "ToolOptions"  -> <| "NotATool" -> <| |> |>,
+        "VerifyLLMKit" -> False
+    ],
+    Null,
+    { AgentTools::UnrecognizedToolOption },
+    SameTest -> Equal,
+    TestID   -> "PreflightMCPServerInstall-UnrecognizedToolOption"
+]
+
+(* Paclet tool definitions are validated *)
+VerificationTest[
+    withTemporaryRoot @ Wolfram`AgentTools`Common`catchAlways @ preflight[
+        CreateMCPServer[ "PreflightBadToolServer", <| "Tools" -> { "NonExistentPaclet/BadTool" } |> ],
+        "VerifyLLMKit" -> False
+    ],
+    Failure[ "AgentTools::PacletNotInstalled", _ ],
+    { AgentTools::PacletNotInstalled },
+    SameTest -> MatchQ,
+    TestID   -> "PreflightMCPServerInstall-InvalidPacletDefinitions"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*LLMKit check honors VerifyLLMKit and EnableLLMKit*)
+VerificationTest[
+    withTemporaryRoot @ Module[ { server, calls = { } },
+        server = createPreflightServer[ ];
+        Block[ { Wolfram`AgentTools`InstallMCPServer`Private`checkLLMKitRequirements },
+            Wolfram`AgentTools`InstallMCPServer`Private`checkLLMKitRequirements[ _ ] := (
+                AppendTo[ calls, Wolfram`AgentTools`InstallMCPServer`Private`$enableLLMKit ];
+                None
+            );
+            preflight[ server, "VerifyLLMKit" -> True ];
+            preflight[ server, "VerifyLLMKit" -> True, "EnableLLMKit" -> False ];
+            preflight[ server, "VerifyLLMKit" -> False ]
+        ];
+        calls
+    ],
+    { Automatic, False },
+    SameTest -> Equal,
+    TestID   -> "PreflightMCPServerInstall-LLMKitCheckOptions"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Cleanup*)
+VerificationTest[
+    PacletDirectoryUnload @ FileNameJoin @ { $testResourceDirectory, "MockMCPPacletConfigKey" };
+    Wolfram`AgentTools`Common`clearPacletDefinitionCache[ ],
+    <| |>,
+    SameTest -> MatchQ,
+    TestID   -> "ConfigKey-Cleanup"
 ]
 
 (* :!CodeAnalysis::EndBlock:: *)

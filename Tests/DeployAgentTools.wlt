@@ -5,14 +5,14 @@ VerificationTest[
     Needs[ "Wolfram`AgentToolsTests`", FileNameJoin @ { DirectoryName @ $TestFileName, "Common.wl" } ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "GetDefinitions@@Tests/DeployAgentTools.wlt:4,1-9,2"
+    TestID   -> "GetDefinitions"
 ]
 
 VerificationTest[
     Needs[ "Wolfram`AgentTools`" ],
     Null,
     SameTest -> MatchQ,
-    TestID   -> "LoadContext@@Tests/DeployAgentTools.wlt:11,1-16,2"
+    TestID   -> "LoadContext"
 ]
 
 (* :!CodeAnalysis::BeginBlock:: *)
@@ -42,7 +42,18 @@ $testDeploymentData := <|
 
 agentToolsDeploymentQ = Wolfram`AgentTools`DeployAgentTools`Private`agentToolsDeploymentQ;
 configFilesEqual = Wolfram`AgentTools`DeployAgentTools`Private`configFilesEqual;
-$deploymentsPath = Wolfram`AgentTools`Common`$deploymentsPath;
+
+(* Tests that deploy, list, or delete run with a temporary AgentTools root (deployment records and the skill registry)
+   and a temporary home directory (client config files and skill directories), so nothing on the machine is touched.
+   The built-in bundles install agent skills wherever the target supports them. *)
+$testRoot = CreateDirectory[ ];
+$testHome = CreateDirectory[ ];
+
+withTestEnvironment // Attributes = { HoldFirst };
+withTestEnvironment[ eval_ ] :=
+    Block[ { Wolfram`AgentTools`Common`$rootPath = $testRoot, $HomeDirectory = $testHome }, eval ];
+
+$deploymentsPath := Wolfram`AgentTools`Common`$deploymentsPath;
 
 (* ::**************************************************************************************************************:: *)
 (* ::Section::Closed:: *)
@@ -55,13 +66,13 @@ VerificationTest[
     dep = AgentToolsDeployment[ $testDeploymentData ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-ValidConstruction@@Tests/DeployAgentTools.wlt:54,1-59,2"
+    TestID   -> "AgentToolsDeployment-ValidConstruction"
 ]
 
 VerificationTest[
     agentToolsDeploymentQ @ dep,
     True,
-    TestID -> "AgentToolsDeployment-ValidQ@@Tests/DeployAgentTools.wlt:61,1-65,2"
+    TestID -> "AgentToolsDeployment-ValidQ"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -72,7 +83,7 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::DeploymentNotFound },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-InvalidUUID@@Tests/DeployAgentTools.wlt:70,1-76,2"
+    TestID   -> "AgentToolsDeployment-InvalidUUID"
 ]
 
 VerificationTest[
@@ -80,7 +91,7 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::InvalidDeploymentData },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-InvalidIncompleteData@@Tests/DeployAgentTools.wlt:78,1-84,2"
+    TestID   -> "AgentToolsDeployment-InvalidIncompleteData"
 ]
 
 VerificationTest[
@@ -88,14 +99,14 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::InvalidDeploymentData },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-InvalidEmptyAssociation@@Tests/DeployAgentTools.wlt:86,1-92,2"
+    TestID   -> "AgentToolsDeployment-InvalidEmptyAssociation"
 ]
 
 VerificationTest[
     Quiet @ agentToolsDeploymentQ @ AgentToolsDeployment[ <||> ],
     False,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-InvalidNotValidQ@@Tests/DeployAgentTools.wlt:94,1-99,2"
+    TestID   -> "AgentToolsDeployment-InvalidNotValidQ"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -109,33 +120,33 @@ VerificationTest[
     dep[ "UUID" ],
     _String,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-UUID@@Tests/DeployAgentTools.wlt:108,1-113,2"
+    TestID   -> "AgentToolsDeployment-Property-UUID"
 ]
 
 VerificationTest[
     dep[ "Timestamp" ],
     _DateObject,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Timestamp@@Tests/DeployAgentTools.wlt:115,1-120,2"
+    TestID   -> "AgentToolsDeployment-Property-Timestamp"
 ]
 
 VerificationTest[
     dep[ "PacletVersion" ],
     "1.8.0",
-    TestID -> "AgentToolsDeployment-Property-PacletVersion@@Tests/DeployAgentTools.wlt:122,1-126,2"
+    TestID -> "AgentToolsDeployment-Property-PacletVersion"
 ]
 
 VerificationTest[
     dep[ "CreatedBy" ],
     "DeployAgentTools",
-    TestID -> "AgentToolsDeployment-Property-CreatedBy@@Tests/DeployAgentTools.wlt:128,1-132,2"
+    TestID -> "AgentToolsDeployment-Property-CreatedBy"
 ]
 
 VerificationTest[
     dep[ "Version" ],
     _Missing,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Version-Missing@@Tests/DeployAgentTools.wlt:134,1-139,2"
+    TestID   -> "AgentToolsDeployment-Property-Version-Missing"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -144,33 +155,33 @@ VerificationTest[
 VerificationTest[
     dep[ "ClientName" ],
     "ClaudeDesktop",
-    TestID -> "AgentToolsDeployment-Property-ClientName@@Tests/DeployAgentTools.wlt:144,1-148,2"
+    TestID -> "AgentToolsDeployment-Property-ClientName"
 ]
 
 VerificationTest[
     dep[ "Target" ],
     "ClaudeDesktop",
-    TestID -> "AgentToolsDeployment-Property-Target@@Tests/DeployAgentTools.wlt:150,1-154,2"
+    TestID -> "AgentToolsDeployment-Property-Target"
 ]
 
 VerificationTest[
     dep[ "Server" ],
     "WolframLanguage",
-    TestID -> "AgentToolsDeployment-Property-Server@@Tests/DeployAgentTools.wlt:156,1-160,2"
+    TestID -> "AgentToolsDeployment-Property-Server"
 ]
 
 (* Legacy-shaped fixture: Toolset falls back through MCP/Server *)
 VerificationTest[
     dep[ "Toolset" ],
     "WolframLanguage",
-    TestID -> "AgentToolsDeployment-Property-Toolset-LegacyFallback@@Tests/DeployAgentTools.wlt:163,1-167,2"
+    TestID -> "AgentToolsDeployment-Property-Toolset-LegacyFallback"
 ]
 
 VerificationTest[
     dep[ "ConfigFile" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-ConfigFile@@Tests/DeployAgentTools.wlt:169,1-174,2"
+    TestID   -> "AgentToolsDeployment-Property-ConfigFile"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -180,25 +191,25 @@ VerificationTest[
     dep[ "MCP" ],
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-MCP@@Tests/DeployAgentTools.wlt:179,1-184,2"
+    TestID   -> "AgentToolsDeployment-Property-MCP"
 ]
 
 VerificationTest[
     dep[ "Skills" ],
     <||>,
-    TestID -> "AgentToolsDeployment-Property-Skills@@Tests/DeployAgentTools.wlt:186,1-190,2"
+    TestID -> "AgentToolsDeployment-Property-Skills"
 ]
 
 VerificationTest[
     dep[ "Hooks" ],
     <||>,
-    TestID -> "AgentToolsDeployment-Property-Hooks@@Tests/DeployAgentTools.wlt:192,1-196,2"
+    TestID -> "AgentToolsDeployment-Property-Hooks"
 ]
 
 VerificationTest[
     dep[ "Meta" ],
     <||>,
-    TestID -> "AgentToolsDeployment-Property-Meta@@Tests/DeployAgentTools.wlt:198,1-202,2"
+    TestID -> "AgentToolsDeployment-Property-Meta"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -208,66 +219,66 @@ VerificationTest[
     dep[ "Data" ],
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Data@@Tests/DeployAgentTools.wlt:207,1-212,2"
+    TestID   -> "AgentToolsDeployment-Property-Data"
 ]
 
 VerificationTest[
     dep[ "Location" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Location@@Tests/DeployAgentTools.wlt:214,1-219,2"
+    TestID   -> "AgentToolsDeployment-Property-Location"
 ]
 
 VerificationTest[
     dep[ "Properties" ],
     _List,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Properties@@Tests/DeployAgentTools.wlt:221,1-226,2"
+    TestID   -> "AgentToolsDeployment-Property-Properties"
 ]
 
 VerificationTest[
     MemberQ[ dep[ "Properties" ], "UUID" ],
     True,
-    TestID -> "AgentToolsDeployment-Property-PropertiesContainsUUID@@Tests/DeployAgentTools.wlt:228,1-232,2"
+    TestID -> "AgentToolsDeployment-Property-PropertiesContainsUUID"
 ]
 
 VerificationTest[
     dep[ "MCPServerObject" ],
     _MCPServerObject,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-MCPServerObject@@Tests/DeployAgentTools.wlt:234,1-239,2"
+    TestID   -> "AgentToolsDeployment-Property-MCPServerObject"
 ]
 
 VerificationTest[
     dep[ "Tools" ],
     { ___LLMTool },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Tools@@Tests/DeployAgentTools.wlt:241,1-246,2"
+    TestID   -> "AgentToolsDeployment-Property-Tools"
 ]
 
 VerificationTest[
     dep[ "LLMConfiguration" ],
     _LLMConfiguration,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-LLMConfiguration@@Tests/DeployAgentTools.wlt:248,1-253,2"
+    TestID   -> "AgentToolsDeployment-Property-LLMConfiguration"
 ]
 
 VerificationTest[
     dep[ "Scope" ],
     "Global",
-    TestID -> "AgentToolsDeployment-Property-Scope-Global@@Tests/DeployAgentTools.wlt:255,1-259,2"
+    TestID -> "AgentToolsDeployment-Property-Scope-Global"
 ]
 
 VerificationTest[
     SubsetQ[ dep[ "Properties" ], { "MCPServerObject", "Tools", "LLMConfiguration" } ],
     True,
-    TestID -> "AgentToolsDeployment-Property-PropertiesContainsNewDerived@@Tests/DeployAgentTools.wlt:261,1-265,2"
+    TestID -> "AgentToolsDeployment-Property-PropertiesContainsNewDerived"
 ]
 
 VerificationTest[
     MemberQ[ dep[ "Properties" ], "Toolset" ],
     True,
-    TestID -> "AgentToolsDeployment-Property-PropertiesContainsToolset@@Tests/DeployAgentTools.wlt:267,1-271,2"
+    TestID -> "AgentToolsDeployment-Property-PropertiesContainsToolset"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -277,13 +288,13 @@ VerificationTest[
     dep[ "MCP", "Options" ],
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-MCP-Options@@Tests/DeployAgentTools.wlt:276,1-281,2"
+    TestID   -> "AgentToolsDeployment-Property-MCP-Options"
 ]
 
 VerificationTest[
     dep[ "MCP", "Server" ],
     "WolframLanguage",
-    TestID -> "AgentToolsDeployment-Property-MCP-Server@@Tests/DeployAgentTools.wlt:283,1-287,2"
+    TestID -> "AgentToolsDeployment-Property-MCP-Server"
 ]
 
 (* Legacy fixture doesn't have MCP/Toolset - verify the two-arg accessor reports missing *)
@@ -291,13 +302,13 @@ VerificationTest[
     dep[ "MCP", "Toolset" ],
     _Missing,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-MCP-Toolset-LegacyMissing@@Tests/DeployAgentTools.wlt:290,1-295,2"
+    TestID   -> "AgentToolsDeployment-Property-MCP-Toolset-LegacyMissing"
 ]
 
 VerificationTest[
     dep[ "MCP", "ClientName" ],
     "ClaudeDesktop",
-    TestID -> "AgentToolsDeployment-Property-MCP-ClientName@@Tests/DeployAgentTools.wlt:297,1-301,2"
+    TestID -> "AgentToolsDeployment-Property-MCP-ClientName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -307,7 +318,7 @@ VerificationTest[
     dep[ "NonexistentProperty" ],
     _Missing,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Unknown@@Tests/DeployAgentTools.wlt:306,1-311,2"
+    TestID   -> "AgentToolsDeployment-Property-Unknown"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -318,7 +329,7 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::InvalidProperty },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Property-Invalid@@Tests/DeployAgentTools.wlt:316,1-322,2"
+    TestID   -> "AgentToolsDeployment-Property-Invalid"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -330,7 +341,7 @@ VerificationTest[
     ],
     _InterpretationBox,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Formatting-MakeBoxes@@Tests/DeployAgentTools.wlt:327,1-334,2"
+    TestID   -> "AgentToolsDeployment-Formatting-MakeBoxes"
 ]
 
 VerificationTest[
@@ -338,7 +349,7 @@ VerificationTest[
     MakeBoxes[ AgentToolsDeployment[ <||> ], StandardForm ],
     _InterpretationBox,
     SameTest -> Not @* MatchQ,
-    TestID   -> "AgentToolsDeployment-Formatting-InvalidNoBoxes@@Tests/DeployAgentTools.wlt:336,1-342,2"
+    TestID   -> "AgentToolsDeployment-Formatting-InvalidNoBoxes"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -355,7 +366,7 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::InvalidDeploymentData },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Validation-MissingKeys@@Tests/DeployAgentTools.wlt:349,1-359,2"
+    TestID   -> "AgentToolsDeployment-Validation-MissingKeys"
 ]
 
 (* Wrong types for required keys *)
@@ -380,7 +391,7 @@ VerificationTest[
     _Failure,
     { AgentToolsDeployment::InvalidDeploymentData },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Validation-WrongUUIDType@@Tests/DeployAgentTools.wlt:362,1-384,2"
+    TestID   -> "AgentToolsDeployment-Validation-WrongUUIDType"
 ]
 
 (* Valid with None ClientName *)
@@ -404,7 +415,7 @@ VerificationTest[
     |> ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-Validation-NoneClientName@@Tests/DeployAgentTools.wlt:387,1-408,2"
+    TestID   -> "AgentToolsDeployment-Validation-NoneClientName"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -415,7 +426,7 @@ VerificationTest[
     dep2 = AgentToolsDeployment[ $testDeploymentData ];
     dep1[ "UUID" ] =!= dep2[ "UUID" ],
     True,
-    TestID -> "AgentToolsDeployment-MultipleObjects-UniqueUUIDs@@Tests/DeployAgentTools.wlt:413,1-419,2"
+    TestID -> "AgentToolsDeployment-MultipleObjects-UniqueUUIDs"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -430,17 +441,17 @@ VerificationTest[
     $deployTestConfig = File[ FileNameJoin @ { $deployTestDir, "test_mcp_config.json" } ];
     FileExistsQ @ $deployTestDir,
     True,
-    TestID -> "DeployAgentTools-Setup@@Tests/DeployAgentTools.wlt:428,1-434,2"
+    TestID -> "DeployAgentTools-Setup"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Basic Deployment*)
 VerificationTest[
-    $dep1 = DeployAgentTools[ $deployTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
+    $dep1 = withTestEnvironment @ DeployAgentTools[ $deployTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-BasicDeploy@@Tests/DeployAgentTools.wlt:439,1-444,2"
+    TestID   -> "DeployAgentTools-BasicDeploy"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -449,110 +460,110 @@ VerificationTest[
 VerificationTest[
     $dep1[ "Server" ],
     "Wolfram",
-    TestID -> "DeployAgentTools-Property-Server@@Tests/DeployAgentTools.wlt:449,1-453,2"
+    TestID -> "DeployAgentTools-Property-Server"
 ]
 
 (* New deployments expose the canonical Toolset property *)
 VerificationTest[
     $dep1[ "Toolset" ],
     "Wolfram",
-    TestID -> "DeployAgentTools-Property-Toolset@@Tests/DeployAgentTools.wlt:456,1-460,2"
+    TestID -> "DeployAgentTools-Property-Toolset"
 ]
 
 (* Legacy MCP/Server is still dual-written for backward compatibility *)
 VerificationTest[
     $dep1[ "MCP", "Server" ],
     "Wolfram",
-    TestID -> "DeployAgentTools-Property-MCP-Server@@Tests/DeployAgentTools.wlt:463,1-467,2"
+    TestID -> "DeployAgentTools-Property-MCP-Server"
 ]
 
 VerificationTest[
     $dep1[ "Data" ][ "Toolset" ],
     "Wolfram",
-    TestID -> "DeployAgentTools-Data-Toolset@@Tests/DeployAgentTools.wlt:469,1-473,2"
+    TestID -> "DeployAgentTools-Data-Toolset"
 ]
 
 VerificationTest[
     $dep1[ "ConfigFile" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-ConfigFile@@Tests/DeployAgentTools.wlt:475,1-480,2"
+    TestID   -> "DeployAgentTools-Property-ConfigFile"
 ]
 
 VerificationTest[
     $dep1[ "UUID" ],
     _String,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-UUID@@Tests/DeployAgentTools.wlt:482,1-487,2"
+    TestID   -> "DeployAgentTools-Property-UUID"
 ]
 
 VerificationTest[
     $dep1[ "Timestamp" ],
     _DateObject,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-Timestamp@@Tests/DeployAgentTools.wlt:489,1-494,2"
+    TestID   -> "DeployAgentTools-Property-Timestamp"
 ]
 
 VerificationTest[
     $dep1[ "CreatedBy" ],
     "DeployAgentTools",
-    TestID -> "DeployAgentTools-Property-CreatedBy@@Tests/DeployAgentTools.wlt:496,1-500,2"
+    TestID -> "DeployAgentTools-Property-CreatedBy"
 ]
 
 VerificationTest[
     $dep1[ "PacletVersion" ],
     _String,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-PacletVersion@@Tests/DeployAgentTools.wlt:502,1-507,2"
+    TestID   -> "DeployAgentTools-Property-PacletVersion"
 ]
 
 VerificationTest[
     $dep1[ "Target" ],
     _File,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-Target@@Tests/DeployAgentTools.wlt:509,1-514,2"
+    TestID   -> "DeployAgentTools-Property-Target"
 ]
 
 VerificationTest[
     $dep1[ "MCP" ],
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-MCP@@Tests/DeployAgentTools.wlt:516,1-521,2"
+    TestID   -> "DeployAgentTools-Property-MCP"
 ]
 
 VerificationTest[
     $dep1[ "MCP", "Options" ],
     _Association? AssociationQ,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-MCP-Options@@Tests/DeployAgentTools.wlt:523,1-528,2"
+    TestID   -> "DeployAgentTools-Property-MCP-Options"
 ]
 
 VerificationTest[
     $dep1[ "MCPServerObject" ],
     _MCPServerObject,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-MCPServerObject@@Tests/DeployAgentTools.wlt:530,1-535,2"
+    TestID   -> "DeployAgentTools-Property-MCPServerObject"
 ]
 
 VerificationTest[
     $dep1[ "Tools" ],
     { __LLMTool },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-Tools@@Tests/DeployAgentTools.wlt:537,1-542,2"
+    TestID   -> "DeployAgentTools-Property-Tools"
 ]
 
 VerificationTest[
     $dep1[ "LLMConfiguration" ],
     _LLMConfiguration,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-LLMConfiguration@@Tests/DeployAgentTools.wlt:544,1-549,2"
+    TestID   -> "DeployAgentTools-Property-LLMConfiguration"
 ]
 
 VerificationTest[
     $dep1[ "Scope" ],
     _Missing,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-Property-Scope-FileTarget@@Tests/DeployAgentTools.wlt:551,1-556,2"
+    TestID   -> "DeployAgentTools-Property-Scope-FileTarget"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -561,7 +572,7 @@ VerificationTest[
 VerificationTest[
     FileExistsQ @ $deployTestConfig,
     True,
-    TestID -> "DeployAgentTools-ConfigFileExists@@Tests/DeployAgentTools.wlt:561,1-565,2"
+    TestID -> "DeployAgentTools-ConfigFileExists"
 ]
 
 VerificationTest[
@@ -570,111 +581,111 @@ VerificationTest[
         KeyExistsQ[ json, "mcpServers" ] && KeyExistsQ[ json[ "mcpServers" ], "Wolfram" ]
     ],
     True,
-    TestID -> "DeployAgentTools-ConfigFileHasServerEntry@@Tests/DeployAgentTools.wlt:567,1-574,2"
+    TestID -> "DeployAgentTools-ConfigFileHasServerEntry"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Deployment Record on Disk*)
 VerificationTest[
-    $dep1[ "Location" ],
+    withTestEnvironment @ $dep1[ "Location" ],
     _File? DirectoryQ,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-DeploymentDirExists@@Tests/DeployAgentTools.wlt:579,1-584,2"
+    TestID   -> "DeployAgentTools-DeploymentDirExists"
 ]
 
 VerificationTest[
-    FileExistsQ @ FileNameJoin @ { First @ $dep1[ "Location" ], "Deployment.wxf" },
+    withTestEnvironment @ FileExistsQ @ FileNameJoin @ { First @ $dep1[ "Location" ], "Deployment.wxf" },
     True,
-    TestID -> "DeployAgentTools-DeploymentWXFExists@@Tests/DeployAgentTools.wlt:586,1-590,2"
+    TestID -> "DeployAgentTools-DeploymentWXFExists"
 ]
 
 (* Verify the persisted WXF contains the top-level Toolset and keeps legacy MCP/Server *)
 VerificationTest[
     Module[ { data },
-        data = Developer`ReadWXFFile @ FileNameJoin @ { First @ $dep1[ "Location" ], "Deployment.wxf" };
+        data = Developer`ReadWXFFile @ FileNameJoin @ { First @ withTestEnvironment @ $dep1[ "Location" ], "Deployment.wxf" };
         {
             data[ "Toolset" ],
             data[ "MCP", "Server" ]
         }
     ],
     { "Wolfram", "Wolfram" },
-    TestID -> "DeployAgentTools-DeploymentWXF-DualWrite@@Tests/DeployAgentTools.wlt:593,1-603,2"
+    TestID -> "DeployAgentTools-DeploymentWXF-DualWrite"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*UUID Lookup*)
 VerificationTest[
-    $dep1Lookup = AgentToolsDeployment[ $dep1[ "UUID" ] ],
+    $dep1Lookup = withTestEnvironment @ AgentToolsDeployment[ $dep1[ "UUID" ] ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-UUIDLookup@@Tests/DeployAgentTools.wlt:608,1-613,2"
+    TestID   -> "AgentToolsDeployment-UUIDLookup"
 ]
 
 VerificationTest[
     $dep1Lookup[ "UUID" ] === $dep1[ "UUID" ],
     True,
-    TestID -> "AgentToolsDeployment-UUIDLookup-SameUUID@@Tests/DeployAgentTools.wlt:615,1-619,2"
+    TestID -> "AgentToolsDeployment-UUIDLookup-SameUUID"
 ]
 
 VerificationTest[
     $dep1Lookup[ "Server" ] === $dep1[ "Server" ],
     True,
-    TestID -> "AgentToolsDeployment-UUIDLookup-SameServer@@Tests/DeployAgentTools.wlt:621,1-625,2"
+    TestID -> "AgentToolsDeployment-UUIDLookup-SameServer"
 ]
 
 VerificationTest[
-    AgentToolsDeployment[ "nonexistent-uuid-00000000" ],
+    withTestEnvironment @ AgentToolsDeployment[ "nonexistent-uuid-00000000" ],
     _Failure,
     { AgentToolsDeployment::DeploymentNotFound },
     SameTest -> MatchQ,
-    TestID   -> "AgentToolsDeployment-UUIDLookup-NotFound@@Tests/DeployAgentTools.wlt:627,1-633,2"
+    TestID   -> "AgentToolsDeployment-UUIDLookup-NotFound"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Invalid Project Directory*)
 VerificationTest[
-    DeployAgentTools[ { "ClaudeCode", Symbol[ "xyz" ] } ],
+    withTestEnvironment @ DeployAgentTools[ { "ClaudeCode", Symbol[ "xyz" ] } ],
     _Failure,
     { DeployAgentTools::InvalidProjectDirectory },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidProjectDirectory@@Tests/DeployAgentTools.wlt:638,1-644,2"
+    TestID   -> "DeployAgentTools-InvalidProjectDirectory"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Invalid Deploy Target*)
 VerificationTest[
-    DeployAgentTools[ 123, "Wolfram", "VerifyLLMKit" -> False ],
+    withTestEnvironment @ DeployAgentTools[ 123, "Wolfram", "VerifyLLMKit" -> False ],
     _Failure,
     { DeployAgentTools::InvalidDeployTarget },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidDeployTarget-Integer@@Tests/DeployAgentTools.wlt:649,1-655,2"
+    TestID   -> "DeployAgentTools-InvalidDeployTarget-Integer"
 ]
 
 VerificationTest[
-    DeployAgentTools[ <|"a" -> 1|>, "Wolfram", "VerifyLLMKit" -> False ],
+    withTestEnvironment @ DeployAgentTools[ <|"a" -> 1|>, "Wolfram", "VerifyLLMKit" -> False ],
     _Failure,
     { DeployAgentTools::InvalidDeployTarget },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidDeployTarget-Association@@Tests/DeployAgentTools.wlt:657,1-663,2"
+    TestID   -> "DeployAgentTools-InvalidDeployTarget-Association"
 ]
 
 VerificationTest[
-    DeployAgentTools[ {1, 2, 3}, "Wolfram", "VerifyLLMKit" -> False ],
+    withTestEnvironment @ DeployAgentTools[ {1, 2, 3}, "Wolfram", "VerifyLLMKit" -> False ],
     _Failure,
     { DeployAgentTools::InvalidDeployTarget },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidDeployTarget-List@@Tests/DeployAgentTools.wlt:665,1-671,2"
+    TestID   -> "DeployAgentTools-InvalidDeployTarget-List"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Invalid ApplicationName with File Target*)
 VerificationTest[
-    DeployAgentTools[
+    withTestEnvironment @ DeployAgentTools[
         File[ FileNameJoin @ { $deployTestDir, "appname_test.json" } ],
         "Wolfram",
         ApplicationName -> 123,
@@ -683,11 +694,11 @@ VerificationTest[
     _Failure,
     { DeployAgentTools::InvalidApplicationName },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidApplicationName-Integer@@Tests/DeployAgentTools.wlt:676,1-687,2"
+    TestID   -> "DeployAgentTools-InvalidApplicationName-Integer"
 ]
 
 VerificationTest[
-    DeployAgentTools[
+    withTestEnvironment @ DeployAgentTools[
         File[ FileNameJoin @ { $deployTestDir, "appname_test.json" } ],
         "Wolfram",
         ApplicationName -> { "foo" },
@@ -696,25 +707,25 @@ VerificationTest[
     _Failure,
     { DeployAgentTools::InvalidApplicationName },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-InvalidApplicationName-List@@Tests/DeployAgentTools.wlt:689,1-700,2"
+    TestID   -> "DeployAgentTools-InvalidApplicationName-List"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*OverwriteTarget -> False Fails*)
 VerificationTest[
-    DeployAgentTools[ $deployTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
+    withTestEnvironment @ DeployAgentTools[ $deployTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
     _Failure,
     { DeployAgentTools::DeploymentExists },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-DuplicateFails@@Tests/DeployAgentTools.wlt:705,1-711,2"
+    TestID   -> "DeployAgentTools-DuplicateFails"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*OverwriteTarget -> True Replaces*)
 VerificationTest[
-    $dep2 = DeployAgentTools[
+    $dep2 = withTestEnvironment @ DeployAgentTools[
         $deployTestConfig,
         "Wolfram",
         OverwriteTarget  -> True,
@@ -722,20 +733,20 @@ VerificationTest[
     ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-OverwriteTrue@@Tests/DeployAgentTools.wlt:716,1-726,2"
+    TestID   -> "DeployAgentTools-OverwriteTrue"
 ]
 
 VerificationTest[
     $dep2[ "UUID" ] =!= $dep1[ "UUID" ],
     True,
-    TestID -> "DeployAgentTools-OverwriteNewUUID@@Tests/DeployAgentTools.wlt:728,1-732,2"
+    TestID -> "DeployAgentTools-OverwriteNewUUID"
 ]
 
 VerificationTest[
     (* The old deployment directory should have been cleaned up *)
-    ! DirectoryQ @ First @ $dep1[ "Location" ],
+    ! DirectoryQ @ First @ withTestEnvironment @ $dep1[ "Location" ],
     True,
-    TestID -> "DeployAgentTools-OverwriteOldDirRemoved@@Tests/DeployAgentTools.wlt:734,1-739,2"
+    TestID -> "DeployAgentTools-OverwriteOldDirRemoved"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -743,37 +754,37 @@ VerificationTest[
 (*Equivalent Target Forms*)
 VerificationTest[
     $deployTestDir2 = CreateDirectory[ ];
-    $dep3 = DeployAgentTools[
+    $dep3 = withTestEnvironment @ DeployAgentTools[
         { "ClaudeCode", $deployTestDir2 },
         "Wolfram",
         "VerifyLLMKit" -> False
     ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-ProjectDeploy@@Tests/DeployAgentTools.wlt:744,1-754,2"
+    TestID   -> "DeployAgentTools-ProjectDeploy"
 ]
 
 VerificationTest[
     $dep3[ "ClientName" ],
     "ClaudeCode",
-    TestID -> "DeployAgentTools-ProjectDeploy-ClientName@@Tests/DeployAgentTools.wlt:756,1-760,2"
+    TestID -> "DeployAgentTools-ProjectDeploy-ClientName"
 ]
 
 VerificationTest[
     $dep3[ "Target" ],
     { "ClaudeCode", File[ $deployTestDir2 ] },
-    TestID -> "DeployAgentTools-ProjectDeploy-Target@@Tests/DeployAgentTools.wlt:762,1-766,2"
+    TestID -> "DeployAgentTools-ProjectDeploy-Target"
 ]
 
 VerificationTest[
     $dep3[ "Scope" ],
     File[ $deployTestDir2 ],
-    TestID -> "DeployAgentTools-ProjectDeploy-Scope@@Tests/DeployAgentTools.wlt:768,1-772,2"
+    TestID -> "DeployAgentTools-ProjectDeploy-Scope"
 ]
 
 VerificationTest[
     (* Deploy to the same config file via File target - should fail as duplicate *)
-    DeployAgentTools[
+    withTestEnvironment @ DeployAgentTools[
         File[ FileNameJoin @ { $deployTestDir2, ".mcp.json" } ],
         "Wolfram",
         "VerifyLLMKit" -> False
@@ -781,7 +792,7 @@ VerificationTest[
     _Failure,
     { DeployAgentTools::DeploymentExists },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-EquivalentTargetFails@@Tests/DeployAgentTools.wlt:774,1-785,2"
+    TestID   -> "DeployAgentTools-EquivalentTargetFails"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -792,16 +803,16 @@ VerificationTest[
 (* ::Subsection::Closed:: *)
 (*List All Deployments*)
 VerificationTest[
-    $allDeps = DeployedAgentTools[ ],
+    $allDeps = withTestEnvironment @ DeployedAgentTools[ ],
     _List,
     SameTest -> MatchQ,
-    TestID   -> "DeployedAgentTools-ListAll@@Tests/DeployAgentTools.wlt:794,1-799,2"
+    TestID   -> "DeployedAgentTools-ListAll"
 ]
 
 VerificationTest[
     AllTrue[ $allDeps, agentToolsDeploymentQ ],
     True,
-    TestID -> "DeployedAgentTools-ListAll-AllValid@@Tests/DeployAgentTools.wlt:801,1-805,2"
+    TestID -> "DeployedAgentTools-ListAll-AllValid"
 ]
 
 VerificationTest[
@@ -809,30 +820,30 @@ VerificationTest[
     MemberQ[ $allDeps, _? (configFilesEqual[ #[ "ConfigFile" ], $dep2[ "ConfigFile" ] ] &) ] &&
     MemberQ[ $allDeps, _? (configFilesEqual[ #[ "ConfigFile" ], $dep3[ "ConfigFile" ] ] &) ],
     True,
-    TestID -> "DeployedAgentTools-ListAll-ContainsDeployments@@Tests/DeployAgentTools.wlt:807,1-813,2"
+    TestID -> "DeployedAgentTools-ListAll-ContainsDeployments"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Filter By Client Name*)
 VerificationTest[
-    $ccDeps = DeployedAgentTools[ "ClaudeCode" ],
+    $ccDeps = withTestEnvironment @ DeployedAgentTools[ "ClaudeCode" ],
     _List,
     SameTest -> MatchQ,
-    TestID   -> "DeployedAgentTools-FilterClaudeCode@@Tests/DeployAgentTools.wlt:818,1-823,2"
+    TestID   -> "DeployedAgentTools-FilterClaudeCode"
 ]
 
 VerificationTest[
     MemberQ[ $ccDeps, _? (#[ "UUID" ] === $dep3[ "UUID" ] &) ],
     True,
-    TestID -> "DeployedAgentTools-FilterClaudeCode-ContainsDep3@@Tests/DeployAgentTools.wlt:825,1-829,2"
+    TestID -> "DeployedAgentTools-FilterClaudeCode-ContainsDep3"
 ]
 
 VerificationTest[
     (* $dep2 is a File target - should NOT be in the ClaudeCode list *)
     NoneTrue[ $ccDeps, #[ "UUID" ] === $dep2[ "UUID" ] & ],
     True,
-    TestID -> "DeployedAgentTools-FilterClaudeCode-ExcludesDep2@@Tests/DeployAgentTools.wlt:831,1-836,2"
+    TestID -> "DeployedAgentTools-FilterClaudeCode-ExcludesDep2"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -840,18 +851,18 @@ VerificationTest[
 (*Alias Resolution*)
 VerificationTest[
     (* "Claude" is an alias for "ClaudeDesktop" - should return the same result *)
-    DeployedAgentTools[ "Claude" ] === DeployedAgentTools[ "ClaudeDesktop" ],
+    withTestEnvironment[ DeployedAgentTools[ "Claude" ] === DeployedAgentTools[ "ClaudeDesktop" ] ],
     True,
-    TestID -> "DeployedAgentTools-AliasResolution@@Tests/DeployAgentTools.wlt:841,1-846,2"
+    TestID -> "DeployedAgentTools-AliasResolution"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Non-Existent Client*)
 VerificationTest[
-    DeployedAgentTools[ "NonExistentClient" ],
+    withTestEnvironment @ DeployedAgentTools[ "NonExistentClient" ],
     { },
-    TestID -> "DeployedAgentTools-NonExistentClient@@Tests/DeployAgentTools.wlt:851,1-855,2"
+    TestID -> "DeployedAgentTools-NonExistentClient"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -863,14 +874,14 @@ VerificationTest[
         DeployedAgentTools[ ]
     ],
     { },
-    TestID -> "DeployedAgentTools-EmptyPath@@Tests/DeployAgentTools.wlt:860,1-867,2"
+    TestID -> "DeployedAgentTools-EmptyPath"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Corrupted Records Filtered Out*)
 VerificationTest[
-    Module[ { corruptDir, corruptFile },
+    withTestEnvironment @ Module[ { corruptDir, corruptFile },
         (* Create a corrupted deployment record *)
         corruptDir = FileNameJoin @ {
             $deploymentsPath,
@@ -887,7 +898,7 @@ VerificationTest[
         AllTrue[ $ccDeps2, agentToolsDeploymentQ ]
     ],
     True,
-    TestID -> "DeployedAgentTools-CorruptedRecordFiltered@@Tests/DeployAgentTools.wlt:872,1-891,2"
+    TestID -> "DeployedAgentTools-CorruptedRecordFiltered"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -900,10 +911,10 @@ VerificationTest[
 VerificationTest[
     $deleteTestDir = CreateDirectory[ ];
     $deleteTestConfig = File[ FileNameJoin @ { $deleteTestDir, "delete_test_config.json" } ];
-    $deleteDep = DeployAgentTools[ $deleteTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
+    $deleteDep = withTestEnvironment @ DeployAgentTools[ $deleteTestConfig, "Wolfram", "VerifyLLMKit" -> False ],
     _AgentToolsDeployment,
     SameTest -> MatchQ,
-    TestID   -> "DeleteObject-Setup-Deploy@@Tests/DeployAgentTools.wlt:900,1-907,2"
+    TestID   -> "DeleteObject-Setup-Deploy"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -916,29 +927,29 @@ VerificationTest[
         KeyExistsQ[ json, "mcpServers" ] && KeyExistsQ[ json[ "mcpServers" ], "Wolfram" ]
     ],
     True,
-    TestID -> "DeleteObject-ConfigHasEntry@@Tests/DeployAgentTools.wlt:912,1-920,2"
+    TestID -> "DeleteObject-ConfigHasEntry"
 ]
 
 VerificationTest[
-    $deleteDepDir = $deleteDep[ "Location" ];
+    $deleteDepDir = withTestEnvironment @ $deleteDep[ "Location" ];
     DirectoryQ @ $deleteDepDir,
     True,
-    TestID -> "DeleteObject-DeploymentDirExists@@Tests/DeployAgentTools.wlt:922,1-927,2"
+    TestID -> "DeleteObject-DeploymentDirExists"
 ]
 
 VerificationTest[
-    MemberQ[ DeployedAgentTools[ ], _? (#[ "UUID" ] === $deleteDep[ "UUID" ] &) ],
+    MemberQ[ withTestEnvironment @ DeployedAgentTools[ ], _? (#[ "UUID" ] === $deleteDep[ "UUID" ] &) ],
     True,
-    TestID -> "DeleteObject-InListing@@Tests/DeployAgentTools.wlt:929,1-933,2"
+    TestID -> "DeleteObject-InListing"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Delete*)
 VerificationTest[
-    DeleteObject[ $deleteDep ],
+    withTestEnvironment @ DeleteObject[ $deleteDep ],
     Null,
-    TestID -> "DeleteObject-Delete@@Tests/DeployAgentTools.wlt:938,1-942,2"
+    TestID -> "DeleteObject-Delete"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -951,37 +962,37 @@ VerificationTest[
         ! KeyExistsQ[ json[ "mcpServers" ], "Wolfram" ]
     ],
     True,
-    TestID -> "DeleteObject-ConfigEntryRemoved@@Tests/DeployAgentTools.wlt:947,1-955,2"
+    TestID -> "DeleteObject-ConfigEntryRemoved"
 ]
 
 VerificationTest[
     ! DirectoryQ @ $deleteDepDir,
     True,
-    TestID -> "DeleteObject-DeploymentDirRemoved@@Tests/DeployAgentTools.wlt:957,1-961,2"
+    TestID -> "DeleteObject-DeploymentDirRemoved"
 ]
 
 VerificationTest[
-    NoneTrue[ DeployedAgentTools[ ], #[ "UUID" ] === $deleteDep[ "UUID" ] & ],
+    NoneTrue[ withTestEnvironment @ DeployedAgentTools[ ], #[ "UUID" ] === $deleteDep[ "UUID" ] & ],
     True,
-    TestID -> "DeleteObject-NotInListing@@Tests/DeployAgentTools.wlt:963,1-967,2"
+    TestID -> "DeleteObject-NotInListing"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Delete Again Fails*)
 VerificationTest[
-    DeleteObject[ $deleteDep ],
+    withTestEnvironment @ DeleteObject[ $deleteDep ],
     _Failure,
     { AgentToolsDeployment::DeploymentNotFound },
     SameTest -> MatchQ,
-    TestID   -> "DeleteObject-DeleteAgainFails@@Tests/DeployAgentTools.wlt:972,1-978,2"
+    TestID   -> "DeleteObject-DeleteAgainFails"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Round-Trip: Deploy -> List -> Delete -> Verify Gone*)
 VerificationTest[
-    Module[ { dir, config, dep, uuid, listed, listedAfter, json },
+    withTestEnvironment @ Module[ { dir, config, dep, uuid, listed, listedAfter, json },
         dir = CreateDirectory[ ];
         config = File[ FileNameJoin @ { dir, "roundtrip_config.json" } ];
 
@@ -1012,7 +1023,7 @@ VerificationTest[
         ! KeyExistsQ[ json[ "mcpServers" ], "Wolfram" ]
     ],
     True,
-    TestID -> "DeleteObject-RoundTrip@@Tests/DeployAgentTools.wlt:983,1-1016,2"
+    TestID -> "DeleteObject-RoundTrip"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1022,7 +1033,7 @@ VerificationTest[
     Quiet @ DeleteDirectory[ $deleteTestDir, DeleteContents -> True ];
     True,
     True,
-    TestID -> "DeleteObject-Cleanup@@Tests/DeployAgentTools.wlt:1021,1-1026,2"
+    TestID -> "DeleteObject-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1034,14 +1045,14 @@ VerificationTest[
 (*Cleanup*)
 VerificationTest[
     Quiet[
-        catchAlways @ DeleteObject @ $dep2;
-        catchAlways @ DeleteObject @ $dep3;
+        withTestEnvironment @ catchAlways @ DeleteObject @ $dep2;
+        withTestEnvironment @ catchAlways @ DeleteObject @ $dep3;
         Quiet @ DeleteDirectory[ $deployTestDir, DeleteContents -> True ];
         Quiet @ DeleteDirectory[ $deployTestDir2, DeleteContents -> True ];
     ];
     True,
     True,
-    TestID -> "DeployAgentTools-Cleanup@@Tests/DeployAgentTools.wlt:1035,1-1045,2"
+    TestID -> "DeployAgentTools-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1053,7 +1064,7 @@ VerificationTest[
 (*DeployAgentTools with Automatic resolution*)
 VerificationTest[
     autoDeployDir = CreateDirectory[ ];
-    autoDeployAuto = DeployAgentTools[
+    autoDeployAuto = withTestEnvironment @ DeployAgentTools[
         { "ClaudeCode", autoDeployDir },
         Automatic,
         "VerifyLLMKit" -> False
@@ -1061,22 +1072,22 @@ VerificationTest[
     autoDeployAuto[ "Toolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-Automatic-ClaudeCode@@Tests/DeployAgentTools.wlt:1054,1-1065,2"
+    TestID   -> "DeployAgentTools-Automatic-ClaudeCode"
 ]
 
 VerificationTest[
     autoDeployAutoUUID = autoDeployAuto[ "UUID" ];
-    Quiet @ catchAlways @ DeleteObject @ autoDeployAuto;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeployAuto;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     autoDeployDir = CreateDirectory[ ];
-    autoDeploy1Arg = DeployAgentTools[
+    autoDeploy1Arg = withTestEnvironment @ DeployAgentTools[
         { "ClaudeCode", autoDeployDir },
         "VerifyLLMKit" -> False
     ];
     autoDeploy1Arg[ "Toolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-1Arg-ClaudeCode@@Tests/DeployAgentTools.wlt:1067,1-1080,2"
+    TestID   -> "DeployAgentTools-1Arg-ClaudeCode"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1085,11 +1096,11 @@ VerificationTest[
 (* For arbitrary File[...] targets, an explicit ApplicationName option must
    drive the Automatic toolset choice instead of falling through to "Wolfram". *)
 VerificationTest[
-    Quiet @ catchAlways @ DeleteObject @ autoDeploy1Arg;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeploy1Arg;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     autoDeployDir = CreateDirectory[ ];
     autoDeployFile = File @ FileNameJoin @ { autoDeployDir, "custom_config_" <> CreateUUID[ ] <> ".json" };
-    autoDeployFileApp = DeployAgentTools[
+    autoDeployFileApp = withTestEnvironment @ DeployAgentTools[
         autoDeployFile,
         Automatic,
         "ApplicationName" -> "Cline",
@@ -1098,15 +1109,15 @@ VerificationTest[
     autoDeployFileApp[ "Toolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-Automatic-File-AppName-Cline@@Tests/DeployAgentTools.wlt:1087,1-1102,2"
+    TestID   -> "DeployAgentTools-Automatic-File-AppName-Cline"
 ]
 
 VerificationTest[
-    Quiet @ catchAlways @ DeleteObject @ autoDeployFileApp;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeployFileApp;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     autoDeployDir = CreateDirectory[ ];
     autoDeployFile = File @ FileNameJoin @ { autoDeployDir, "custom_config_" <> CreateUUID[ ] <> ".json" };
-    autoDeployFileChat = DeployAgentTools[
+    autoDeployFileChat = withTestEnvironment @ DeployAgentTools[
         autoDeployFile,
         Automatic,
         "ApplicationName" -> "ClaudeDesktop",
@@ -1115,7 +1126,7 @@ VerificationTest[
     autoDeployFileChat[ "Toolset" ],
     "Wolfram",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-Automatic-File-AppName-ClaudeDesktop@@Tests/DeployAgentTools.wlt:1104,1-1119,2"
+    TestID   -> "DeployAgentTools-Automatic-File-AppName-ClaudeDesktop"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1128,11 +1139,11 @@ VerificationTest[
 
 (* .mcp.json -> ClaudeCode -> "WolframLanguage" *)
 VerificationTest[
-    Quiet @ catchAlways @ DeleteObject @ autoDeployFileChat;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeployFileChat;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     autoDeployDir = CreateDirectory[ ];
     autoDeployFile = File @ FileNameJoin @ { autoDeployDir, ".mcp.json" };
-    autoDeployFilePath = DeployAgentTools[
+    autoDeployFilePath = withTestEnvironment @ DeployAgentTools[
         autoDeployFile,
         Automatic,
         "VerifyLLMKit" -> False
@@ -1140,17 +1151,17 @@ VerificationTest[
     autoDeployFilePath[ "Toolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-Automatic-File-ClaudeCodeProject@@Tests/DeployAgentTools.wlt:1130,1-1144,2"
+    TestID   -> "DeployAgentTools-Automatic-File-ClaudeCodeProject"
 ]
 
 (* .vscode/mcp.json -> VisualStudioCode -> "WolframLanguage" *)
 VerificationTest[
-    Quiet @ catchAlways @ DeleteObject @ autoDeployFilePath;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeployFilePath;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     autoDeployDir = CreateDirectory[ ];
     CreateDirectory @ FileNameJoin @ { autoDeployDir, ".vscode" };
     autoDeployFile = File @ FileNameJoin @ { autoDeployDir, ".vscode", "mcp.json" };
-    autoDeployFileVSCode = DeployAgentTools[
+    autoDeployFileVSCode = withTestEnvironment @ DeployAgentTools[
         autoDeployFile,
         Automatic,
         "VerifyLLMKit" -> False
@@ -1158,18 +1169,18 @@ VerificationTest[
     autoDeployFileVSCode[ "Toolset" ],
     "WolframLanguage",
     SameTest -> Equal,
-    TestID   -> "DeployAgentTools-Automatic-File-VSCodeProject@@Tests/DeployAgentTools.wlt:1147,1-1162,2"
+    TestID   -> "DeployAgentTools-Automatic-File-VSCodeProject"
 ]
 
 (* ::**************************************************************************************************************:: *)
 (* ::Subsection::Closed:: *)
 (*Cleanup*)
 VerificationTest[
-    Quiet @ catchAlways @ DeleteObject @ autoDeployFileVSCode;
+    withTestEnvironment @ Quiet @ catchAlways @ DeleteObject @ autoDeployFileVSCode;
     Quiet @ DeleteDirectory[ autoDeployDir, DeleteContents -> True ];
     True,
     True,
-    TestID -> "DeployAgentTools-Automatic-Cleanup@@Tests/DeployAgentTools.wlt:1167,1-1173,2"
+    TestID -> "DeployAgentTools-Automatic-Cleanup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1192,7 +1203,7 @@ VerificationTest[
     ];
     Length @ $allTestClients,
     2,
-    TestID -> "DeployAgentTools-All-Setup@@Tests/DeployAgentTools.wlt:1186,1-1196,2"
+    TestID -> "DeployAgentTools-All-Setup"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1201,6 +1212,7 @@ VerificationTest[
 VerificationTest[
     $allDep1 = Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allTestDeployPath
@@ -1209,13 +1221,13 @@ VerificationTest[
     ],
     { _AgentToolsDeployment, _AgentToolsDeployment },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-BasicResultShape@@Tests/DeployAgentTools.wlt:1201,1-1213,2"
+    TestID   -> "DeployAgentTools-All-BasicResultShape"
 ]
 
 VerificationTest[
     Length @ $allDep1,
     Length @ $allTestClients,
-    TestID -> "DeployAgentTools-All-LengthMatchesClients@@Tests/DeployAgentTools.wlt:1215,1-1219,2"
+    TestID -> "DeployAgentTools-All-LengthMatchesClients"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1227,13 +1239,13 @@ VerificationTest[
 VerificationTest[
     Sort @ Map[ #[ "Toolset" ] &, $allDep1 ],
     { "WolframLanguage", "WolframLanguage" },
-    TestID -> "DeployAgentTools-All-AutomaticToolsetPerClient@@Tests/DeployAgentTools.wlt:1227,1-1231,2"
+    TestID -> "DeployAgentTools-All-AutomaticToolsetPerClient"
 ]
 
 VerificationTest[
     Sort @ Map[ #[ "ClientName" ] &, $allDep1 ],
     Sort @ Keys @ $allTestClients,
-    TestID -> "DeployAgentTools-All-CoversEveryClient@@Tests/DeployAgentTools.wlt:1233,1-1237,2"
+    TestID -> "DeployAgentTools-All-CoversEveryClient"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1242,6 +1254,7 @@ VerificationTest[
 VerificationTest[
     $allDep2 = Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allTestDeployPath
@@ -1253,13 +1266,13 @@ VerificationTest[
     ],
     { Missing[ "DeploymentExists", _ ], Missing[ "DeploymentExists", _ ] },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-MissingDeploymentExistsEntries@@Tests/DeployAgentTools.wlt:1242,1-1257,2"
+    TestID   -> "DeployAgentTools-All-MissingDeploymentExistsEntries"
 ]
 
 VerificationTest[
     Sort @ Map[ #[[ 2 ]] &, $allDep2 ],
     Sort @ Keys @ $allTestClients,
-    TestID -> "DeployAgentTools-All-MissingTargetsAreClientNames@@Tests/DeployAgentTools.wlt:1259,1-1263,2"
+    TestID -> "DeployAgentTools-All-MissingTargetsAreClientNames"
 ]
 
 (* The DeploymentsExistWarning message should be issued when at least one
@@ -1267,6 +1280,7 @@ VerificationTest[
 VerificationTest[
     Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allTestDeployPath
@@ -1276,7 +1290,7 @@ VerificationTest[
     _List,
     { DeployAgentTools::DeploymentsExistWarning },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-WarningMessageIssued@@Tests/DeployAgentTools.wlt:1267,1-1280,2"
+    TestID   -> "DeployAgentTools-All-WarningMessageIssued"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1286,6 +1300,7 @@ VerificationTest[
     $allDep1UUIDs = Sort @ Map[ #[ "UUID" ] &, $allDep1 ];
     $allDep3 = Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allTestDeployPath
@@ -1294,14 +1309,14 @@ VerificationTest[
     ],
     { _AgentToolsDeployment, _AgentToolsDeployment },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-OverwriteShape@@Tests/DeployAgentTools.wlt:1285,1-1298,2"
+    TestID   -> "DeployAgentTools-All-OverwriteShape"
 ]
 
 VerificationTest[
     (* All UUIDs in the new result should be different from the originals *)
     Intersection[ Sort @ Map[ #[ "UUID" ] &, $allDep3 ], $allDep1UUIDs ],
     { },
-    TestID -> "DeployAgentTools-All-OverwriteNewUUIDs@@Tests/DeployAgentTools.wlt:1300,1-1305,2"
+    TestID -> "DeployAgentTools-All-OverwriteNewUUIDs"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1312,6 +1327,7 @@ VerificationTest[
 VerificationTest[
     $allDep4 = Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allTestDeployPath
@@ -1325,13 +1341,13 @@ VerificationTest[
     ],
     { _AgentToolsDeployment, _AgentToolsDeployment },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-ExplicitServerShape@@Tests/DeployAgentTools.wlt:1312,1-1329,2"
+    TestID   -> "DeployAgentTools-All-ExplicitServerShape"
 ]
 
 VerificationTest[
     Sort @ DeleteDuplicates @ Map[ #[ "Toolset" ] &, $allDep4 ],
     { "Wolfram" },
-    TestID -> "DeployAgentTools-All-ExplicitServerOverridesDefault@@Tests/DeployAgentTools.wlt:1331,1-1335,2"
+    TestID -> "DeployAgentTools-All-ExplicitServerOverridesDefault"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1344,6 +1360,7 @@ VerificationTest[
     $allDep5Path = FileNameJoin @ { $allTestTmpHome, ".deployments_1arg" };
     $allDep5 = Block[
         {
+            Wolfram`AgentTools`$SupportedClients    = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients = $allTestClients,
             $HomeDirectory                          = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath = $allDep5Path
@@ -1354,14 +1371,14 @@ VerificationTest[
     ],
     { _AgentToolsDeployment, _AgentToolsDeployment },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-1ArgForm@@Tests/DeployAgentTools.wlt:1343,1-1358,2"
+    TestID   -> "DeployAgentTools-All-1ArgForm"
 ]
 
 VerificationTest[
     (* 1-arg form falls through to per-client DefaultToolset, like Automatic *)
     Sort @ DeleteDuplicates @ Map[ #[ "Toolset" ] &, $allDep5 ],
     { "WolframLanguage" },
-    TestID -> "DeployAgentTools-All-1ArgFormUsesDefaultToolset@@Tests/DeployAgentTools.wlt:1360,1-1365,2"
+    TestID -> "DeployAgentTools-All-1ArgFormUsesDefaultToolset"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1374,19 +1391,19 @@ VerificationTest[
     resolveServerForClient = Wolfram`AgentTools`DeployAgentTools`Private`resolveServerForClient;
     resolveServerForClient[ "Cursor", Automatic ],
     "WolframLanguage",
-    TestID -> "DeployAgentTools-All-resolveServerForClient-CursorAutomatic@@Tests/DeployAgentTools.wlt:1373,1-1378,2"
+    TestID -> "DeployAgentTools-All-resolveServerForClient-CursorAutomatic"
 ]
 
 VerificationTest[
     resolveServerForClient[ "ClaudeDesktop", Automatic ],
     "Wolfram",
-    TestID -> "DeployAgentTools-All-resolveServerForClient-ClaudeDesktopAutomatic@@Tests/DeployAgentTools.wlt:1380,1-1384,2"
+    TestID -> "DeployAgentTools-All-resolveServerForClient-ClaudeDesktopAutomatic"
 ]
 
 VerificationTest[
     resolveServerForClient[ "Cursor", "Wolfram" ],
     "Wolfram",
-    TestID -> "DeployAgentTools-All-resolveServerForClient-ExplicitPassthrough@@Tests/DeployAgentTools.wlt:1386,1-1390,2"
+    TestID -> "DeployAgentTools-All-resolveServerForClient-ExplicitPassthrough"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1400,6 +1417,7 @@ VerificationTest[
 VerificationTest[
     $allDepAppName = Block[
         {
+            Wolfram`AgentTools`$SupportedClients       = $allTestClients,
             Wolfram`AgentTools`$SupportedMCPClients    = $allTestClients,
             $HomeDirectory                             = $allTestTmpHome,
             Wolfram`AgentTools`Common`$deploymentsPath =
@@ -1413,7 +1431,7 @@ VerificationTest[
     ],
     { _AgentToolsDeployment, _AgentToolsDeployment },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-ApplicationName-Setup@@Tests/DeployAgentTools.wlt:1400,1-1417,2"
+    TestID   -> "DeployAgentTools-All-ApplicationName-Setup"
 ]
 
 VerificationTest[
@@ -1423,7 +1441,7 @@ VerificationTest[
        so the correct result is "WolframLanguage" for both. *)
     Sort @ DeleteDuplicates @ Map[ #[ "Toolset" ] &, $allDepAppName ],
     { "WolframLanguage" },
-    TestID -> "DeployAgentTools-All-ApplicationName-PerClientDefault@@Tests/DeployAgentTools.wlt:1419,1-1427,2"
+    TestID -> "DeployAgentTools-All-ApplicationName-PerClientDefault"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1450,6 +1468,10 @@ $alwaysUnsupportedEntry = <|
 VerificationTest[
     $allDepUnsupported = Block[
         {
+            Wolfram`AgentTools`$SupportedClients       = <|
+                KeyTake[ Wolfram`AgentTools`$SupportedClients, { "Cursor" } ],
+                "AlwaysUnsupported" -> $alwaysUnsupportedEntry
+            |>,
             Wolfram`AgentTools`$SupportedMCPClients    = <|
                 KeyTake[ Wolfram`AgentTools`$SupportedMCPClients, { "Cursor" } ],
                 "AlwaysUnsupported" -> $alwaysUnsupportedEntry
@@ -1462,19 +1484,19 @@ VerificationTest[
     ],
     _List? (Length @ # === 2 &),
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-UnsupportedClientShape@@Tests/DeployAgentTools.wlt:1450,1-1466,2"
+    TestID   -> "DeployAgentTools-All-UnsupportedClientShape"
 ]
 
 VerificationTest[
     Cases[ $allDepUnsupported, _Missing ],
     { Missing[ "Unsupported", { "AlwaysUnsupported", $OperatingSystem } ] },
-    TestID -> "DeployAgentTools-All-UnsupportedClientPayload@@Tests/DeployAgentTools.wlt:1468,1-1472,2"
+    TestID -> "DeployAgentTools-All-UnsupportedClientPayload"
 ]
 
 VerificationTest[
     Length @ Cases[ $allDepUnsupported, _AgentToolsDeployment ],
     1,
-    TestID -> "DeployAgentTools-All-UnsupportedClientStillDeploysSupported@@Tests/DeployAgentTools.wlt:1474,1-1478,2"
+    TestID -> "DeployAgentTools-All-UnsupportedClientStillDeploysSupported"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1485,6 +1507,9 @@ VerificationTest[
 VerificationTest[
     Block[
         {
+            Wolfram`AgentTools`$SupportedClients       = <|
+                "AlwaysUnsupported" -> $alwaysUnsupportedEntry
+            |>,
             Wolfram`AgentTools`$SupportedMCPClients    = <|
                 "AlwaysUnsupported" -> $alwaysUnsupportedEntry
             |>,
@@ -1497,7 +1522,7 @@ VerificationTest[
     { Missing[ "Unsupported", { "AlwaysUnsupported", $OperatingSystem } ] },
     { },
     SameTest -> MatchQ,
-    TestID   -> "DeployAgentTools-All-NoWarningForUnsupportedOnly@@Tests/DeployAgentTools.wlt:1485,1-1501,2"
+    TestID   -> "DeployAgentTools-All-NoWarningForUnsupportedOnly"
 ]
 
 (* ::**************************************************************************************************************:: *)
@@ -1507,7 +1532,30 @@ VerificationTest[
     Quiet @ DeleteDirectory[ $allTestTmpHome, DeleteContents -> True ];
     True,
     True,
-    TestID -> "DeployAgentTools-All-Cleanup@@Tests/DeployAgentTools.wlt:1506,1-1511,2"
+    TestID -> "DeployAgentTools-All-Cleanup"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*Test Environment Cleanup*)
+(* Every deployment made in the temporary environment was deleted, including its agent skills *)
+VerificationTest[
+    withTestEnvironment @ {
+        DeployedAgentTools[ ],
+        If[ DirectoryQ @ Wolfram`AgentTools`Common`$skillRegistryPath,
+            FileNames[ "*.wxf", Wolfram`AgentTools`Common`$skillRegistryPath ],
+            { }
+        ]
+    },
+    { { }, { } },
+    TestID -> "DeployAgentTools-TestEnvironment-NothingLeft"
+]
+
+VerificationTest[
+    Quiet @ Scan[ DeleteDirectory[ #, DeleteContents -> True ] &, { $testRoot, $testHome } ];
+    { DirectoryQ @ $testRoot, DirectoryQ @ $testHome },
+    { False, False },
+    TestID -> "DeployAgentTools-TestEnvironment-Cleanup"
 ]
 
 (* :!CodeAnalysis::EndBlock:: *)
