@@ -2296,6 +2296,232 @@ VerificationTest[
 ]
 
 (* ::**************************************************************************************************************:: *)
+(* ::**************************************************************************************************************:: *)
+(* ::Section::Closed:: *)
+(*DeepSeek Harness Support*)
+
+testDSHFile = Function[
+    File @ FileNameJoin @ { $TemporaryDirectory, "dsh_test_" <> CreateUUID[ ], "cordis.patch.yml" }
+];
+
+cleanupDSHFile = Function[ file,
+    Quiet @ DeleteDirectory[ DirectoryName @ First @ file, DeleteContents -> True ]
+];
+
+readDSHText = Function[ file, ReadString @ First @ file ];
+
+writeDSHText = Function[ { file, text },
+    Wolfram`AgentTools`Common`ensureFilePath @ file;
+    WriteString[ First @ file, text ];
+    Close @ First @ file
+];
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Client Metadata, Locations, and Conversion*)
+VerificationTest[
+    {
+        FileNameTake[ First @ Wolfram`AgentTools`Common`installLocation[ "DeepSeekHarness", #1 ] ] & /@ { "MacOSX", "Windows", "Unix" },
+        Wolfram`AgentTools`SupportedClients`Private`deepSeekHarnessInstallLocation @ $Failed,
+        Wolfram`AgentTools`SupportedClients`Private`deepSeekHarnessInstallLocation @ "   ",
+        Wolfram`AgentTools`SupportedClients`Private`deepSeekHarnessInstallLocation @ "~/custom-dsh",
+        Wolfram`AgentTools`SupportedClients`Private`deepSeekHarnessInstallLocation @ $TemporaryDirectory
+    },
+    {
+        { "cordis.patch.yml", "cordis.patch.yml", "cordis.patch.yml" },
+        { $HomeDirectory, ".dsh", "cordis.patch.yml" },
+        { $HomeDirectory, ".dsh", "cordis.patch.yml" },
+        { $HomeDirectory, "custom-dsh", "cordis.patch.yml" },
+        { ExpandFileName @ $TemporaryDirectory, "cordis.patch.yml" }
+    },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-InstallLocations"
+]
+
+VerificationTest[
+    {
+        Wolfram`AgentTools`Common`toInstallName /@ { "DeepSeekHarness", "DeepSeek", "DSH" },
+        Wolfram`AgentTools`Common`installDisplayName[ "DeepSeekHarness" ],
+        Wolfram`AgentTools`InstallMCPServer`Private`toDSHServerName /@ { "Wolfram", "My Server.v2", "", StringRepeat[ "a", 40 ] }
+    },
+    {
+        { "DeepSeekHarness", "DeepSeekHarness", "DeepSeekHarness" },
+        "DeepSeek Harness",
+        { "Wolfram", "My_Server_v2", "Wolfram", StringRepeat[ "a", 32 ] }
+    },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-Names"
+]
+
+VerificationTest[
+    Wolfram`AgentTools`SupportedClients`Private`convertToDeepSeekHarnessFormat /@ {
+        <| "command" -> "wolfram", "args" -> { "-run", "test" }, "env" -> <| "KEY" -> "value" |> |>,
+        <| "command" -> "wolfram", "args" -> { }, "env" -> <| |> |>
+    },
+    {
+        <| "transport" -> "stdio", "command" -> "wolfram", "args" -> { "-run", "test" }, "env" -> <| "KEY" -> "value" |>, "toolCallTimeoutMs" -> 300000 |>,
+        <| "transport" -> "stdio", "command" -> "wolfram", "toolCallTimeoutMs" -> 300000 |>
+    },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-Converter"
+]
+
+VerificationTest[
+    Lookup[
+        $SupportedMCPClients[ "DeepSeekHarness" ],
+        { "DisplayName", "ConfigFormat", "ConfigKey", "ProjectSupport", "DefaultToolset", "SkillsSupport", "SkillsProjectSupport" }
+    ],
+    { "DeepSeek Harness", "YAML", { }, False, "WolframLanguage", False, False },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-Metadata"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Install and Uninstall*)
+VerificationTest[
+    dshConfigFile = testDSHFile[ ];
+    installResult = InstallMCPServer[ dshConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness" ];
+    Module[ { content, row, text },
+        content = Wolfram`AgentTools`Common`importYAML @ dshConfigFile;
+        row = content[[ 1, "insert", 1 ]];
+        text = readDSHText @ dshConfigFile;
+        {
+            Head @ installResult,
+            Length @ content,
+            row[ "id" ],
+            row[ "name" ],
+            row[ "config", "transport" ],
+            row[ "config", "serverName" ],
+            StringQ @ row[ "config", "command" ],
+            row[ "config", "env", "MCP_SERVER_NAME" ],
+            row[ "config", "toolCallTimeoutMs" ],
+            StringContainsQ[ text, "# >>> AgentTools MCP server \"Wolfram\"" ],
+            StringContainsQ[ text, "# <<< AgentTools MCP server \"Wolfram\" <<<" ]
+        }
+    ],
+    { Success, 1, "agenttools-Wolfram", "@deepseek-ai/dsh-mcp-client", "stdio", "Wolfram", True, "WolframLanguage", 300000, True, True },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-Install"
+]
+
+VerificationTest[
+    InstallMCPServer[ dshConfigFile, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness" ];
+    InstallMCPServer[ dshConfigFile, "WolframAlpha", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness", "MCPServerName" -> "WolframAlphaExtra" ];
+    Module[ { content, rows },
+        content = Wolfram`AgentTools`Common`importYAML @ dshConfigFile;
+        rows = Cases[ content, KeyValuePattern[ "insert" -> { KeyValuePattern[ "config" -> KeyValuePattern[ "serverName" -> n_String ] ] } ] :> n ];
+        { Sort @ rows, Count[ rows, "Wolfram" ] }
+    ],
+    { { "Wolfram", "WolframAlphaExtra" }, 1 },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-IdempotentAndMultiServer"
+]
+
+VerificationTest[
+    firstRemoval = UninstallMCPServer[ dshConfigFile, "WolframLanguage", "ApplicationName" -> "DeepSeekHarness" ];
+    secondRemoval = UninstallMCPServer[ dshConfigFile, "WolframLanguage", "ApplicationName" -> "DeepSeekHarness" ];
+    lastRemoval = UninstallMCPServer[ dshConfigFile, "WolframAlpha", "ApplicationName" -> "DeepSeekHarness", "MCPServerName" -> "WolframAlphaExtra" ];
+    remaining = StringTrim @ readDSHText @ dshConfigFile;
+    cleanupDSHFile @ dshConfigFile;
+    { firstRemoval, secondRemoval, lastRemoval, remaining },
+    { _Success, Missing[ "NotInstalled", _ ], _Success, "[]" },
+    SameTest -> MatchQ,
+    TestID   -> "DeepSeekHarness-Uninstall"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Preservation and Validation*)
+VerificationTest[
+    Module[ { file, original, afterInstall, afterUninstall },
+        file = testDSHFile[ ];
+        original = "# my patches\n- id: agent\n  config:\n    cwd: !!js process.cwd()\n";
+        WithCleanup[
+            writeDSHText[ file, original ];
+            InstallMCPServer[ file, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness" ];
+            afterInstall = readDSHText @ file;
+            UninstallMCPServer[ file, "WolframLanguage", "ApplicationName" -> "DeepSeekHarness" ];
+            afterUninstall = readDSHText @ file,
+            cleanupDSHFile @ file
+        ];
+        { StringStartsQ[ afterInstall, original ], StringContainsQ[ afterInstall, "agenttools-Wolfram" ], afterUninstall === original }
+    ],
+    { True, True, True },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-PreservesUserPatches"
+]
+
+VerificationTest[
+    Module[ { file, text },
+        file = testDSHFile[ ];
+        WithCleanup[
+            writeDSHText[ file, "# prefs\n[]\n" ];
+            InstallMCPServer[ file, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness" ];
+            text = readDSHText @ file,
+            cleanupDSHFile @ file
+        ];
+        { StringStartsQ[ text, "# prefs\n" ], FreeQ[ StringTrim @ StringSplit[ text, "\n" ], "[]" ], Length @ Wolfram`AgentTools`Common`importYAMLString @ text }
+    ],
+    { True, True, 1 },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-ReplacesEmptyFlowArray"
+]
+
+VerificationTest[
+    Module[ { file, result, text },
+        file = testDSHFile[ ];
+        WithCleanup[
+            writeDSHText[ file, "foo: bar\n" ];
+            result = InstallMCPServer[ file, "WolframLanguage", "VerifyLLMKit" -> False, "ApplicationName" -> "DeepSeekHarness" ];
+            text = readDSHText @ file,
+            cleanupDSHFile @ file
+        ];
+        { result, text }
+    ],
+    { _Failure, "foo: bar\n" },
+    { InstallMCPServer::InvalidMCPConfiguration },
+    SameTest -> MatchQ,
+    TestID   -> "DeepSeekHarness-RejectsNonSequenceRoot"
+]
+
+VerificationTest[
+    Module[ { file, result },
+        file = testDSHFile[ ];
+        WithCleanup[
+            writeDSHText[ file, First @ Wolfram`AgentTools`InstallMCPServer`Private`dshBlockMarkers[ "Wolfram" ] <> "\n- insert: []\n" ];
+            result = UninstallMCPServer[ file, "WolframLanguage", "ApplicationName" -> "DeepSeekHarness" ],
+            cleanupDSHFile @ file
+        ];
+        result
+    ],
+    _Failure,
+    { UninstallMCPServer::InvalidMCPConfiguration },
+    SameTest -> MatchQ,
+    TestID   -> "DeepSeekHarness-RejectsUnterminatedBlock"
+]
+
+(* ::**************************************************************************************************************:: *)
+(* ::Subsection::Closed:: *)
+(*Automatic Client Detection*)
+VerificationTest[
+    Module[ { file, guesses, result },
+        guesses = Wolfram`AgentTools`Common`guessClientName /@ {
+            File @ FileNameJoin @ { $TemporaryDirectory, ".dsh", "cordis.patch.yml" },
+            File @ FileNameJoin @ { $TemporaryDirectory, ".dsh", "profiles", "work", "cordis.patch.yml" }
+        };
+        file = testDSHFile[ ];
+        WithCleanup[
+            result = InstallMCPServer[ file, "WolframLanguage", "VerifyLLMKit" -> False ],
+            cleanupDSHFile @ file
+        ];
+        { guesses, Head @ result }
+    ],
+    { { "DeepSeekHarness", "DeepSeekHarness" }, Success },
+    SameTest -> Equal,
+    TestID   -> "DeepSeekHarness-AutoDetection"
+]
+
 (* ::Section::Closed:: *)
 (*Copilot CLI Support*)
 
@@ -4356,7 +4582,7 @@ VerificationTest[
     Length @ $SupportedMCPClients,
     23,
     SameTest -> Equal,
-    TestID   -> "SupportedMCPClients-Has22Clients"
+    TestID   -> "SupportedMCPClients-Has23Clients"
 ]
 
 VerificationTest[
