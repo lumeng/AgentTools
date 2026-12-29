@@ -150,7 +150,7 @@ This adds the server to `~/.dsh/cordis.patch.yml` (or `$DSH_HOME/cordis.patch.ym
 dsh --profile web --dump-config
 ```
 
-The output should contain an `agenttools-Wolfram` entry using `@deepseek-ai/dsh-mcp-client`, and the tools are available to the model as `mcp__Wolfram__<tool>`.
+The output should contain an `agenttools-Wolfram` entry using `@deepseek-ai/dsh-mcp-client`, and the tools are available to the model as `mcp__Wolfram__<tool>`. This installation path is verified with dsh 0.4.0-rc.1.
 
 ### Goose
 
